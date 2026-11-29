@@ -10,10 +10,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 import zipfile
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,6 +60,8 @@ class TestMkDocsPublishing(unittest.TestCase):
             "*.kdbx", "*.keyx", "*.pid", ".env",
         )
         self.assertTrue(all(t in mk for t in toks))
+        soc = re.search(r"(?ms)^  social:\n.*?(?=^\S|\Z)", mk)
+        self.assertTrue(soc and "lightpath" in soc.group(0).lower(), "Missing LightPath social link in mkdocs.yml")
         for tok in ("*_fr.md", "fr/", "overview-fr.md", "alternate:", "lang: fr"):
             self.assertIn(tok, mk)
         self.assertNotIn("overview-fr.md", mk.split("\nnav:", 1)[1])
@@ -133,6 +135,12 @@ class TestMkDocsPublishing(unittest.TestCase):
             "[T](01-tutorials/index.md) [H](02-how-to-guides/index.md)", "index.md", ref="v2.9.0",
             docs_dir=dd, available_root_docs=("overview-en.md", "specs/project-governance.md"),
         ), "[T](overview-en.md) [H](overview-en.md)")
+        v290_dd = self.tmp / "v290/docs"
+        v290_dd.mkdir(parents=True)
+        (v290_dd / "index.md").write_text("# Old\n", encoding="utf-8")
+        self.assertNotIn("v2.10.0", h.rewrite_relative_links(
+            "[Release `v2.10.0`](RELEASE_NOTES_v2.10.0.md)", "index.md", ref="v2.9.0",
+            docs_dir=v290_dd, available_root_docs=("overview-en.md", "ROADMAP.md")))
         self.assertEqual(h.rewrite_relative_links("[H](02-how-to-guides/index.md)", "index.md", ref="v2.10.0",
                                                   docs_dir=dd), "[H](specs/execution-contexts.md)")
         self.assertEqual(h.rewrite_relative_links(
@@ -150,7 +158,7 @@ class TestMkDocsPublishing(unittest.TestCase):
         h, dd = _load("mkdocs_hooks", HOOKS), self.tmp / "docs"
         dd.mkdir()
         (dd / "index.md").write_text("# H\n", encoding="utf-8")
-        pg = SimpleNamespace(file=SimpleNamespace(src_uri="overview-en.md", src_path="overview-en.md"), edit_url="x")
+        pg = types.SimpleNamespace(file=types.SimpleNamespace(src_uri="overview-en.md", src_path="overview-en.md"), edit_url="x")
         for ref, uri, eurl in (("WORKTREE", "edit/main/docs/", f"{REPO}/edit/main/README.md"), ("v2.10.0", "", None)):
             with patch.dict(os.environ, {"CIS_DOCS_REF": ref, "CIS_DOCS_SITE_URL": f"{PORTAL}/main"}):
                 cfg = _Cfg({"docs_dir": str(dd), "site_url": "", "edit_uri": "x", "repo_url": REPO,
@@ -186,6 +194,43 @@ class TestMkDocsPublishing(unittest.TestCase):
             included_docs=("index.md", "fr/01-tutoriels/01-demo.md"), lang="fr",
         ), "[H](../../index.md)")
 
+    def test_hooks_on_files_excludes_private_files_and_mounts_virtual_docs(self) -> None:
+        h = _load("mkdocs_hooks", HOOKS)
+        (self.tmp / "docs").mkdir()
+        for rel in ("README.md", "README_fr.md", "ROADMAP.md", "documentation/specifications/architecture.md"):
+            (self.tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.tmp / rel).write_text("# Doc\n", encoding="utf-8")
+        mk_pkg, mk_str, mk_files = (types.ModuleType(n) for n in ("mkdocs", "mkdocs.structure", "mkdocs.structure.files"))
+        inc = types.SimpleNamespace(INCLUDED="included", EXCLUDED="excluded")
+
+        class _File:
+            def __init__(self, uri: str, abs_src_path: str = "") -> None:
+                self.src_uri, self.abs_src_path, self.inclusion = uri, abs_src_path, inc.INCLUDED
+
+            @classmethod
+            def generated(cls, _cfg, uri: str, abs_src_path: str = ""):
+                return cls(uri, abs_src_path)
+
+        class _Files(list):
+            def get_file_from_path(self, uri: str):
+                return next((f for f in self if f.src_uri == uri), None)
+
+        mk_files.File, mk_files.Files, mk_files.InclusionLevel = _File, _Files, inc
+        mk_pkg.structure, mk_str.files = mk_str, mk_files
+        bad = ("a.log", "manual.pdf", "CIS_DATA/b.pdf", "s.kdbx", "v.keyx", "d.pid", ".env", ".env.prod", "id_rsa", "id_rsa.pub")
+        seeded = [_File("index.md"), *(_File(u) for u in bad)]
+        with patch.dict(sys.modules, {"mkdocs": mk_pkg, "mkdocs.structure": mk_str, "mkdocs.structure.files": mk_files}):
+            res = h.on_files(_Files(seeded), _Cfg({"docs_dir": str(self.tmp / "docs")}))
+            fr_seeded = [_File("index.md"), _File("a.log"), _File("manual.pdf")]
+            fr_res = h.on_files(_Files(fr_seeded), _Cfg({"docs_dir": str(self.tmp / "docs"), "theme": {"language": "fr"}}))
+        uris = {f.src_uri for f in res}
+        self.assertTrue({"index.md", "overview-en.md", "ROADMAP.md", "specs/architecture.md"} <= uris)
+        self.assertNotIn("overview-fr.md", uris)
+        self.assertFalse(any(u in uris for u in bad))
+        self.assertTrue(all(f.inclusion == inc.EXCLUDED for f in seeded[1:]))
+        fr_uris = {f.src_uri for f in fr_res}
+        self.assertTrue({"index.md", "overview-fr.md"} <= fr_uris and "a.log" not in fr_uris and "manual.pdf" not in fr_uris)
+
     def test_builder_semver_manifest_htaccess_redirect_zip_and_privacy(self) -> None:
         b = _load("build_versioned_docs", BUILD)
         self.assertEqual((b.parse_semver_tag("v2.10.0"), b.parse_semver_tag("main")), ((2, 10, 0), None))
@@ -210,10 +255,12 @@ class TestMkDocsPublishing(unittest.TestCase):
         for bad in (repo, self.tmp, repo / "docs", repo / "CIS_DATA", repo / ".git"):
             with self.assertRaisesRegex(ValueError, "protected"):
                 b.build_versioned_site(repo_root=repo, output_dir=bad, skip_tags=True)
-        priv.mkdir()
-        (priv / ".env").write_text("S=1\n", encoding="utf-8")
-        with self.assertRaises(RuntimeError):
-            b.assert_no_private_files(priv)
+        for i, name in enumerate((".env", "run.log", "report.pdf", "CIS_DATA/spec.pdf", "v.kdbx", "k.keyx", "d.pid", "id_rsa")):
+            sub = priv / str(i) / Path(name).parent
+            sub.mkdir(parents=True, exist_ok=True)
+            (priv / str(i) / name).write_text("S=1\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                b.assert_no_private_files(priv / str(i))
 
     def test_builder_e2e_multi_version_worktree_and_tags(self) -> None:
         if importlib.util.find_spec("mkdocs") is None or not (ROOT / ".git").exists() or not shutil.which("git"):
@@ -250,9 +297,13 @@ class TestMkDocsPublishing(unittest.TestCase):
         man = json.loads((out / "versions.json").read_text("utf-8"))
         self.assertEqual([e["version"] for e in man], ["v2.10.0", "v2.9.1", "v2.9.0", "main"])
         self.assertTrue("latest" in man[0]["aliases"] and "dev" in man[-1]["aliases"])
+        self.assertNotIn("v2.10.0", (out / "v2.9.0/index.html").read_text("utf-8"))
+        self.assertNotIn("v2.10.0", (out / "v2.9.1/index.html").read_text("utf-8"))
 
     def test_mkdocs_fr_yml_isolation_and_config(self) -> None:
         fr_cfg = (ROOT / "mkdocs.fr.yml").read_text("utf-8")
+        soc = re.search(r"(?ms)^  social:\n.*?(?=^\S|\Z)", fr_cfg)
+        self.assertTrue(soc and "lightpath" in soc.group(0).lower(), "Missing LightPath social link in mkdocs.fr.yml")
         for tok in (
             "language: fr", "https://cis-benchmarks.lightpath.fr/fr/",
             "*_en.md", "overview-en.md", "01-tutorials/", "02-how-to-guides/",

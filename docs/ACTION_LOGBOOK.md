@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-161 — test(docs): harden docs-publish checks, on_files stub tests, and historical bleed assertions (Issue `#799`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#799` | **Branch**: `test/issue-799-docs-publish-hardening`
+- **Request**: Harden `.github/workflows/docs-publish.yml` (`*.log`, `*.pdf`, `/dev/`, `/main/fr/`, `/dev/fr/`, quadrant smoke checks), update `tests/test_github_actions_workflows.py`, and extend `tests/test_mkdocs_publishing.py` (`on_files` stub, exclusions, zero-`v2.10.0` bleed, LightPath social).
+- **Changes**: Updated `.github/workflows/docs-publish.yml`, `tests/test_github_actions_workflows.py`, and `tests/test_mkdocs_publishing.py`.
+- **Result**: `pre_commit_checks.py` 8/8 (`361+` tests OK); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-160 — docs: synchronize READMEs, QA specification, and Vale vocabulary (Issue `#797`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#797` | **Branch**: `docs/issue-797-readme-qa-vale`
 - **Request**: Synchronize `README.md`, `README_fr.md` (`--format sarif`, `***` mask, `docs-publish.yml`, portal URL), `documentation/specifications/testing-and-quality-assurance.md` (`361+` tests, `15` essential scripts), and Vale project vocabulary.

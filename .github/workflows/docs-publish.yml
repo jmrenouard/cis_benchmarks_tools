@@ -102,14 +102,20 @@ jobs:
             site_dist/versions.json \
             site_dist/index.html \
             site_dist/.htaccess \
+            site_dist/dev/index.html \
             site_dist/main/index.html \
+            site_dist/main/fr/index.html \
+            site_dist/main/01-tutorials/index.html \
+            site_dist/main/02-how-to-guides/index.html \
+            site_dist/main/03-reference/index.html \
+            site_dist/main/04-explanation/index.html \
             site_dist/latest/index.html; do
             if [ ! -f "$required_file" ]; then
               echo "Missing required built documentation file: $required_file" >&2
               exit 1
             fi
           done
-          PRIVATE_FILES=$(find site_dist \( -iname "*.kdbx" -o -iname "*.keyx" -o -iname "id_rsa*" -o -iname "*.pid" -o -iname ".env*" -o -path "*/CIS_DATA/*.pdf" \) -print)
+          PRIVATE_FILES=$(find site_dist \( -iname "*.kdbx" -o -iname "*.keyx" -o -iname "id_rsa*" -o -iname "*.pid" -o -iname "*.log" -o -iname "*.pdf" -o -iname ".env*" \) -print)
           if [ -n "$PRIVATE_FILES" ]; then
             echo "Forbidden private files detected in site_dist:" >&2
             echo "$PRIVATE_FILES" >&2
@@ -176,5 +182,15 @@ jobs:
       - name: Run live HTTPS smoke checks on cis-benchmarks.lightpath.fr
         run: |
           curl -fsSL https://cis-benchmarks.lightpath.fr/versions.json | grep -q '"version"'
-          curl -fsSLI https://cis-benchmarks.lightpath.fr/latest/
-          curl -fsSLI https://cis-benchmarks.lightpath.fr/main/
+          for path in \
+            /latest/ \
+            /dev/ \
+            /dev/fr/ \
+            /main/ \
+            /main/fr/ \
+            /main/01-tutorials/ \
+            /main/02-how-to-guides/ \
+            /main/03-reference/ \
+            /main/04-explanation/; do
+            curl -fsSLI "https://cis-benchmarks.lightpath.fr${path}"
+          done
