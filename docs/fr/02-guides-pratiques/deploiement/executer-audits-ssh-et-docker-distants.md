@@ -16,7 +16,8 @@ Ce guide décrit l'audit CIS en lecture seule par SSH vers un hôte distant ou u
 ssh -i ~/.ssh/id_ed25519 -p 22 admin@db-host "docker --version"
 ```
 
-2. **ATTENTION :** Limitez les droits SSH du compte de supervision au strict nécessaire. Un compte `root` sans restriction expose le serveur cible aux erreurs de manipulation.
+2. **ATTENTION :** Limitez les droits SSH du compte de supervision au strict nécessaire.
+   Un compte `root` sans restriction expose le serveur cible aux erreurs de manipulation.
 
 3. Exécutez l'audit CIS MariaDB 10.6 sur le conteneur distant avec SSH pour les sorties HTML et JSON.
 
@@ -53,4 +54,8 @@ rm -f reports/mariadb_remote.html reports/mariadb_remote.json reports/rhel9_remo
 
 ---
 
-Références : [Guides pratiques](../index.md) · [Référence FR](../../03-reference/index.md) · [Explications FR](../../04-explications/index.md) · [Matrice CLI (EN)](../../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
+Références :
+
+- [Guides pratiques](../index.md) · [Référence FR](../../03-reference/index.md)
+- [Explications FR](../../04-explications/index.md)
+- [Matrice CLI (EN)](../../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)

@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-159 — fix(docs): wrap French how-to guides to <= 120 chars while preserving ASD-STF100 (Issue `#795`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#795` | **Branch**: `fix/issue-795-fr-howtos-md013`
+- **Request**: Wrap lines `> 120` chars (`MD013`) across `docs/fr/02-guides-pratiques/` while keeping ASD-STF100 compliance.
+- **Changes**: Wrapped `docs/fr/02-guides-pratiques/index.md` and all 4 French how-to guides (`deploiement`, `exploitation`, `gestion-incidents`, `securite`) to `<= 120` chars.
+- **Result**: `stf_check.py --mode procedural` 0 errors/warnings; `pre_commit_checks.py` 8/8 (`361` tests OK); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-158 — fix(docs): wrap French tutorials, reference, and explanation lines to <= 120 chars (Issue `#793`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#793` | **Branch**: `fix/issue-793-fr-tutorials-md013`
 - **Request**: Wrap lines `> 120` chars (`MD013`) in French tutorials, reference, and explanation hubs while preserving ASD-STF100 and Diátaxis FR checks.
