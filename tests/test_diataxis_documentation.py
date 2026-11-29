@@ -26,7 +26,7 @@ HTML_RE = re.compile(r"""<(?:img|a|source)\b[^>]*?\b(?:src|href)=["']([^"']+)["'
 HEAD_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 TBL_RE = re.compile(r"^\s*(?:\|.*\||(?:[-*+]|\d+\.)\s+\S+)")
 EXT_RE = re.compile(r"^(?:https?|mailto|ftp|tel|data):", re.I)
-MATH_SP_RE = re.compile(r"(?<!\\)\$[ \t]+[^\s\d$\n][^\n$]*?(?<!\\)\$|(?<!\\)\$[^\s\d$\n][^\n$]*?[ \t]+(?<!\\)\$")
+MATH_SP_RE = re.compile(r"(?<!\\)\$[ \t]+[^\s$\n][^\n$]*?(?<!\\)\$|(?<!\\)\$[^\s\d$\n][^\n$]*?[ \t]+(?<!\\)\$")
 ING_OK = frozenset("during missing remaining opening routing servicing something string thing ring".split())
 MODALS = frozenset({"should", "would", "may", "might", "shall", "ought"})
 NON_PART = frozenset("between even green need often open red screen seed seven speed when".split())
@@ -37,8 +37,9 @@ _IRR = (
 _PART = rf"(?:[a-z]{{2,}}(?:ed|en)|{_IRR})"
 STE_RULES = (
     ("GR-6", re.compile(r"(?<![A-Za-z])(?:e\.g\.|i\.e\.|etc\.)(?![A-Za-z])", re.I), frozenset()),
-    ("Rule 4.2", re.compile(r"\b\w+n['\u2019]t\b|\b\w+['\u2019](?:re|ll|ve|m|d)\b|\b(?:it|that)['\u2019]s\b", re.I),
-     frozenset()),
+    ("Rule 4.2", re.compile(
+        r"\b\w+n['\u2019]t\b|\b\w+['\u2019](?:re|ll|ve|m|d)\b"
+        r"|\b(?:it|that|there|what|let|here|who|where|when|how)['\u2019]s\b", re.I), frozenset()),
     ("Rule 3.4", re.compile(rf"\b(?:has|have|had)\s+(?:not\s+|never\s+)?(?:[a-z]{{2,}}ed|{_IRR})\b", re.I), NON_PART),
     ("Rule 3.4", re.compile(rf"\b(?:can|will|must|could|would|should|may|might|shall)\s+(?:not\s+)?be\s+{_PART}\b",
                             re.I), NON_PART),
@@ -113,13 +114,69 @@ def collect_ste_structural_violations(md: Path) -> list[str]:
     return errs
 
 
-def _quads(md: Path) -> set[str]:
+def _quads(md: Path, direct: bool = False) -> set[str]:
     return {r.relative_to(DOCS).parts[0] for _, _, r in _links(md)
-            if r.is_relative_to(DOCS) and r.relative_to(DOCS).parts[0] in QUADS}
+            if r.is_relative_to(DOCS) and r.relative_to(DOCS).parts[0] in QUADS
+            and (not direct or (r.suffix == ".md" and r.name.lower() != "index.md"))}
 
 
 def _non_idx(quad: str) -> list[Path]:
     return [p for p in sorted((DOCS / quad).rglob("*.md")) if p.name.lower() != "index.md"]
+
+
+def _md_lint_errors(md: Path) -> list[str]:
+    errs, fc, fl, in_math, l_ind, prev_blank = [], "", 0, False, 0, True
+    for ln, raw in enumerate(md.read_text("utf-8").splitlines(), 1):
+        if fc:
+            if re.match(rf"^\s*{re.escape(fc)}{{{fl},}}\s*$", raw):
+                fc = ""
+            prev_blank = False
+            continue
+        if m := FENCE_RE.match(raw):
+            fc, fl, prev_blank = m.group(1)[0], len(m.group(1)), False
+            continue
+        if raw.strip() == "$$":
+            in_math, prev_blank = not in_math, False
+            continue
+        if in_math:
+            prev_blank = False
+            continue
+        if not raw.strip():
+            prev_blank = True
+            continue
+        ind = len(raw) - len(raw.lstrip(" "))
+        if raw.startswith("\t") or (prev_blank and ind >= l_ind + 4):
+            errs.append(f"{md.name}:{ln}:MD046")
+        if lm := re.match(r"^( {0,3})(?:[-*+]|\d+[.)])(\s+)", raw):
+            l_ind = len(lm.group(1)) + len(lm.group(2))
+        elif ind < 2:
+            l_ind = 0
+        if not raw.lstrip().startswith("|") and len(raw) > 120:
+            errs.append(f"{md.name}:{ln}:MD013")
+        prev_blank = False
+    return errs
+
+
+def _math_errors(md: Path) -> list[str]:
+    errs, lines, fc, fl, in_math = [], md.read_text("utf-8").splitlines(), "", 0, False
+    for ln, raw in enumerate(lines, 1):
+        if fc:
+            if re.match(rf"^\s*{re.escape(fc)}{{{fl},}}\s*$", raw):
+                fc = ""
+            continue
+        if m := FENCE_RE.match(raw):
+            fc, fl = m.group(1)[0], len(m.group(1))
+            continue
+        l = re.sub(r"``[^`\n]+``|`[^`\n]+`", " ", raw)
+        if l == "$$":
+            if not in_math and ln > 1 and lines[ln - 2].strip():
+                errs.append(f"{md.name}:{ln}:no-blank-before-$$")
+            if in_math and ln < len(lines) and lines[ln].strip():
+                errs.append(f"{md.name}:{ln}:no-blank-after-$$")
+            in_math = not in_math
+        elif "$$" in l or "\\operatorname" in l or MATH_SP_RE.search(l):
+            errs.append(f"{md.name}:{ln}:math")
+    return errs + ([f"{md.name}:unclosed-$$"] if in_math else [])
 
 
 _STF_BANNED_RE = re.compile(
@@ -197,6 +254,9 @@ class TestDiataxisDocumentation(unittest.TestCase):
                     if not (re.search(r"\b(?:validat\w+|verif\w+|check)\b", body, re.I)
                             and re.search(r"\b(?:rollback|revert|backout|back-out|undo)\b", body, re.I)):
                         issues.append(f"{md.name}:no-val-rb")
+                    issues.extend(f"{md.name}:{ln}:warn" for ln, l in nc
+                                  if re.search(r"\*\*WARNING:\*\*|\[!WARNING\]", l, re.I)
+                                  and not re.search(r"\b(?:injury|death|fatal|shock|burn|electrocut\w*)\b", l, re.I))
                     issues.extend(f"{md.name}:{ln}:{h}" for ln, h in hdrs
                                   if re.search(r"\b(?:why|architecture|theory|explanation|context|background)\b", h, re.I))
                 elif q == "03-reference":
@@ -215,7 +275,7 @@ class TestDiataxisDocumentation(unittest.TestCase):
         mx = DOCS / "03-reference" / "troubleshooting-codes" / "error-and-alert-matrix.md"
         self.assertTrue(tuts and hts and adrs and mx.is_file())
         self.assertTrue(all({"02-how-to-guides", "03-reference", "04-explanation"} <= _quads(d) for d in tuts))
-        self.assertTrue(all({"03-reference", "04-explanation"} <= _quads(d) for d in hts))
+        self.assertTrue(all({"03-reference", "04-explanation"} <= _quads(d, direct=True) for d in hts))
         self.assertIn("02-how-to-guides", _quads(mx))
         self.assertTrue(all({"03-reference", "02-how-to-guides"} <= _quads(a) for a in adrs))
 
@@ -240,7 +300,9 @@ class TestDiataxisDocumentation(unittest.TestCase):
         v = configparser.ConfigParser()
         v.optionxform = str
         v.read_string("[r]\n" + (ROOT / ".vale.ini").read_text("utf-8"))
-        self.assertEqual((v["r"]["StylesPath"], v["r"]["MinAlertLevel"]), (".vale/styles", "suggestion"))
+        self.assertEqual((v["r"]["StylesPath"], v["r"]["MinAlertLevel"], v["r"].get("Vocab")),
+                         (".vale/styles", "suggestion", "CISBenchmarks"))
+        self.assertTrue((ROOT / ".vale/styles/config/vocabularies/CISBenchmarks/accept.txt").is_file())
         self.assertTrue(all(s in v for s in ("*.md", *(f"docs/{q}/**/*.md" for q in QUADS))))
         hv = v["docs/02-how-to-guides/**/*.md"]
         self.assertEqual(hv["MinAlertLevel"], "error")
@@ -249,13 +311,18 @@ class TestDiataxisDocumentation(unittest.TestCase):
 
         ml = json.loads((ROOT / ".markdownlint.json").read_text("utf-8"))
         self.assertEqual(
-            (ml.get("default"), ml.get("MD013"), ml.get("MD024", {}).get("siblings_only"), ml.get("MD033"), ml.get("MD041")),
-            (True, {"line_length": 120, "code_blocks": False, "tables": False}, True, False, False),
+            (ml.get("default"), ml.get("MD013"), ml.get("MD024", {}).get("siblings_only"),
+             ml.get("MD033"), ml.get("MD041"), ml.get("MD046")),
+            (True, {"line_length": 120, "code_blocks": False, "tables": False}, True, False, False, {"style": "fenced"}),
         )
-        self.assertEqual([
-            f"{md.name}:{ln}" for md in sorted(DOCS.rglob("*.md")) for ln, l in _non_code(md.read_text("utf-8"))
-            if ("$$" in l and l != "$$") or "\\operatorname" in l or (l != "$$" and MATH_SP_RE.search(l))
-        ], [])
+        fr_qs = ("fr/01-tutoriels", "fr/02-guides-pratiques", "fr/03-reference", "fr/04-explications")
+        lint_docs = [DOCS / "index.md", DOCS / "fr/index.md",
+                     *(p for q in (*QUADS, *fr_qs) for p in sorted((DOCS / q).rglob("*.md")))]
+        self.assertEqual([e for md in lint_docs for e in _md_lint_errors(md)], [])
+        math_docs = [*sorted(DOCS.rglob("*.md")), ROOT / "README.md", ROOT / "README_fr.md",
+                     *sorted((ROOT / "documentation" / "specifications").glob("*.md"))]
+        self.assertEqual([e for md in math_docs for e in _math_errors(md)], [])
+        self.assertTrue(MATH_SP_RE.search("$ 2x $"))
 
     def test_portal_and_readmes_expose_all_diataxis_quadrants(self) -> None:
         portal = (DOCS / "index.md").read_text("utf-8")
@@ -276,11 +343,12 @@ class TestDiataxisDocumentation(unittest.TestCase):
             self.assertEqual(collect_ste_structural_violations(ok), [])
             bad.write_text(
                 "# Bad\n\n1. You should restart the daemon; don't ignore errors.\n"
-                "2. The report was written by the worker after twenty seconds of continuous polling "
+                "2. There's a report that was written by the worker after twenty seconds of continuous polling "
                 "across every remote target database server on the host.\n", encoding="utf-8",
             )
             joined = "\n".join(collect_ste_structural_violations(bad))
             self.assertTrue(all(r in joined for r in ("[Rule 3.2]", "[Rule 8.1]", "[Rule 4.2]", "[Rule 3.6]", "[Rule 5.1]")))
+            self.assertIn("There's", joined)
 
     def test_french_diataxis_stf100_and_i18n_isolation(self) -> None:
         fr_root = DOCS / "fr"
