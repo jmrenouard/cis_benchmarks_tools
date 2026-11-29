@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-158 — fix(docs): wrap French tutorials, reference, and explanation lines to <= 120 chars (Issue `#793`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#793` | **Branch**: `fix/issue-793-fr-tutorials-md013`
+- **Request**: Wrap lines `> 120` chars (`MD013`) in French tutorials, reference, and explanation hubs while preserving ASD-STF100 and Diátaxis FR checks.
+- **Changes**: Wrapped `docs/fr/01-tutoriels/{index.md,01-premier-audit-local-et-docker.md,02-lab-sarif-et-remediation.md}`, `docs/fr/03-reference/index.md`, and `docs/fr/04-explications/index.md` to `<= 120` chars.
+- **Result**: `pre_commit_checks.py` 8/8 (`361` tests OK); `diataxis_check_fr.py` & `stf_check.py` clean; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-157 — fix(docs): align Reference enum/flag/probe specs and wrap Reference/Explanation MD013 (Issue `#791`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#791` | **Branch**: `fix/issue-791-reference-explanation-md013`
 - **Request**: Align `FailureCategory` symbols, document `build_versioned_docs.py` and orchestrator remediation flags, add 6th `RuntimeDetector` probe (`/run/systemd/container`), and wrap `03-reference/` and `04-explanation/` lines `<= 120` chars (`MD013`).

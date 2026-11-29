@@ -1,6 +1,7 @@
 # Tutoriel 2 : Lab SARIF et remédiation dry-run
 
-Ce tutoriel produit un export SARIF v2.1.0 et génère des plans de remédiation déterministes en lecture seule à partir d'un rapport JSON existant.
+Ce tutoriel produit un export SARIF v2.1.0 et génère des plans de remédiation déterministes en lecture seule à
+partir d'un rapport JSON existant.
 
 ```mermaid
 flowchart LR
@@ -50,7 +51,8 @@ python3 audit_cis.py --remediate-dry-run \
   --remediation-output /tmp/cis-sarif-fr/plan.diff
 ```
 
-Résultat attendu : `plan.diff` contient le plan de modification sans aucune exécution sur une base réelle. Changez `--remediation-format` pour `sql`, `shell`, `ansible` ou `json` selon votre outillage.
+Résultat attendu : `plan.diff` contient le plan de modification sans aucune exécution sur une base réelle.
+Changez `--remediation-format` pour `sql`, `shell`, `ansible` ou `json` selon votre outillage.
 
 ## Étape 3 — Générer et valider le format SARIF v2.1.0
 
@@ -60,7 +62,8 @@ Convertissez le rapport JSON en document SARIF v2.1.0 et vérifiez ses invariant
 python3 -c "import json, sarif_exporter; data = json.load(open('/tmp/cis-sarif-fr/sample_report.json', encoding='utf-8')); doc = sarif_exporter.build_sarif_document(data['controls'], target_name=data['target']); ok, msg = sarif_exporter.validate_sarif_document(doc); assert ok, msg; sarif_exporter.export_sarif_report(data['controls'], 0.0, {}, data['target'], '/tmp/cis-sarif-fr/report.sarif'); print(msg)"
 ```
 
-Résultat attendu : `SARIF Report generated: /tmp/cis-sarif-fr/report.sarif` puis `Valid SARIF v2.1.0 (1 results, 1 rules)`.
+Résultat attendu : `SARIF Report generated: /tmp/cis-sarif-fr/report.sarif` puis
+`Valid SARIF v2.1.0 (1 results, 1 rules)`.
 
 ## Nettoyage
 
@@ -71,5 +74,6 @@ rm -rf /tmp/cis-sarif-fr
 ## Aller plus loin
 
 - Consultez les [Guides pratiques](../02-guides-pratiques/index.md) pour intégrer SARIF dans GitHub Actions.
-- Vérifiez les options exactes dans la [Référence](../03-reference/index.md) et l'[Architecture PSL](../04-explications/index.md).
+- Vérifiez les options exactes dans la [Référence](../03-reference/index.md) et
+  l'[Architecture PSL](../04-explications/index.md).
 - Retour à l'[Accueil FR](../index.md).

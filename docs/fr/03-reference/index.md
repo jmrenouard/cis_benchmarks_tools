@@ -15,4 +15,7 @@ Tables des 18 cibles CIS, options CLI de `audit_cis.py` et références détaill
 - [Matrice cibles et transports (EN)](../../03-reference/configuration/targets-and-transport-matrix.md)
 - [Codes d'erreur et alertes (EN)](../../03-reference/troubleshooting-codes/error-and-alert-matrix.md)
 
-Navigation : [Accueil FR](../index.md) · [Guides pratiques](../02-guides-pratiques/index.md) · [Explications](../04-explications/index.md)
+Navigation :
+
+- [Accueil FR](../index.md) · [Guides pratiques](../02-guides-pratiques/index.md)
+- [Explications](../04-explications/index.md)
