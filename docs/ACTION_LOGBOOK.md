@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-160 — docs: synchronize READMEs, QA specification, and Vale vocabulary (Issue `#797`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#797` | **Branch**: `docs/issue-797-readme-qa-vale`
+- **Request**: Synchronize `README.md`, `README_fr.md` (`--format sarif`, `***` mask, `docs-publish.yml`, portal URL), `documentation/specifications/testing-and-quality-assurance.md` (`361+` tests, `15` essential scripts), and Vale project vocabulary.
+- **Changes**: Updated `README.md`, `README_fr.md`, `documentation/specifications/testing-and-quality-assurance.md`, `.vale.ini` (`Vocab = CISBenchmarks`), and added `.vale/styles/config/vocabularies/CISBenchmarks/accept.txt`.
+- **Result**: `pre_commit_checks.py` 8/8 (`361` tests OK); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-159 — fix(docs): wrap French how-to guides to <= 120 chars while preserving ASD-STF100 (Issue `#795`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#795` | **Branch**: `fix/issue-795-fr-howtos-md013`
 - **Request**: Wrap lines `> 120` chars (`MD013`) across `docs/fr/02-guides-pratiques/` while keeping ASD-STF100 compliance.

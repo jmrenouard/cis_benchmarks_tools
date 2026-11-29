@@ -33,12 +33,12 @@
   - `Not Applicable (N/A)` : Variable ou composant non applicable dans l'environnement cible.
 - 🔑 **Gestion des Identifiants & Authentification Base de Données** :
   - Support complet des arguments `--db-user`, `--db-password`, `--db-host`, `--db-port`, `--db-name`, `--defaults-file`, `--auth-db` et des variables d'environnement (`MYSQL_PWD`, `PGPASSWORD`, etc.).
-  - Masquage automatique des mots de passe (`***MASKED***`) dans les flux et rapports HTML.
+  - Masquage automatique des mots de passe (`***`) dans les flux et rapports HTML.
 - 🩺 **Garantie Zéro Erreur Commande & Télémétrie `stderr` Intégrale** : Préservation complète sans `2>/dev/null`.
 - 📈 **Graphiques SVG 100% Hors-Ligne** : Donut charts et barres de catégories générés nativement sans JavaScript ni CDN.
 - 🗄️ **18 Référentiels & 887 Contrôles** : Couverture complète (MariaDB, MySQL, PostgreSQL, MongoDB, Cassandra, RHEL).
 - 🌐 **Support Bilingue (i18n)** : Français (`--lang fr`) et Anglais (`--lang en`).
-- 📄 **Export Multi-Formats (`--format html|json|xml|txt`)** : HTML Tailwind, JSON (SIEM), XML (JUnit/STIG), TXT.
+- 📄 **Export Multi-Formats (`--format html|json|xml|txt|sarif`)** : HTML Tailwind, JSON (SIEM), XML (JUnit/STIG), TXT et SARIF v2.1.0.
 
 ---
 
@@ -144,7 +144,7 @@ python3 audit_cis.py --all
 
 ## 📦 Packaging & Pipeline de Release
 
-La suite suit les standards PyPA (100% PSL) et publie automatiquement sur **PyPI** (`pypi-publish.yml`) et **Docker Hub** (`jmrenouard/cis-benchmarks-tools` via `docker-publish.yml`) lors de la publication d'une release ou par déclenchement manuel (`workflow_dispatch`). Consulter le [Guide de Publication](docs/PUBLISHING.md) et le [Contrat MCP `api_executor`](docs/MCP_API_EXECUTOR_CONTRACT.md).
+La suite suit les standards PyPA (100% PSL) et publie automatiquement sur **PyPI** (`pypi-publish.yml`) et **Docker Hub** (`jmrenouard/cis-benchmarks-tools` via `docker-publish.yml`) lors de la publication d'une release ou par déclenchement manuel (`workflow_dispatch`). La documentation versionnée MkDocs Material (`docs-publish.yml`) est publiée automatiquement sur [`https://cis-benchmarks.lightpath.fr/`](https://cis-benchmarks.lightpath.fr/). Consulter le [Guide de Publication](docs/PUBLISHING.md) et le [Contrat MCP `api_executor`](docs/MCP_API_EXECUTOR_CONTRACT.md).
 
 ## 📜 Licence
 
