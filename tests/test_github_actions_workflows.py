@@ -217,6 +217,17 @@ class TestGitHubActionsWorkflows(unittest.TestCase):
         self.assertIn("sftp_only: true", pub_text)
         self.assertIn("local_path: .htaccess", pub_text)
         self.assertIn("https://cis-benchmarks.lightpath.fr", pub_text)
+        for token in (
+            "site_dist/dev/index.html",
+            "site_dist/main/fr/index.html",
+            "/dev/",
+            "/dev/fr/",
+            "/main/fr/",
+            "01-tutorials/",
+            "*.log",
+            "*.pdf",
+        ):
+            self.assertIn(token, pub_text, f"Missing required docs-publish.yml check: {token}")
         for secret in (
             "IONOS_FTP_SERVER",
             "IONOS_FTP_USERNAME",
