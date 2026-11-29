@@ -1,11 +1,13 @@
 # Trier les erreurs d'audit et d'authentification
 
-Ce guide classe les échecs retournés par `CommandFailureClassifier` pour séparer les erreurs d'environnement des écarts CIS.
+Ce guide classe les échecs retournés par `CommandFailureClassifier` pour séparer les erreurs d'environnement des
+écarts CIS.
 
 ## Prérequis
 
 - Gardez la sortie CLI ou le rapport JSON de l'audit en échec.
-- Consultez la table des catégories dans la [matrice d'erreurs (EN)](../../../03-reference/troubleshooting-codes/error-and-alert-matrix.md).
+- Consultez la table des catégories dans la
+  [matrice d'erreurs (EN)](../../../03-reference/troubleshooting-codes/error-and-alert-matrix.md).
 
 ## Procédure
 
@@ -19,11 +21,14 @@ ssh -o ConnectTimeout=5 -p 22 admin@db-host "echo ok"
 
 3. Si la commande interne retourne `rc == 127` (`MISSING_BINARY`), installez le client ou vérifiez `$PATH`.
 
-4. Si la catégorie est `AUTH_FAILURE`, vérifiez la variable `CIS_DB_PASSWORD` et les droits du fichier `.my.cnf` ou `.pgpass`.
+4. Si la catégorie est `AUTH_FAILURE`, vérifiez la variable `CIS_DB_PASSWORD` et les droits du fichier `.my.cnf`
+   ou `.pgpass`.
 
-5. **ATTENTION :** Corrigez la configuration d'accès avant de redémarrer l'audit sur une base active. Des tentatives répétées déclenchent le verrouillage du compte de service.
+5. **ATTENTION :** Corrigez la configuration d'accès avant de redémarrer l'audit sur une base active.
+   Des tentatives répétées déclenchent le verrouillage du compte de service.
 
-6. Si la commande interne retourne `rc == 126` (`PERMISSION_DENIED`), lancez avec `--sudo` lorsque la politique système l'autorise.
+6. Si la commande interne retourne `rc == 126` (`PERMISSION_DENIED`), lancez avec `--sudo` lorsque la politique
+   système l'autorise.
 
 7. Si la catégorie est `SYNTAX_ERROR`, exécutez `python3 audit_cis.py --help` et corrigez les options CLI.
 
@@ -39,4 +44,8 @@ ssh -o ConnectTimeout=5 -p 22 admin@db-host "echo ok"
 
 ---
 
-Références : [Guides pratiques](../index.md) · [Référence FR](../../03-reference/index.md) · [Explications FR](../../04-explications/index.md) · [Matrice d'erreurs (EN)](../../../03-reference/troubleshooting-codes/error-and-alert-matrix.md)
+Références :
+
+- [Guides pratiques](../index.md) · [Référence FR](../../03-reference/index.md)
+- [Explications FR](../../04-explications/index.md)
+- [Matrice d'erreurs (EN)](../../../03-reference/troubleshooting-codes/error-and-alert-matrix.md)
