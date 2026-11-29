@@ -26,5 +26,6 @@ Normative failure taxonomy in `audit_diagnostics.CommandFailureClassifier` (`aud
 
 ## Related Documentation
 
-- [CLI Flags & Exit Codes](../cli-and-scripts/cli-flags-and-exit-codes.md) · [Targets & Transport Matrix](../configuration/targets-and-transport-matrix.md)
+- [CLI Flags & Exit Codes](../cli-and-scripts/cli-flags-and-exit-codes.md)
+- [Targets & Transport Matrix](../configuration/targets-and-transport-matrix.md)
 - [Explanation Index](../../04-explanation/index.md)

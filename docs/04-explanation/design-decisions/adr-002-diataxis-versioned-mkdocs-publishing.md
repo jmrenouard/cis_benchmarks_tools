@@ -44,4 +44,5 @@ rewrites links. `scripts/build_versioned_docs.py` builds `/main/` (`/dev/`) and 
 ## Related Documentation
 
 - [CLI Flags & Exit Codes](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
-- [Integrate SARIF CI](../../02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md) · [Four-Tier PSL Architecture](../architecture-overview/four-tier-psl-audit-architecture.md)
+- [Integrate SARIF CI](../../02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md)
+- [Four-Tier PSL Architecture](../architecture-overview/four-tier-psl-audit-architecture.md)

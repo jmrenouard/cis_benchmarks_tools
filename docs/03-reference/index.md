@@ -15,4 +15,5 @@ Normative specifications for **CIS Benchmarks Tools Suite** `v2.10.0`.
 | [Roadmap](../../ROADMAP.md) · [Release `v2.10.0`](../RELEASE_NOTES_v2.10.0.md) | Milestones and scoring rules |
 | [Action Logbook](../ACTION_LOGBOOK.md) · [RCA Register](../RCA_REGISTER.md) | Traceability logs and registers |
 
-- [Portal](../index.md) · [Tutorials](../01-tutorials/index.md) · [How-To Guides](../02-how-to-guides/index.md) · [Explanation](../04-explanation/index.md)
+- [Portal](../index.md) · [Tutorials](../01-tutorials/index.md)
+- [How-To Guides](../02-how-to-guides/index.md) · [Explanation](../04-explanation/index.md)
