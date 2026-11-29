@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-156 — fix(docs): repair RHEL9 tutorial/how-to snippets, STE Rule 7.1, cross-links, and MD013 (Issue `#789`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#789` | **Branch**: `fix/issue-789-tutorials-howtos-ste`
+- **Request**: Fix RHEL9 JSON `d.get('target', d['benchmark'])` snippets, replace `**WARNING:**` with `**CAUTION:**` in Security How-To, add direct Ref/Expl links in all 4 How-To guides, and wrap MD013 lines `<= 120` chars.
+- **Changes**: Updated `docs/01-tutorials/{01-first-local-and-docker-audit.md,02-sarif-and-dry-run-remediation-lab.md}`, `docs/02-how-to-guides/index.md`, and all 4 guides under `docs/02-how-to-guides/{deployment,operations,incident-response,security}/`.
+- **Result**: `ste_check.py --mode procedural --lang en` 0 errors/warnings; `pre_commit_checks.py` 8/8 (`361` tests OK); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-155 — fix(docs): remove historical tag version bleed and align privacy exclusions (Issue `#787`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#787` | **Branch**: `fix/issue-787-version-bleed-privacy`
 - **Request**: Fix historical tag `v2.10.0` version bleed on overlaid `docs/index.md`, align `*.log`/`*.pdf` privacy regexes, wrap MD013 lines, and add social names + LightPath link in `mkdocs.yml` / `mkdocs.fr.yml`.

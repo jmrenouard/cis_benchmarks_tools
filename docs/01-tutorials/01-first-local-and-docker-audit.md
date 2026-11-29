@@ -30,7 +30,7 @@ Expected output lists `18 Benchmarks / 887 Controls`.
 
 ```bash
 python3 audit_cis.py --target rhel9 --local --format json -o /tmp/cis-lab/rhel9.json
-python3 -c "import json; d=json.load(open('/tmp/cis-lab/rhel9.json')); print(d['target'], d['overall_score'], d['total_checks'])"
+python3 -c "import json; d=json.load(open('/tmp/cis-lab/rhel9.json')); print(d.get('target', d['benchmark']), d['overall_score'], d['total_checks'])"
 ```
 
 ## Step 3: Run a Disposable Docker Audit with Offline SVG HTML
@@ -52,4 +52,6 @@ rm -rf /tmp/cis-lab
 ## Next Steps
 
 - [Tutorial 2: SARIF & Dry-Run Lab](02-sarif-and-dry-run-remediation-lab.md)
-- [How-To Guides](../02-how-to-guides/index.md) · [Reference](../03-reference/index.md) · [Explanation](../04-explanation/index.md)
+- [How-To Guides](../02-how-to-guides/index.md)
+- [Reference](../03-reference/index.md)
+- [Explanation](../04-explanation/index.md)
