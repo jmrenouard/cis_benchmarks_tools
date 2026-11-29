@@ -8,16 +8,28 @@ hide:
 
 <div class="cis-hero"><img src="assets/header-banner.svg" alt="CIS Benchmarks Tools Suite" /></div>
 
-# CIS Benchmarks Tools Suite (v2.10.0)
+# CIS Benchmarks Tools Suite
 
 Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
 [https://cis-benchmarks.lightpath.fr/](https://cis-benchmarks.lightpath.fr/).
 
 <div class="cis-metrics">
-  <div class="cis-metric"><span class="cis-metric-value">18 Targets / 887 Controls</span><span class="cis-metric-label">MariaDB, MySQL, PG, Mongo, Cassandra, RHEL</span></div>
-  <div class="cis-metric"><span class="cis-metric-value">100% Python PSL</span><span class="cis-metric-label">Zero pip · Inline SVG</span></div>
-  <div class="cis-metric"><span class="cis-metric-value">4 Transport Tiers</span><span class="cis-metric-label">Local · Docker · SSH · SSH Docker</span></div>
-  <div class="cis-metric"><span class="cis-metric-value">5-State + SARIF</span><span class="cis-metric-label">SARIF v2.1.0 · Dry-Run Fix</span></div>
+  <div class="cis-metric">
+    <span class="cis-metric-value">18 Targets / 887 Controls</span>
+    <span class="cis-metric-label">MariaDB, MySQL, PG, Mongo, Cassandra, RHEL</span>
+  </div>
+  <div class="cis-metric">
+    <span class="cis-metric-value">100% Python PSL</span>
+    <span class="cis-metric-label">Zero pip · Inline SVG</span>
+  </div>
+  <div class="cis-metric">
+    <span class="cis-metric-value">4 Transport Tiers</span>
+    <span class="cis-metric-label">Local · Docker · SSH · SSH Docker</span>
+  </div>
+  <div class="cis-metric">
+    <span class="cis-metric-value">5-State + SARIF</span>
+    <span class="cis-metric-label">SARIF v2.1.0 · Dry-Run Fix</span>
+  </div>
 </div>
 
 <div class="cis-actions" markdown>
@@ -75,7 +87,8 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
     - [CLI Flags & Exit Codes](03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
     - [Targets & Transport Matrix](03-reference/configuration/targets-and-transport-matrix.md)
     - [Error & Alert Matrix](03-reference/troubleshooting-codes/error-and-alert-matrix.md)
-    - [Targets Spec](../documentation/specifications/benchmark-targets.md) · [Metrics Spec](../documentation/specifications/reporting-and-metrics.md)
+    - [Targets Spec](../documentation/specifications/benchmark-targets.md)
+    - [Metrics Spec](../documentation/specifications/reporting-and-metrics.md)
 
 -   :material-lightbulb-outline:{ .lg .middle } **4. Explanation (`04-explanation/`)**
 
@@ -86,8 +99,9 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
     - [Explanation Index](04-explanation/index.md)
     - [Four-Tier PSL Architecture](04-explanation/architecture-overview/four-tier-psl-audit-architecture.md)
     - [ADR-001: PSL-Only & Offline SVG](04-explanation/design-decisions/adr-001-psl-only-and-offline-svg.md)
-    - [ADR-002: Versioned MkDocs Portal](04-explanation/design-decisions/adr-002-diataxis-versioned-mkdocs-publishing.md)
-    - [Architecture Spec](../documentation/specifications/architecture.md) · [Transports Spec](../documentation/specifications/execution-contexts.md)
+    - [ADR-002: Versioned Portal](04-explanation/design-decisions/adr-002-diataxis-versioned-mkdocs-publishing.md)
+    - [Architecture Spec](../documentation/specifications/architecture.md)
+    - [Transports Spec](../documentation/specifications/execution-contexts.md)
 
 -   :material-translate:{ .lg .middle } **Overviews & Specs**
 
@@ -96,7 +110,8 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
     Bilingual overviews and QA governance specs.
 
     - [README EN](../README.md) · [FR](../README_fr.md)
-    - [Governance](../documentation/specifications/project-governance.md) · [QA](../documentation/specifications/testing-and-quality-assurance.md)
+    - [Governance Spec](../documentation/specifications/project-governance.md)
+    - [QA Spec](../documentation/specifications/testing-and-quality-assurance.md)
 
 -   :material-history:{ .lg .middle } **Releases & Governance**
 

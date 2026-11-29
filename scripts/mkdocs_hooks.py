@@ -38,7 +38,7 @@ _CODE_RE = re.compile(r"(?s)(?<!`)(`+)(?!`)(.*?)(?<!`)\1(?!`)")
 _REL_RE = re.compile(r"^RELEASE_NOTES_v?(\d+)\.(\d+)\.(\d+)\.md$")
 _SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 _EXCLUDED_TARGET_RE = re.compile(
-    r"(?i)(?:(?:^|/)(?:\.env[^/]*|id_rsa[^/]*)$|\.(?:kdbx|keyx|pid)$|(?:^|/)CIS_DATA/.*\.pdf$)"
+    r"(?i)(?:(?:^|/)(?:\.env[^/]*|id_rsa[^/]*)$|\.(?:kdbx|keyx|pid|log|pdf)$)"
 )
 _HTML_RE = re.compile(r"""(<(?:img|a|source)\b[^>]*?\b(?:src|href)\s*=\s*)(["'])([^"']+)\2""", re.I)
 _MD_RE = re.compile(
@@ -163,7 +163,19 @@ def rewrite_relative_links(
                 return m[0]
             img, lbl, u1, u2, sfx = m.groups()
             lbl = _rw(lbl) if "[" in lbl else lbl
-            res, blk = _res(u1.strip() if u1 is not None else u2, mp)
+            raw_u = u1.strip() if u1 is not None else u2
+            res, blk = _res(raw_u, mp)
+            if (
+                not blk and src == "index.md" and rr != "main" and docs
+                and raw_u.split("#", 1)[0].endswith("RELEASE_NOTES_v2.10.0.md")
+                and not (docs / "RELEASE_NOTES_v2.10.0.md").is_file()
+            ):
+                lbl = f"Release `{rr}` (Roadmap)"
+                res = (
+                    f"{mp}ROADMAP.md"
+                    if ("ROADMAP.md" in rt or (docs / "ROADMAP.md").is_file())
+                    else _vt("overview-en.md", mp)
+                )
             return ("" if img else lbl) if blk else f"{img}[{lbl}]({f'<{res}>' if u1 is not None else res}{sfx})"
 
         return _MD_RE.sub(_sub, text)

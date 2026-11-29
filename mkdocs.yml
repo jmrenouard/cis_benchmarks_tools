@@ -75,10 +75,16 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/jmrenouard/cis_benchmarks_tools
+      name: CIS Benchmarks Tools on GitHub
     - icon: fontawesome/brands/docker
       link: https://hub.docker.com/r/jmrenouard/cis-benchmarks-tools
+      name: CIS Benchmarks Tools on Docker Hub
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/cis-benchmarks-tools/
+      name: CIS Benchmarks Tools on PyPI
+    - icon: fontawesome/solid/globe
+      link: https://www.lightpath.fr
+      name: LightPath
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css

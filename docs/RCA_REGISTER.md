@@ -11,6 +11,15 @@
 
 ## 1. Errors & Bugs Encountered (Root Cause Analysis — RCA)
 
+### RCA-043 — Historical Tag Version Bleed on Overlaid Portal Home and `*.log`/`*.pdf` Exclusion Drift (Issue `#787`)
+- **Date / Linked Action**: `2026-11-29` (`ACT-155` / Issue `#787`)
+- **Observed Symptom**: Overlaid historical tag builds (`v2.9.0`, `v2.9.1`) displayed `v2.10.0` in the portal H1 and `Release \`v2.10.0\`` link label, while `scripts/mkdocs_hooks.py` (`_EXCLUDED_TARGET_RE`) and `scripts/build_versioned_docs.py` (`_PRIVATE_OUTPUT_RE`) only blocked PDFs inside `CIS_DATA/` and omitted `*.log` (diverging from `mkdocs.yml`).
+- **Root Cause Analysis (5 Whys)**: `docs/index.md` hardcoded `(v2.10.0)` in H1 and `mkdocs_hooks.py` rewrote only the target URL of missing `RELEASE_NOTES_v2.10.0.md` links without updating the label; exclusion regexes were duplicated separately from `mkdocs.yml`.
+- **Applied Change / Fix**: Made `docs/index.md` H1 version-neutral, wrapped MD013 lines (`<= 120` chars), rewrote `RELEASE_NOTES_v2.10.0.md` label and target on non-`main` tags when missing, aligned `_EXCLUDED_TARGET_RE` and `_PRIVATE_OUTPUT_RE` to block `*.log` and all `*.pdf`, and added `social` names + LightPath in `mkdocs.yml` / `mkdocs.fr.yml`.
+- **Result & Non-Regression Test**: `pre_commit_checks.py` 8/8 (`361` unit tests pass); E2E multi-version build verifies zero `v2.10.0` bleed in `v2.9.0`/`v2.9.1`.
+
+---
+
 ### RCA-042 — Unconverted Architecture ASCII Diagram, Tutorial 1 `2>/dev/null`, and MariaDB 10.6 Version Drift (Issue `#773`)
 - **Date / Linked Action**: `2026-11-24` (`ACT-148` / Issue `#773`)
 - **Observed Symptom**: `documentation/specifications/architecture.md` (published at `specs/architecture.md`) contained a 40-line ASCII diagram, `docs/01-tutorials/01-first-local-and-docker-audit.md` suppressed cleanup errors with `2>/dev/null` (`IMP-003`), and `README.md` / `README_fr.md` listed MariaDB 10.6 as `v1.3.0` instead of `v1.1.0`.
