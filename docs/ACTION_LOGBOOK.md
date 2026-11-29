@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-155 — fix(docs): remove historical tag version bleed and align privacy exclusions (Issue `#787`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#787` | **Branch**: `fix/issue-787-version-bleed-privacy`
+- **Request**: Fix historical tag `v2.10.0` version bleed on overlaid `docs/index.md`, align `*.log`/`*.pdf` privacy regexes, wrap MD013 lines, and add social names + LightPath link in `mkdocs.yml` / `mkdocs.fr.yml`.
+- **Changes**: Updated `docs/index.md` (version-neutral H1, wrapped lines `<= 120` chars), `scripts/mkdocs_hooks.py` (historical `RELEASE_NOTES_v2.10.0.md` label/target rewrite, aligned `_EXCLUDED_TARGET_RE`), `scripts/build_versioned_docs.py` (`_PRIVATE_OUTPUT_RE`), `mkdocs.yml`, `mkdocs.fr.yml`, and `docs/RCA_REGISTER.md` (`RCA-043`).
+- **Result**: `pre_commit_checks.py` 8/8 (`361` tests OK); E2E build confirms zero `v2.10.0` bleed in `v2.9.0`/`v2.9.1`; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-154 — test(docs): add executable tutorial, how-to, STF100, Mermaid, and i18n checks (Issue `#785`)
 - **Date**: `2026-11-24` | **Status**: `COMPLETED` | **Issue**: `#785` | **Branch**: `test/issue-785-docs-executable-suite`
 - **Request**: Add automated PSL executable documentation checks covering tutorials, How-Tos, ASD-STF100, Mermaid/0 ASCII, EN/FR MkDocs isolation, and fix combined `-o/-j` invocation in FR Tutorial 1.

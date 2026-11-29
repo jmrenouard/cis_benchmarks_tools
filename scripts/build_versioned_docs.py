@@ -18,7 +18,7 @@ DEFAULT_BASE_URL = "https://cis-benchmarks.lightpath.fr"
 _SEMVER_TAG_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 _SAFE_REF_RE = re.compile(r"^[A-Za-z0-9._/\-]+$")
 _PRIVATE_OUTPUT_RE = re.compile(
-    r"(?i)(?:(?:^|/)(?:\.env[^/]*|id_rsa[^/]*)$|\.(?:kdbx|keyx|pid)$|(?:^|/)CIS_DATA/.*\.pdf$)"
+    r"(?i)(?:(?:^|/)(?:\.env[^/]*|id_rsa[^/]*)$|\.(?:kdbx|keyx|pid|log|pdf)$)"
 )
 ALWAYS_OVERLAY_FILES: tuple[str, ...] = (
     "mkdocs.yml", "mkdocs.fr.yml", "scripts/mkdocs_hooks.py",
