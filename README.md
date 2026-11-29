@@ -33,12 +33,12 @@
   - `Not Applicable (N/A)`: Variable, plugin, or feature not applicable in the evaluated environment.
 - 🔑 **Database Authentication & Credentials Injection**:
   - Full support for `--db-user`, `--db-password`, `--db-host`, `--db-port`, `--db-name`, `--defaults-file`, `--auth-db`, and standard environment variables (`MYSQL_PWD`, `PGPASSWORD`, etc.).
-  - Automatic password masking (`***MASKED***`) in audit output logs and HTML reports.
+  - Automatic password masking (`***`) in audit output logs and HTML reports.
 - 🩺 **Zero Command Error & Full Diagnostic Telemetry**: Complete preservation of `stderr` diagnostics without destructive `2>/dev/null` redirection.
 - 📈 **100% Offline Pure Inline SVG Charts**: Donut charts and category progress bars generated natively in Python PSL without CDN or external JavaScript dependencies.
 - 🗄️ **18 Audit Targets & 887 Controls**: Comprehensive coverage for MariaDB, MySQL, PostgreSQL, MongoDB, Apache Cassandra, and Red Hat Enterprise Linux (RHEL 8 / 9 / 10).
 - 🌐 **Multi-Language Support (i18n)**: English (`--lang en`) and French (`--lang fr`) CLI and HTML reports.
-- 📄 **Multi-Format Exporters (`--format html|json|xml|txt`)**: HTML, JSON (SIEM/DevSecOps), XML (JUnit/STIG), and TXT text reports.
+- 📄 **Multi-Format Exporters (`--format html|json|xml|txt|sarif`)**: HTML, JSON (SIEM/DevSecOps), XML (JUnit/STIG), TXT, and SARIF v2.1.0 reports.
 
 ---
 
@@ -168,7 +168,7 @@ python3 audit_cis.py --all
 
 ## 📦 Packaging & Release Pipeline
 
-The suite follows PyPA standards (100% PSL runtime) and publishes automatically to **PyPI** (`pypi-publish.yml`) and **Docker Hub** (`jmrenouard/cis-benchmarks-tools` via `docker-publish.yml`) upon release publication or manual `workflow_dispatch` (including `testpypi` support). See the [Publishing Guide](docs/PUBLISHING.md) and the read-only [MCP `api_executor` Contract](docs/MCP_API_EXECUTOR_CONTRACT.md).
+The suite follows PyPA standards (100% PSL runtime) and publishes automatically to **PyPI** (`pypi-publish.yml`) and **Docker Hub** (`jmrenouard/cis-benchmarks-tools` via `docker-publish.yml`) upon release publication or manual `workflow_dispatch` (including `testpypi` support). Versioned MkDocs Material documentation (`docs-publish.yml`) publishes automatically to [`https://cis-benchmarks.lightpath.fr/`](https://cis-benchmarks.lightpath.fr/). See the [Publishing Guide](docs/PUBLISHING.md) and the read-only [MCP `api_executor` Contract](docs/MCP_API_EXECUTOR_CONTRACT.md).
 
 ---
 
