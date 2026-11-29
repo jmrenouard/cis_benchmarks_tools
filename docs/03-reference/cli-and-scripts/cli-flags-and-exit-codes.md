@@ -25,9 +25,13 @@ Normative CLI and exit-code contract for **CIS Benchmarks Tools Suite** `v2.10.0
 
 ## 2. Companion Modules & Environment Variables
 
-- `audit_orchestrator.py`: `-j/--parallel <N>`, `-f FORMATS`, `-o/--output-dir`.
+- `audit_orchestrator.py`: `-j/--parallel <N>`, `-f FORMATS`, `-o/--output-dir`, `--remediate-dry-run`,
+  `--remediation-format`.
 - `remediation_generator.py`: `--from-report`, `-t/--target`, `-f/--format`, `-o/--output`.
-- Env: `CIS_DB_PASSWORD`, `MYSQL_PWD`, `PGPASSWORD`, `PYTHONUTF8`, `CIS_LIVE_DOCKER_E2E`, `CIS_DOCS_REF`, `CIS_DOCS_SITE_URL`.
+- `scripts/build_versioned_docs.py`: `--output`, `--base-url`, `--main-ref`, `--tags`, `--skip-tags`, `--no-strict`,
+  `--repo-root`.
+- Env: `CIS_DB_PASSWORD`, `MYSQL_PWD`, `PGPASSWORD`, `PYTHONUTF8`, `CIS_LIVE_DOCKER_E2E`, `CIS_DOCS_REF`,
+  `CIS_DOCS_SITE_URL`.
 
 ## 3. Process & Subprocess Exit Codes
 
@@ -36,9 +40,9 @@ Normative CLI and exit-code contract for **CIS Benchmarks Tools Suite** `v2.10.0
 | `0` | CLI / Subprocess | Audit, `--list-targets`, `--auto-detect`, or dry-run passed. |
 | `1` | CLI / Subprocess | Missing script, failed check, `--all` failure, runtime error. |
 | `2` | CLI (`argparse`) | Invalid args or `--remediate-dry-run` missing report/target. |
-| `126` | Subprocess | Permission denied (`CommandFailureClassifier.PERMISSION_DENIED`). |
-| `127` | Subprocess | Missing binary (`CommandFailureClassifier.MISSING_BINARY`). |
-| `-1` | Subprocess | Timeout expiration or driver exception (`TIMEOUT`). |
+| `126` | Subprocess | Permission denied (`FailureCategory.PERMISSION_DENIED`). |
+| `127` | Subprocess | Missing binary (`FailureCategory.MISSING_BINARY`). |
+| `-1` | Subprocess | Timeout expiration or driver exception (`FailureCategory.TIMEOUT`). |
 
 ## Related Documentation
 

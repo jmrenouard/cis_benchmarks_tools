@@ -25,9 +25,12 @@ flowchart LR
 
 - `CIS_DB_PASSWORD`, `MYSQL_PWD`, and `PGPASSWORD` inject via env (never argv); `SecretSanitizer` scrubs logs.
 - `SSHExecutor` rejects `ControlMaster` (`IMP-006`) for Windows safety and concurrency isolation.
-- `calculate_scores` excludes `Manual`, `Not Applicable`, and `Error` from $\text{Attempted} = \text{Pass} + \text{Fail}$.
+- `calculate_scores` excludes `Manual`, `Not Applicable`, and `Error` from
+  $\text{Attempted} = \text{Pass} + \text{Fail}$.
 
 ## Related Documentation
 
-- [CLI Flags & Exit Codes](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md) · [Targets & Scoring](../../03-reference/configuration/targets-and-transport-matrix.md)
-- [Remote Audits](../../02-how-to-guides/deployment/run-remote-ssh-and-docker-audits.md) · [SARIF CI](../../02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md)
+- [CLI Flags & Exit Codes](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
+- [Targets & Scoring](../../03-reference/configuration/targets-and-transport-matrix.md)
+- [Remote Audits](../../02-how-to-guides/deployment/run-remote-ssh-and-docker-audits.md)
+- [SARIF CI](../../02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md)

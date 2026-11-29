@@ -34,8 +34,8 @@ Catalog of all 18 benchmarks (887 controls), 4 transports, 5 states, and scoring
 | 3 | `SSHExecutor` | `REMOTE_SSH_BAREMETAL` | `--mode ssh` / `--remote <user@host>` |
 | 4 | `RemoteSSHContainerExecutor` | `REMOTE_SSH_DOCKER` | `--remote <user@host> --docker <container>` |
 
-`RuntimeDetector.inspect()` probes `/.dockerenv`, `/run/.containerenv`, `/proc/1/cgroup`, `/proc/self/mountinfo`,
-and `id -u` in one batched command.
+`RuntimeDetector.inspect()` probes `/.dockerenv`, `/run/.containerenv`, `/run/systemd/container`,
+`/proc/1/cgroup`, `/proc/self/mountinfo`, and `id -u` in one batched command.
 
 ## 3. Five-State Taxonomy & Standardized Scoring (`cis_core_engine.py`)
 
@@ -57,5 +57,6 @@ $$
 
 ## Related Documentation
 
-- [CLI Flags & Exit Codes](../cli-and-scripts/cli-flags-and-exit-codes.md) · [Error & Alert Matrix](../troubleshooting-codes/error-and-alert-matrix.md)
+- [CLI Flags & Exit Codes](../cli-and-scripts/cli-flags-and-exit-codes.md)
+- [Error & Alert Matrix](../troubleshooting-codes/error-and-alert-matrix.md)
 - [Remote SSH & Docker Audits](../../02-how-to-guides/deployment/run-remote-ssh-and-docker-audits.md)

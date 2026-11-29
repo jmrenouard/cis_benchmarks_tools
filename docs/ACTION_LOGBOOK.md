@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-157 — fix(docs): align Reference enum/flag/probe specs and wrap Reference/Explanation MD013 (Issue `#791`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#791` | **Branch**: `fix/issue-791-reference-explanation-md013`
+- **Request**: Align `FailureCategory` symbols, document `build_versioned_docs.py` and orchestrator remediation flags, add 6th `RuntimeDetector` probe (`/run/systemd/container`), and wrap `03-reference/` and `04-explanation/` lines `<= 120` chars (`MD013`).
+- **Changes**: Updated `docs/03-reference/{index.md,cli-and-scripts/cli-flags-and-exit-codes.md,configuration/targets-and-transport-matrix.md,troubleshooting-codes/error-and-alert-matrix.md}` and `docs/04-explanation/{index.md,architecture-overview/four-tier-psl-audit-architecture.md,design-decisions/adr-001-psl-only-and-offline-svg.md,design-decisions/adr-002-diataxis-versioned-mkdocs-publishing.md}`.
+- **Result**: `pre_commit_checks.py` 8/8 (`361` tests OK); zero `MD013 > 120` violations in EN Reference/Explanation; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-156 — fix(docs): repair RHEL9 tutorial/how-to snippets, STE Rule 7.1, cross-links, and MD013 (Issue `#789`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#789` | **Branch**: `fix/issue-789-tutorials-howtos-ste`
 - **Request**: Fix RHEL9 JSON `d.get('target', d['benchmark'])` snippets, replace `**WARNING:**` with `**CAUTION:**` in Security How-To, add direct Ref/Expl links in all 4 How-To guides, and wrap MD013 lines `<= 120` chars.

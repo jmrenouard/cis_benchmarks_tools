@@ -32,4 +32,5 @@ environment variables.
 ## Related Documentation
 
 - [Targets & Scoring](../../03-reference/configuration/targets-and-transport-matrix.md)
-- [Protect Credentials](../../02-how-to-guides/security/protect-credentials-and-run-mcp-presets.md) · [Triage Errors](../../02-how-to-guides/incident-response/triage-audit-errors-and-auth-failures.md)
+- [Protect Credentials](../../02-how-to-guides/security/protect-credentials-and-run-mcp-presets.md)
+- [Triage Errors](../../02-how-to-guides/incident-response/triage-audit-errors-and-auth-failures.md)
