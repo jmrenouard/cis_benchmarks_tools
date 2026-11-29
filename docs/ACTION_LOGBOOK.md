@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-162 — test(docs): harden Diataxis, STE, MD013/MD046, math, and Vale vocabulary checks (Issue `#801`)
+- **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#801` | **Branch**: `test/issue-801-diataxis-ste-math-vale`
+- **Request**: Extend `tests/test_diataxis_documentation.py` (100% PSL `unittest`) with non-injury `WARNING` guard, direct non-index Ref/Expl link check, EN+FR `MD013` (`<= 120`) and `MD046` checks, expanded `$$`/`$ 2x $` math checks across `README*`/`documentation/specifications/`, expanded STE `Rule 4.2` contractions, and `.vale.ini` `Vocab = CISBenchmarks` + `accept.txt` checks.
+- **Changes**: Updated `tests/test_diataxis_documentation.py`.
+- **Result**: `pre_commit_checks.py` 8/8 (`362+` tests OK); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-161 — test(docs): harden docs-publish checks, on_files stub tests, and historical bleed assertions (Issue `#799`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#799` | **Branch**: `test/issue-799-docs-publish-hardening`
 - **Request**: Harden `.github/workflows/docs-publish.yml` (`*.log`, `*.pdf`, `/dev/`, `/main/fr/`, `/dev/fr/`, quadrant smoke checks), update `tests/test_github_actions_workflows.py`, and extend `tests/test_mkdocs_publishing.py` (`on_files` stub, exclusions, zero-`v2.10.0` bleed, LightPath social).
