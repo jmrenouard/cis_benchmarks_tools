@@ -9,7 +9,7 @@ Read [Reference Index](../../03-reference/index.md) before you start.
 
 ## Safety Instructions
 
-**WARNING:** Never pass `-p` or `--db-password` inside CLI arguments or MCP calls.
+**CAUTION:** Never pass `-p` or `--db-password` inside CLI arguments or MCP calls.
 Command arguments expose plaintext passwords in `ps aux` and `/proc`.
 
 **CAUTION:** Never use `--all`, `--auto-detect`, `--sync-cis`, or `--force` inside MCP presets.
@@ -65,4 +65,7 @@ Forbidden flags break the read-only `cis.mcp.contract.v1` boundary.
 
 ## Related Documentation
 
-- [Reference Index](../../03-reference/index.md) · [Explanation Index](../../04-explanation/index.md)
+- [CLI Flags & Exit Codes](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
+- [Error & Alert Matrix](../../03-reference/troubleshooting-codes/error-and-alert-matrix.md)
+- [ADR-001: PSL-Only & Offline SVG](../../04-explanation/design-decisions/adr-001-psl-only-and-offline-svg.md)
+- [Four-Tier PSL Architecture](../../04-explanation/architecture-overview/four-tier-psl-audit-architecture.md)

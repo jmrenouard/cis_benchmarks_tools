@@ -11,4 +11,5 @@ Operational procedures for **CIS Benchmarks Tools Suite** (`v2.10.0`) written in
 | Security | [Protect Credentials and Run MCP Presets](security/protect-credentials-and-run-mcp-presets.md) | Inject `CIS_DB_PASSWORD` and MCP presets |
 | Security | [MCP Contract](../MCP_API_EXECUTOR_CONTRACT.md) | Read-only JSON, SARIF, dry-run contract |
 
-- [Portal](../index.md) · [Tutorials](../01-tutorials/index.md) · [Reference](../03-reference/index.md) · [Explanation](../04-explanation/index.md)
+- [Portal](../index.md) · [Tutorials](../01-tutorials/index.md)
+- [Reference](../03-reference/index.md) · [Explanation](../04-explanation/index.md)

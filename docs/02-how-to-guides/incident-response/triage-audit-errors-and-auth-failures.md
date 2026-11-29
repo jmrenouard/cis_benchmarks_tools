@@ -46,4 +46,7 @@ Masked `stderr` hides `MISSING_BINARY` and `PERMISSION_DENIED` faults.
 
 ## Related Documentation
 
-- [Reference Index](../../03-reference/index.md) · [Explanation Index](../../04-explanation/index.md)
+- [Error & Alert Matrix](../../03-reference/troubleshooting-codes/error-and-alert-matrix.md)
+- [CLI Flags & Exit Codes](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
+- [Four-Tier PSL Architecture](../../04-explanation/architecture-overview/four-tier-psl-audit-architecture.md)
+- [ADR-001: PSL-Only & Offline SVG](../../04-explanation/design-decisions/adr-001-psl-only-and-offline-svg.md)

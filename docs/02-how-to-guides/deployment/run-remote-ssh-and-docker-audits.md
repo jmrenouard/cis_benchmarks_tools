@@ -58,7 +58,7 @@ Command arguments leak secrets in process listings (`ps aux`).
 2. Inspect JSON output and confirm zero `Error` states:
 
    ```bash
-   python3 -c "import json; d=json.load(open('reports/rhel9_ssh.json')); print(d['target'], d['overall_score'])"
+   python3 -c "import json; d=json.load(open('reports/rhel9_ssh.json')); print(d.get('target', d['benchmark']), d['overall_score'])"
    ```
 
 ## Rollback
@@ -69,4 +69,7 @@ Command arguments leak secrets in process listings (`ps aux`).
 
 ## Related Documentation
 
-- [Reference Index](../../03-reference/index.md) · [Explanation Index](../../04-explanation/index.md)
+- [CLI Flags & Exit Codes](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
+- [Targets & Transport Matrix](../../03-reference/configuration/targets-and-transport-matrix.md)
+- [Error & Alert Matrix](../../03-reference/troubleshooting-codes/error-and-alert-matrix.md)
+- [Four-Tier PSL Architecture](../../04-explanation/architecture-overview/four-tier-psl-audit-architecture.md)
