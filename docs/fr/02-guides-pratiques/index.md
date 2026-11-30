@@ -1,7 +1,7 @@
 # Guides pratiques (FR)
 
-Guides orientés objectif conformes au Français Technique Simplifié (ASD-STF100 Édition 1) : prérequis, procédure,
-vérification et retour arrière.
+Guides orientés objectif avec structure opérationnelle constante : prérequis,
+procédure, vérification et retour arrière.
 
 - **[Audits SSH et Docker distants](deploiement/executer-audits-ssh-et-docker-distants.md)** — Exécuter `audit_cis.py`
   par SSH et conteneurs Docker.
@@ -15,4 +15,5 @@ vérification et retour arrière.
 Navigation :
 
 - [Accueil FR](../index.md) · [Tutoriels](../01-tutoriels/index.md)
-- [Référence](../03-reference/index.md) · [Explications](../04-explications/index.md)
+- [Référence](../03-reference/index.md) ·
+  [Explications](../04-explications/index.md)

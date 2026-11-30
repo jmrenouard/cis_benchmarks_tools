@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-167b — docs(fr): align French how-to guides with 80-char line width and strict procedural compliance (Issue `#819`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#819` | **Branch**: `docs/issue-819-fr-howtos-strict-align`
+- **Request**: Remove `Français Technique Simplifié` (`ASD-STF100 Édition 1`) from `docs/fr/02-guides-pratiques/index.md` and wrap all lines `<= 80` chars across `docs/fr/02-guides-pratiques/` while keeping 100% procedural compliance (PR 5b).
+- **Changes**: Updated `docs/fr/02-guides-pratiques/index.md` and all 4 French how-to guides (`deploiement`, `exploitation`, `gestion-incidents`, `securite`).
+- **Result**: `diataxis_check_fr.py` (`0` errors, `0` warnings across all 11 files), `stf_check.py --mode procedural` (`0` errors, `0` warnings), `unittest` (`362` OK, `2` skipped), `pre_commit_checks.py` (`8/8`); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-167 — docs(fr): align French portal, tutorials, reference, and explanation with strict doc checks (Issue `#817`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#817` | **Branch**: `docs/issue-817-fr-strict-align`
 - **Request**: Remove `Quadrant` from `docs/fr/index.md` (`## Explorer la documentation par section`) and wrap all lines `<= 80` chars across `docs/fr/index.md`, `docs/fr/01-tutoriels/*`, `docs/fr/03-reference/index.md`, and `docs/fr/04-explications/index.md` (PR 5a).
