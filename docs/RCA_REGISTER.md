@@ -676,8 +676,8 @@
 - **Description**: Formal `cis.mcp.contract.v1` contract and declarative read-only preset catalog (`cis_list_targets`, `cis_audit_json`, `cis_audit_sarif`, `cis_remediate_dry_run`) with automated CLI flag and 18-target parity validation (`ACT-131`, Issue `#739`).
 
 ### IDEA-013 — Bilingual Hands-On Tutorial & Operational Runbook Expansion
-- **Priority / Target**: `In Progress` · `docs/01-tutorials/`, `docs/02-how-to-guides/`, `docs/fr/`, `mkdocs.yml`, `mkdocs.fr.yml`
-- **Description**: Expand English and French sandbox tutorials and strict operational runbooks in atomic `< 15,000`-char PRs; landed EN tutorials (`#825`), FR tutorials (`#827`), EN deploy/ops (`#829`), EN incident/sec (`#831`), and FR deploy/ops (`ACT-174`, `#833`).
+- **Priority / Target**: `Completed ✅` · `docs/01-tutorials/`, `docs/02-how-to-guides/`, `docs/fr/`, `mkdocs.yml`, `mkdocs.fr.yml`
+- **Description**: Expand English and French sandbox tutorials and strict operational runbooks in atomic `< 15,000`-char PRs; landed all 6 core batches: EN tutorials (`#825`), FR tutorials (`#827`), EN deploy/ops (`#829`), EN incident/sec (`#831`), FR deploy/ops (`#833`), and FR incident/sec (`ACT-175`, `#835`).
 
 
 

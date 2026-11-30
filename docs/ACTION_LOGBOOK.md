@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-175 — docs(fr): add French incident-response and security how-to guides (Issue `#835`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#835` | **Branch**: `docs/issue-835-fr-howto-ir-sec`
+- **Request**: Add French Incident Response (SSH/Docker/timeout recovery) and Security (least-privilege read-only audit roles, option file lockdown, dry-run remediation inspection) how-to guides mirroring EN Batch B, and register both in `docs/fr/02-guides-pratiques/index.md` and `mkdocs.fr.yml`.
+- **Changes**: Added `docs/fr/02-guides-pratiques/gestion-incidents/corriger-echecs-ssh-docker-et-timeouts.md` and `docs/fr/02-guides-pratiques/securite/securiser-remediation-dry-run-et-roles-moindre-privilege.md`; updated `docs/fr/02-guides-pratiques/index.md`, `mkdocs.fr.yml`, `docs/RCA_REGISTER.md` (`IDEA-013`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`363` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `stf_check.py`, and `diataxis_check_fr.py` (`0` errors, `0` warnings) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-174 — docs(fr): add French deployment and operations how-to guides for databases, RHEL, fleet audits, and CIS sync (Issue `#833`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#833` | **Branch**: `docs/issue-833-fr-howto-deploy-ops`
 - **Request**: Add French Deployment and Operations how-to guides mirroring EN Batch A (PostgreSQL/MongoDB/Cassandra/RHEL auditing, `--auto-detect`, `--all`, `--verify-cis`, `--sync-cis --dry-run`, multi-format exports), and register both in `docs/fr/02-guides-pratiques/index.md` and `mkdocs.fr.yml`.

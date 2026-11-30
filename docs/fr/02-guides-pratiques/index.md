@@ -13,8 +13,12 @@ procédure, vérification et retour arrière.
   `--auto-detect`, `--all`, `--verify-cis` et `--sync-cis`.
 - **[Triage des erreurs et authentification](gestion-incidents/trier-erreurs-audit-et-authentification.md)** — Examiner
   `TIMEOUT`, `AUTH_FAILURE` et `PERMISSION_DENIED`.
+- **[Échecs SSH, Docker et délais d'attente](gestion-incidents/corriger-echecs-ssh-docker-et-timeouts.md)** — Corriger
+  `--ssh-port`, `-i`, `--sudo`, `-c` et clients absents.
 - **[Protection des identifiants et presets MCP](securite/proteger-identifiants-et-presets-mcp.md)** — Protéger
   `CIS_DB_PASSWORD` et appliquer `SecretSanitizer`.
+- **[Remédiation dry-run et moindre privilège](securite/securiser-remediation-dry-run-et-roles-moindre-privilege.md)** —
+  Créer un rôle en lecture seule et valider les plans dry-run.
 
 Navigation :
 

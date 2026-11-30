@@ -148,7 +148,9 @@ nav:
       - Intégration SARIF et CI/CD: fr/02-guides-pratiques/exploitation/integrer-sarif-et-remediation-ci.md
       - Audits de parc et synchronisation CIS: fr/02-guides-pratiques/exploitation/automatiser-audits-parc-et-sync-cis.md
       - Triage des erreurs et authentification: fr/02-guides-pratiques/gestion-incidents/trier-erreurs-audit-et-authentification.md
+      - Échecs SSH, Docker et délais d'attente: fr/02-guides-pratiques/gestion-incidents/corriger-echecs-ssh-docker-et-timeouts.md
       - Protection des identifiants et presets MCP: fr/02-guides-pratiques/securite/proteger-identifiants-et-presets-mcp.md
+      - Remédiation dry-run et moindre privilège: fr/02-guides-pratiques/securite/securiser-remediation-dry-run-et-roles-moindre-privilege.md
   - Référence:
       - fr/03-reference/index.md
   - Explications:
