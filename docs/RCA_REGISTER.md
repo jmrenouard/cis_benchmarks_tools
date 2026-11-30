@@ -680,8 +680,8 @@
 - **Description**: Expand English and French sandbox tutorials and strict operational runbooks in atomic `< 15,000`-char PRs; landed all 6 core batches: EN tutorials (`#825`), FR tutorials (`#827`), EN deploy/ops (`#829`), EN incident/sec (`#831`), FR deploy/ops (`#833`), and FR incident/sec (`ACT-175`, `#835`).
 
 ### IDEA-014 — Native 100% PSL Read-Only JSON-RPC 2.0 MCP Stdio Server (`mcp_server.py`)
-- **Priority / Target**: `In Progress` · `mcp_server.py`, `pyproject.toml`, `tests/test_mcp_server.py`, `docs/`
-- **Description**: Native PSL read-only MCP stdio server (`cis-mcp-server`) split across two atomic PRs (`IMP-004`): Part 1 core JSON-RPC 2.0 loop, 3 resources, CLI flags, `cis_list_targets`, and `cis_verify_specs` (`ACT-176`, `#837`).
+- **Priority / Target**: `Completed ✅` · `mcp_server.py`, `pyproject.toml`, `tests/test_mcp_server.py`, `docs/`
+- **Description**: Native PSL read-only MCP stdio server (`cis-mcp-server`) split across two atomic PRs (`IMP-004`): Part 1 core JSON-RPC 2.0 loop, 3 resources, CLI flags, `cis_list_targets`, `cis_verify_specs` (`ACT-176`, `#837`); Part 2 `cis_audit_json`, `cis_audit_sarif`, `cis_remediate_dry_run`, forbidden-flag/secret boundary, and SHA-256 tracing (`ACT-177`, `#839`).
 
 
 
