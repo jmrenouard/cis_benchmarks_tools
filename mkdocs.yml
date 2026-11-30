@@ -137,8 +137,10 @@ nav:
       - 02-how-to-guides/index.md
       - Deployment:
           - 02-how-to-guides/deployment/run-remote-ssh-and-docker-audits.md
+          - 02-how-to-guides/deployment/audit-postgresql-mongodb-cassandra-and-rhel.md
       - Operations:
           - 02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md
+          - 02-how-to-guides/operations/automate-fleet-audits-and-cis-sync.md
       - Incident Response:
           - 02-how-to-guides/incident-response/triage-audit-errors-and-auth-failures.md
       - Security:

@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-172 — docs(en): add English deployment and operations how-to guides for databases, RHEL, fleet audits, and CIS sync (Issue `#829`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#829` | **Branch**: `docs/issue-829-en-howto-deploy-ops`
+- **Request**: Add English Deployment and Operations how-to guides covering PostgreSQL/MongoDB/Cassandra/RHEL auditing, `--auto-detect`, `--all`, `--verify-cis`, `--sync-cis --dry-run`, and multi-format exports, and register both in `docs/02-how-to-guides/index.md` and `mkdocs.yml`.
+- **Changes**: Added `docs/02-how-to-guides/deployment/audit-postgresql-mongodb-cassandra-and-rhel.md` and `docs/02-how-to-guides/operations/automate-fleet-audits-and-cis-sync.md`; updated `docs/02-how-to-guides/index.md`, `mkdocs.yml`, `docs/RCA_REGISTER.md` (`IDEA-013`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`363` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `ste_check.py`, and `diataxis_check.py` (`0` errors, `0` warnings) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-171 — docs(fr): add French multi-engine auto-detect and CIS sync verification tutorials (Issue `#827`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#827` | **Branch**: `docs/issue-827-fr-tutorials-03-04`
 - **Request**: Add French sandbox tutorials 03 (`--auto-detect`, multi-engine auditing, bilingual `-l`, multi-format `-f`) and 04 (`--verify-cis`, `--sync-cis --dry-run`, 5 compliance states, offline `--remediate-dry-run --from-report`), update `docs/fr/01-tutoriels/index.md` and `mkdocs.fr.yml`, and raise the French tutorial test floor (`>= 4`).

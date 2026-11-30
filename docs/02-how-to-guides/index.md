@@ -6,7 +6,9 @@ Operational procedures and on-call runbooks for
 | Category | Guide | Purpose |
 | :--- | :--- | :--- |
 | Deployment | [Run Remote SSH and Docker Audits](deployment/run-remote-ssh-and-docker-audits.md) | Audit containers, SSH hosts, remote Docker |
+| Deployment | [Audit PostgreSQL, MongoDB, Cassandra, and RHEL](deployment/audit-postgresql-mongodb-cassandra-and-rhel.md) | Audit PostgreSQL, MongoDB, Cassandra, RHEL |
 | Operations | [Integrate SARIF and Remediation in CI](operations/integrate-sarif-and-remediation-ci.md) | Export SARIF v2.1.0 and dry-run fixes |
+| Operations | [Automate Fleet Audits and CIS Sync](operations/automate-fleet-audits-and-cis-sync.md) | Auto-detect, `--all`, sync, all 5 formats |
 | Operations | [Publishing Guide](../PUBLISHING.md) | Build wheels and publish releases |
 | Incident | [Triage Audit Errors and Auth Failures](incident-response/triage-audit-errors-and-auth-failures.md) | Classify `Error` states and auth faults |
 | Security | [Protect Credentials and Run MCP Presets](security/protect-credentials-and-run-mcp-presets.md) | Inject `CIS_DB_PASSWORD` and MCP presets |
