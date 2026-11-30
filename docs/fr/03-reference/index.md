@@ -1,6 +1,7 @@
 # Référence technique (FR)
 
-Tables des 18 cibles CIS, options CLI de `audit_cis.py` et références détaillées.
+Tables des 18 cibles CIS, options CLI de `audit_cis.py` et références
+détaillées.
 
 | Famille | Cibles (`-t`) | Version |
 | :--- | :--- | :--- |
@@ -17,5 +18,6 @@ Tables des 18 cibles CIS, options CLI de `audit_cis.py` et références détaill
 
 Navigation :
 
-- [Accueil FR](../index.md) · [Guides pratiques](../02-guides-pratiques/index.md)
+- [Accueil FR](../index.md) ·
+  [Guides pratiques](../02-guides-pratiques/index.md)
 - [Explications](../04-explications/index.md)

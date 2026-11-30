@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-167 — docs(fr): align French portal, tutorials, reference, and explanation with strict doc checks (Issue `#817`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#817` | **Branch**: `docs/issue-817-fr-strict-align`
+- **Request**: Remove `Quadrant` from `docs/fr/index.md` (`## Explorer la documentation par section`) and wrap all lines `<= 80` chars across `docs/fr/index.md`, `docs/fr/01-tutoriels/*`, `docs/fr/03-reference/index.md`, and `docs/fr/04-explications/index.md` (PR 5a).
+- **Changes**: Updated `docs/fr/index.md`, `docs/fr/01-tutoriels/{index.md,01-premier-audit-local-et-docker.md,02-lab-sarif-et-remediation.md}`, `docs/fr/03-reference/index.md`, and `docs/fr/04-explications/index.md`.
+- **Result**: `unittest` (`362` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), and `diataxis_check_fr.py` (`0` errors in all modified FR files); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-166c — docs(en): align publishing guide with strict doc checks (Issue `#815`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#815` | **Branch**: `docs/issue-815-en-publishing`
 - **Request**: Remove `Diátaxis` references, remove semicolons (`;`), and wrap all lines `<= 80` chars in `docs/PUBLISHING.md` (PR 4c).
