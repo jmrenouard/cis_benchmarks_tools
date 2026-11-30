@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-165 — docs(en): align reference and explanation docs with strict doc checks (Issue `#809`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#809` | **Branch**: `docs/issue-809-en-ref-expl`
+- **Request**: Remove register references (`IMP-005`, `IMP-006`, `IMP-001`, `Action Logbook`, `RCA Register`), remove semicolons, split scoring math into Column-0 `$$` blocks, and wrap lines `<= 80` chars across `docs/03-reference/` and `docs/04-explanation/`.
+- **Changes**: Updated `docs/03-reference/{index.md,cli-and-scripts/cli-flags-and-exit-codes.md,configuration/targets-and-transport-matrix.md,troubleshooting-codes/error-and-alert-matrix.md}` and `docs/04-explanation/{index.md,architecture-overview/four-tier-psl-audit-architecture.md,design-decisions/adr-001-psl-only-and-offline-svg.md}`.
+- **Result**: `unittest` (`362+` OK), `pre_commit_checks.py` (8/8), and `diataxis_check.py` 0 errors on `docs/03-reference/` and `docs/04-explanation/`; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-164b — docs(en): align how-to guides with strict 80-char and methodology-free checks (Issue `#807`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#807` | **Branch**: `docs/issue-807-en-howtos`
 - **Request**: Remove `ASD-STE100` from `docs/02-how-to-guides/index.md` and wrap all flagged lines `<= 80` chars across `docs/02-how-to-guides/*.md` while preserving `ste_check.py --mode procedural` (0 errors/0 warnings), `**CAUTION:**`, verification/rollback, and direct links.

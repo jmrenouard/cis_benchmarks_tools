@@ -1,6 +1,7 @@
 # CLI Flags, Scripts, Environment Variables, and Exit Codes
 
-Normative CLI and exit-code contract for **CIS Benchmarks Tools Suite** `v2.10.0` (`audit_cis.py`).
+Normative CLI and exit-code contract for **CIS Benchmarks Tools Suite**
+`v2.10.0` (`audit_cis.py`).
 
 ## 1. Unified CLI Options (`audit_cis.py` / `audit-cis`)
 
@@ -25,13 +26,14 @@ Normative CLI and exit-code contract for **CIS Benchmarks Tools Suite** `v2.10.0
 
 ## 2. Companion Modules & Environment Variables
 
-- `audit_orchestrator.py`: `-j/--parallel <N>`, `-f FORMATS`, `-o/--output-dir`, `--remediate-dry-run`,
-  `--remediation-format`.
-- `remediation_generator.py`: `--from-report`, `-t/--target`, `-f/--format`, `-o/--output`.
-- `scripts/build_versioned_docs.py`: `--output`, `--base-url`, `--main-ref`, `--tags`, `--skip-tags`, `--no-strict`,
-  `--repo-root`.
-- Env: `CIS_DB_PASSWORD`, `MYSQL_PWD`, `PGPASSWORD`, `PYTHONUTF8`, `CIS_LIVE_DOCKER_E2E`, `CIS_DOCS_REF`,
-  `CIS_DOCS_SITE_URL`.
+- `audit_orchestrator.py`: `-j/--parallel <N>`, `-f FORMATS`, `-o/--output-dir`,
+  `--remediate-dry-run`, `--remediation-format`.
+- `remediation_generator.py`: `--from-report`, `-t/--target`, `-f/--format`,
+  `-o/--output`.
+- `scripts/build_versioned_docs.py`: `--output`, `--base-url`, `--main-ref`,
+  `--tags`, `--skip-tags`, `--no-strict`, `--repo-root`.
+- Env: `CIS_DB_PASSWORD`, `MYSQL_PWD`, `PGPASSWORD`, `PYTHONUTF8`,
+  `CIS_LIVE_DOCKER_E2E`, `CIS_DOCS_REF`, `CIS_DOCS_SITE_URL`.
 
 ## 3. Process & Subprocess Exit Codes
 
