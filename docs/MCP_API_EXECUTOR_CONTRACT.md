@@ -79,3 +79,21 @@
 - `SecretSanitizer` redacts all report strings from untrusted outputs.
 - `api_executor` traces must record preset name, sanitized args, exit code,
   and SHA-256 digest of generated output files.
+
+## 5. Native JSON-RPC 2.0 Stdio MCP Server
+
+- **Entrypoints:** `python3 mcp_server.py` or `cis-mcp-server` (100% PSL ONLY,
+  MCP protocol `2024-11-05`, stdio loop with `stderr` diagnostics).
+- **CLI Flags:** `--check` (JSON health summary), `--print-client-config`
+  (`mcpServers` JSON snippet), `--version`, or no flags (JSON-RPC 2.0 loop).
+- **Methods:** `initialize`, `notifications/initialized`, `ping`, `tools/list`,
+  `tools/call`, `resources/list`, `resources/read`.
+- **5 Read-Only Tools** (`readOnlyHint: true`, `destructiveHint: false`):
+  `cis_list_targets`, `cis_verify_specs`, `cis_audit_json`, `cis_audit_sarif`,
+  and `cis_remediate_dry_run`.
+- **3 Read-Only Resources:** `cis://targets` (`application/json`),
+  `cis://presets` (`application/json`), `cis://contract` (`text/markdown`).
+- **Boundary:** Reject unknown methods/tools (`-32601`), invalid params
+  (`-32602`), parse errors (`-32700`), and forbidden flags. Inject passwords
+  via `CIS_DB_PASSWORD` only, redact via `SecretSanitizer`, and emit
+  `output_sha256` digests.

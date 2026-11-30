@@ -133,6 +133,7 @@ nav:
       - 01-tutorials/02-sarif-and-dry-run-remediation-lab.md
       - 01-tutorials/03-multi-engine-and-auto-detect-lab.md
       - 01-tutorials/04-cis-sync-and-compliance-verification-lab.md
+      - 01-tutorials/05-mcp-server-and-ai-agent-lab.md
   - How-To Guides:
       - 02-how-to-guides/index.md
       - Deployment:
@@ -141,6 +142,7 @@ nav:
       - Operations:
           - 02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md
           - 02-how-to-guides/operations/automate-fleet-audits-and-cis-sync.md
+          - 02-how-to-guides/operations/deploy-and-connect-mcp-server.md
       - Incident Response:
           - 02-how-to-guides/incident-response/triage-audit-errors-and-auth-failures.md
           - 02-how-to-guides/incident-response/recover-from-ssh-docker-and-timeout-failures.md

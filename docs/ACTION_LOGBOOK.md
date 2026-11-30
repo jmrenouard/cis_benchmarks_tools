@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-178 — docs(en): add English MCP server tutorial, operations guide, and contract Section 5 (Issue `#841`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#841` | **Branch**: `docs/issue-841-en-mcp-docs`
+- **Request**: Document `mcp_server.py` / `cis-mcp-server` in English with Tutorial 05 (`/tmp/cis-mcp-lab`), Operations guide (`deploy-and-connect-mcp-server.md`), Section 5 of `docs/MCP_API_EXECUTOR_CONTRACT.md`, and updated indexes/`mkdocs.yml`.
+- **Changes**: Added `docs/01-tutorials/05-mcp-server-and-ai-agent-lab.md` and `docs/02-how-to-guides/operations/deploy-and-connect-mcp-server.md`; updated `docs/MCP_API_EXECUTOR_CONTRACT.md`, `docs/01-tutorials/index.md`, `docs/02-how-to-guides/index.md`, `mkdocs.yml`, `docs/RCA_REGISTER.md` (`IDEA-014`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `mcp_server.py --check` (`ok: true`, `5` tools), `unittest` (`365` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `ste_check.py`, and `diataxis_check.py` (`0` errors) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-177 — feat(mcp): add read-only audit, SARIF, and dry-run remediation tools to PSL MCP server (Issue `#839`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#839` | **Branch**: `feat/issue-839-mcp-server-tools`
 - **Request**: Complete Part 2 of `mcp_server.py` by adding `cis_audit_json`, `cis_audit_sarif` (`validate_sarif_document`), and `cis_remediate_dry_run` (`dry_run=True`), 10 hardcoded forbidden flags, `CIS_DB_PASSWORD` env-only boundary, `SecretSanitizer` + SHA-256 tracing, 5-tool `--check` assertion, and full tests.
