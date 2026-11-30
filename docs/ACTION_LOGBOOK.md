@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-176 — feat(mcp): add native PSL read-only MCP JSON-RPC 2.0 stdio server core (Issue `#837`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#837` | **Branch**: `feat/issue-837-mcp-server-core`
+- **Request**: Implement Part 1 of the 100% PSL read-only JSON-RPC 2.0 MCP stdio server (`mcp_server.py`: `initialize`, `ping`, `tools/*`, `resources/*`, `--check`, `--print-client-config`, `--version`, `cis_list_targets`, `cis_verify_specs`), register `cis-mcp-server` in `pyproject.toml`, and add `tests/test_mcp_server.py`.
+- **Changes**: Added `mcp_server.py` and `tests/test_mcp_server.py`; updated `pyproject.toml`, `docs/RCA_REGISTER.md` (`IDEA-014`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`364` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; `mcp_server.py --check` returns `ok: true` (`18` targets, `887` controls); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-175 — docs(fr): add French incident-response and security how-to guides (Issue `#835`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#835` | **Branch**: `docs/issue-835-fr-howto-ir-sec`
 - **Request**: Add French Incident Response (SSH/Docker/timeout recovery) and Security (least-privilege read-only audit roles, option file lockdown, dry-run remediation inspection) how-to guides mirroring EN Batch B, and register both in `docs/fr/02-guides-pratiques/index.md` and `mkdocs.fr.yml`.
