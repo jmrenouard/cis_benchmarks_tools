@@ -124,6 +124,30 @@ def _non_idx(quad: str) -> list[Path]:
     return [p for p in sorted((DOCS / quad).rglob("*.md")) if p.name.lower() != "index.md"]
 
 
+_METH_RE = re.compile(
+    r"\b(?:diataxis|diátaxis|asd[-\s]?st[ef]100|st[ef][-\s]?100|"
+    r"simplified\s+technical\s+english|français\s+technique\s+simplifié|quadrants?)\b",
+    re.I,
+)
+_REG_REF_RE = re.compile(
+    r"\b(?:ACTION_LOGBOOK|RCA_REGISTER|ACT-\d+|RCA-\d+|IMP-\d+|APP-\d+|IDEA-\d+|"
+    r"action\s+logbook|rca\s+register)\b",
+    re.I,
+)
+_MD_LINK_RE = re.compile(r"(!?\[[^\]]*\])\(([^)\n]+)\)")
+_BARE_URL_RE = re.compile(r"https?://[^\s)>]+")
+
+
+def _is_long_url_exempt(line: str) -> bool:
+    """Allow lines > 80 chars only when one >40-char link target/URL/token explains it."""
+    toks: list[str] = []
+    s = _MD_LINK_RE.sub(lambda m: (toks.append(m.group(2).strip()), f"{m.group(1)}()")[1], line)
+    s = _BARE_URL_RE.sub(lambda m: (toks.append(m.group(0)), "")[1], s)
+    if len(s) <= 80 and sum(1 for t in toks if len(t) > 40) == 1:
+        return True
+    return sum(1 for t in line.split() if len(t) > 40) == 1 and len(re.sub(r"\S{41,}", "", line)) <= 80
+
+
 def _md_lint_errors(md: Path) -> list[str]:
     errs, fc, fl, in_math, l_ind, prev_blank = [], "", 0, False, 0, True
     for ln, raw in enumerate(md.read_text("utf-8").splitlines(), 1):
@@ -151,7 +175,7 @@ def _md_lint_errors(md: Path) -> list[str]:
             l_ind = len(lm.group(1)) + len(lm.group(2))
         elif ind < 2:
             l_ind = 0
-        if not raw.lstrip().startswith("|") and len(raw) > 120:
+        if not raw.lstrip().startswith(("#", "|")) and len(raw) > 80 and not _is_long_url_exempt(raw):
             errs.append(f"{md.name}:{ln}:MD013")
         prev_blank = False
     return errs
@@ -312,17 +336,40 @@ class TestDiataxisDocumentation(unittest.TestCase):
         ml = json.loads((ROOT / ".markdownlint.json").read_text("utf-8"))
         self.assertEqual(
             (ml.get("default"), ml.get("MD013"), ml.get("MD024", {}).get("siblings_only"),
-             ml.get("MD033"), ml.get("MD041"), ml.get("MD046")),
-            (True, {"line_length": 120, "code_blocks": False, "tables": False}, True, False, False, {"style": "fenced"}),
+             ml.get("MD033"), ml.get("MD041"), ml.get("MD046"), ml.get("MD060")),
+            (True, {"line_length": 80, "code_blocks": False, "tables": False, "headings": False},
+             True, False, False, {"style": "fenced"}, False),
         )
         fr_qs = ("fr/01-tutoriels", "fr/02-guides-pratiques", "fr/03-reference", "fr/04-explications")
-        lint_docs = [DOCS / "index.md", DOCS / "fr/index.md",
+        lint_docs = [DOCS / "index.md", DOCS / "fr/index.md", DOCS / "PUBLISHING.md",
+                     DOCS / "MCP_API_EXECUTOR_CONTRACT.md", DOCS / "RELEASE_NOTES_v2.10.0.md",
                      *(p for q in (*QUADS, *fr_qs) for p in sorted((DOCS / q).rglob("*.md")))]
         self.assertEqual([e for md in lint_docs for e in _md_lint_errors(md)], [])
         math_docs = [*sorted(DOCS.rglob("*.md")), ROOT / "README.md", ROOT / "README_fr.md",
                      *sorted((ROOT / "documentation" / "specifications").glob("*.md"))]
         self.assertEqual([e for md in math_docs for e in _math_errors(md)], [])
         self.assertTrue(MATH_SP_RE.search("$ 2x $"))
+
+    def test_published_docs_methodology_free_and_registers_excluded(self) -> None:
+        leaks: list[str] = []
+        for md in sorted(DOCS.rglob("*.md")):
+            if md.name in {"ACTION_LOGBOOK.md", "RCA_REGISTER.md"}:
+                continue
+            for ln, line in _non_code(md.read_text("utf-8")):
+                if m := _METH_RE.search(line):
+                    leaks.append(f"{md.as_posix()}:{ln}:methodology:{m.group(0)}")
+                if m := _REG_REF_RE.search(line):
+                    leaks.append(f"{md.as_posix()}:{ln}:register:{m.group(0)}")
+        self.assertEqual(leaks, [])
+        for name in ("mkdocs.yml", "mkdocs.fr.yml"):
+            cfg = (ROOT / name).read_text("utf-8")
+            excl = cfg.split("exclude_docs:", 1)[1].split("\nhooks:", 1)[0]
+            nav_sec = cfg.split("\nnav:", 1)[1]
+            self.assertIn("ACTION_LOGBOOK.md", excl, name)
+            self.assertIn("RCA_REGISTER.md", excl, name)
+            self.assertNotIn("ACTION_LOGBOOK.md", nav_sec, name)
+            self.assertNotIn("RCA_REGISTER.md", nav_sec, name)
+            self.assertIn("provider: mike", cfg, name)
 
     def test_portal_and_readmes_expose_all_diataxis_quadrants(self) -> None:
         portal = (DOCS / "index.md").read_text("utf-8")
