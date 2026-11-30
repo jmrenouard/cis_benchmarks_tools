@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-164b — docs(en): align how-to guides with strict 80-char and methodology-free checks (Issue `#807`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#807` | **Branch**: `docs/issue-807-en-howtos`
+- **Request**: Remove `ASD-STE100` from `docs/02-how-to-guides/index.md` and wrap all flagged lines `<= 80` chars across `docs/02-how-to-guides/*.md` while preserving `ste_check.py --mode procedural` (0 errors/0 warnings), `**CAUTION:**`, verification/rollback, and direct links.
+- **Changes**: Updated `docs/02-how-to-guides/index.md`, `triage-audit-errors-and-auth-failures.md`, `integrate-sarif-and-remediation-ci.md`, and `protect-credentials-and-run-mcp-presets.md`.
+- **Result**: `unittest` (`362+` OK), `pre_commit_checks.py` (8/8), `ste_check.py --mode procedural` (0 errors, 0 warnings), and `diataxis_check.py` 0 errors on `docs/02-how-to-guides/`; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-164 — docs(en): align portal and tutorials with strict doc checks (Issue `#805`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#805` | **Branch**: `docs/issue-805-en-portal-tutorials-howtos`
 - **Request**: Replace custom HTML blocks in `docs/index.md` with Git-native Markdown, remove methodology/register terms from `docs/index.md`, wrap `docs/index.md` and `docs/01-tutorials/*.md` lines `<= 80` chars, and update `tests/test_diataxis_documentation.py` line 330.

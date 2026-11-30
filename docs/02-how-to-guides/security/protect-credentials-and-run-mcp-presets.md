@@ -9,10 +9,12 @@ Read [Reference Index](../../03-reference/index.md) before you start.
 
 ## Safety Instructions
 
-**CAUTION:** Never pass `-p` or `--db-password` inside CLI arguments or MCP calls.
+**CAUTION:** Never pass `-p` or `--db-password` inside CLI arguments or MCP
+calls.
 Command arguments expose plaintext passwords in `ps aux` and `/proc`.
 
-**CAUTION:** Never use `--all`, `--auto-detect`, `--sync-cis`, or `--force` inside MCP presets.
+**CAUTION:** Never use `--all`, `--auto-detect`, `--sync-cis`, or `--force`
+inside MCP presets.
 Forbidden flags break the read-only `cis.mcp.contract.v1` boundary.
 
 ## Procedure
@@ -30,7 +32,8 @@ Forbidden flags break the read-only `cis.mcp.contract.v1` boundary.
    python3 audit_cis.py -t mariadb106 --defaults-file ~/.my.cnf -f json -o reports/m106.json
    ```
 
-3. Run only the four read-only presets from `conf/mcp_api_executor_presets.json`:
+3. Run only the four read-only presets from
+   `conf/mcp_api_executor_presets.json`:
 
    ```bash
    python3 audit_cis.py --list-targets
@@ -44,7 +47,8 @@ Forbidden flags break the read-only `cis.mcp.contract.v1` boundary.
    unset CIS_DB_PASSWORD
    ```
 
-**NOTE:** `SecretSanitizer` masks passwords and tokens with `***` in logs and SARIF outputs.
+**NOTE:** `SecretSanitizer` masks passwords and tokens with `***` in logs
+and SARIF outputs.
 
 ## Verification
 

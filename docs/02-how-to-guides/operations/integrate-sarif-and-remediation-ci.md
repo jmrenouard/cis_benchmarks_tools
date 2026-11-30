@@ -39,7 +39,8 @@ Unchecked edits can restart services or lock administrative accounts.
    python3 audit_cis.py --remediate-dry-run --from-report reports/pg16.json --remediation-format ansible --remediation-output reports/pg16.yml
    ```
 
-5. Upload `reports/rhel9.sarif` in GitHub Actions with `github/codeql-action/upload-sarif`.
+5. Upload `reports/rhel9.sarif` in GitHub Actions with
+   `github/codeql-action/upload-sarif`.
 
 **NOTE:** `--remediate-dry-run` runs zero OS commands and zero SQL queries.
 
