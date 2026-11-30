@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-170 — docs(en): add English multi-engine auto-detect and CIS sync verification tutorials (Issue `#825`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#825` | **Branch**: `docs/issue-825-en-tutorials-03-04`
+- **Request**: Add English sandbox tutorials 03 (`--auto-detect`, multi-engine auditing, bilingual `-l`, multi-format `-f`) and 04 (`--verify-cis`, `--sync-cis --dry-run`, 5 compliance states, offline `--remediate-dry-run --from-report`), and register both in `docs/01-tutorials/index.md` and `mkdocs.yml`.
+- **Changes**: Added `docs/01-tutorials/03-multi-engine-and-auto-detect-lab.md` and `docs/01-tutorials/04-cis-sync-and-compliance-verification-lab.md`; updated `docs/01-tutorials/index.md`, `mkdocs.yml`, `docs/RCA_REGISTER.md` (`IDEA-013`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`363` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), and `diataxis_check.py` (`0` errors, `0` warnings) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-169 — fix(docs): block stale internal register URLs in .htaccess and verify 404 on deploy (Issue `#823`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#823` | **Branch**: `fix/issue-823-block-stale-registers-htaccess`
 - **Request**: Block stale Wave 2 `ACTION_LOGBOOK`/`RCA_REGISTER` HTML on IONOS via `render_htaccess` (`R=404,L`), `301`-redirect legacy `adr-002-diataxis-versioned-mkdocs-publishing` to `adr-002-versioned-mkdocs-publishing/`, fail CI if `site_dist` contains `*ACTION_LOGBOOK*`/`*RCA_REGISTER*`, verify live HTTP `404` in `docs-publish.yml`, and document `RCA-045`.

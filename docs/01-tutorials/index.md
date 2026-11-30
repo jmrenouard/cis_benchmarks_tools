@@ -7,6 +7,8 @@
 | :--- | :--- | :--- |
 | [1. First Local & Docker Audit](01-first-local-and-docker-audit.md) | List 18 targets, run local JSON audit, audit container, verify SVG | `audit_cis.py --local`, `--docker` |
 | [2. SARIF & Dry-Run Remediation Lab](02-sarif-and-dry-run-remediation-lab.md) | Export SARIF v2.1.0, generate dry-run `diff`/`sql`/`json` | `sarif_exporter.py`, `--remediate-dry-run` |
+| [3. Multi-Engine & Auto-Detect Lab](03-multi-engine-and-auto-detect-lab.md) | Run `--auto-detect`, audit 5 engines, export 5 formats in EN/FR | `--auto-detect`, `-f`, `-l` |
+| [4. CIS Sync & Compliance Lab](04-cis-sync-and-compliance-verification-lab.md) | Verify specs, dry-run sync, inspect 5 states, export `ansible`/`shell` | `--verify-cis`, `--sync-cis`, `--from-report` |
 
 ## Next Steps
 
