@@ -226,6 +226,11 @@ class TestGitHubActionsWorkflows(unittest.TestCase):
             "01-tutorials/",
             "*.log",
             "*.pdf",
+            "*ACTION_LOGBOOK*",
+            "*RCA_REGISTER*",
+            "/main/ACTION_LOGBOOK/",
+            "/main/RCA_REGISTER/",
+            "404",
         ):
             self.assertIn(token, pub_text, f"Missing required docs-publish.yml check: {token}")
         for secret in (

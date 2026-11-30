@@ -11,6 +11,15 @@
 
 ## 1. Errors & Bugs Encountered (Root Cause Analysis — RCA)
 
+### RCA-045 — Additive SFTP Deploy Retained Stale Wave 2 Internal Register HTML on IONOS (Issue `#823`)
+- **Date / Linked Action**: `2026-11-30` (`ACT-169` / Issue `#823`)
+- **Observed Symptom**: After PRs 1–6 excluded `ACTION_LOGBOOK.md` and `RCA_REGISTER.md` from `mkdocs.yml` and renamed ADR-002, live HTTPS checks on `cis-benchmarks.lightpath.fr` still returned HTTP `200` for `/main/ACTION_LOGBOOK/`, `/main/RCA_REGISTER/`, `/v2.10.0/ACTION_LOGBOOK/`, and `/main/04-explanation/design-decisions/adr-002-diataxis-versioned-mkdocs-publishing/`.
+- **Root Cause Analysis (5 Whys)**: `wlixcc/SFTP-Deploy-Action@v1.2.6` uploads `site_dist/` additively over SFTP without deleting stale remote HTML directories from Wave 2 deploys, and `.htaccess` lacked explicit `404` blocks for internal registers or `301` redirects for the legacy ADR-002 slug.
+- **Applied Change / Fix**: Added Apache `mod_rewrite` rules in `scripts/build_versioned_docs.py` (`render_htaccess`) returning `404` (`R=404,L`) for `ACTION_LOGBOOK`/`RCA_REGISTER` paths and `301` redirecting legacy `adr-002-diataxis-versioned-mkdocs-publishing` to `adr-002-versioned-mkdocs-publishing/`, added `site_dist` register absence and live `404` smoke checks to `.github/workflows/docs-publish.yml`, and asserted both in `tests/test_mkdocs_publishing.py` and `tests/test_github_actions_workflows.py`.
+- **Result & Non-Regression Test**: `unittest` and `pre_commit_checks.py` pass locally; live `404` verification executes automatically in `deploy-ionos` on `main`.
+
+---
+
 ### RCA-044 — Strict Documentation Audit Findings: 221 EN + 64 FR Violations (Issues `#803`–`#821`)
 - **Date / Linked Action**: `2026-11-30` (`ACT-163`–`ACT-168` / Issues `#803`, `#805`, `#807`, `#809`, `#811`, `#813`, `#815`, `#817`, `#819`, `#821`)
 - **Observed Symptom**: Strict documentation audit (`diataxis_check.py --strict --check-ste --check-clarity` and `diataxis_check_fr.py --strict --check-stf --check-clarity`) flagged 221 EN errors and 64 FR errors across published docs: `MD013` line widths (`> 80` vs legacy `120`), leaked methodology terms (`Diátaxis`, `ASD-STE100`, `ASD-STF100`, `Quadrant`), exposed internal register IDs (`ACT-*`, `RCA-*`, `IMP-*`, `APP-*`), unexcluded `ACTION_LOGBOOK.md`/`RCA_REGISTER.md` in `mkdocs.yml`, custom HTML blocks on `docs/index.md`, and missing `provider: mike` in `mkdocs.fr.yml`.
