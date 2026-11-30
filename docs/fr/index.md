@@ -1,8 +1,11 @@
 # CIS Benchmarks Tools — Documentation (FR)
 
-Suite d'audit de sécurité CIS Benchmarks & DISA STIG — **100 % Python Standard Library (PSL ONLY)**.
+Suite d'audit de sécurité CIS Benchmarks & DISA STIG — **100 % Python
+Standard Library (PSL ONLY)**.
 
-| Quadrant | Objectif | Entrée |
+## Explorer la documentation par section
+
+| Section | Objectif | Entrée |
 | :--- | :--- | :--- |
 | **Tutoriels** | Apprendre par la pratique isolée | [Tutoriels](01-tutoriels/index.md) |
 | **Guides pratiques** | Résoudre une tâche opérationnelle | [Guides pratiques](02-guides-pratiques/index.md) |

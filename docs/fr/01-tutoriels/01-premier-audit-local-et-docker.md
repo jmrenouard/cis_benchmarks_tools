@@ -1,7 +1,7 @@
 # Tutoriel 1 : Premier audit local et Docker
 
-Ce tutoriel guidé exécute votre premier audit CIS sur un conteneur Docker éphémère puis génère un rapport
-HTML et JSON hors ligne.
+Ce tutoriel guidé exécute votre premier audit CIS sur un conteneur Docker
+éphémère puis génère un rapport HTML et JSON hors ligne.
 
 ```mermaid
 flowchart LR
@@ -25,9 +25,10 @@ python3 audit_cis.py --help
 python3 audit_cis.py --list-targets
 ```
 
-Résultat attendu : `audit_cis.py` affiche l'en-tête `Supported CIS Audit Targets (18 Benchmarks / 887 Controls)`
-puis les colonnes `Target Key`, `Name`, `Controls` et `Script File` (`mariadb106` à `rhel10`) sans
-dépendance externe.
+Résultat attendu : `audit_cis.py` affiche l'en-tête
+`Supported CIS Audit Targets (18 Benchmarks / 887 Controls)` puis les colonnes
+`Target Key`, `Name`, `Controls` et `Script File` (`mariadb106` à `rhel10`)
+sans dépendance externe.
 
 ## Étape 2 — Démarrer un conteneur MariaDB 10.6 éphémère
 
@@ -43,7 +44,8 @@ sleep 8
 
 ## Étape 3 — Lancer l'audit Docker en HTML et JSON
 
-Exécutez l'audit CIS MariaDB 10.6 v1.1.0 sur le conteneur cible pour les sorties HTML et JSON :
+Exécutez l'audit CIS MariaDB 10.6 v1.1.0 sur le conteneur cible pour les
+sorties HTML et JSON :
 
 ```bash
 python3 audit_cis.py -t mariadb106 -c cis-tut-mariadb -l fr \
@@ -53,8 +55,10 @@ python3 audit_cis.py -t mariadb106 -c cis-tut-mariadb -l fr \
 ```
 
 Résultat attendu :
-- Un rapport autonome `/tmp/cis-tut-fr/mariadb106.html` contenant les graphiques SVG hors ligne.
-- Un résumé structuré `/tmp/cis-tut-fr/mariadb106.json` utilisable hors ligne en CI.
+- Un rapport autonome `/tmp/cis-tut-fr/mariadb106.html` contenant les
+  graphiques SVG hors ligne.
+- Un résumé structuré `/tmp/cis-tut-fr/mariadb106.json` utilisable hors ligne
+  en CI.
 
 ## Nettoyage
 
@@ -69,7 +73,8 @@ rm -rf /tmp/cis-tut-fr
 
 ## Aller plus loin
 
-- Continuez avec le [Tutoriel 2 — Lab SARIF et remédiation dry-run](02-lab-sarif-et-remediation.md).
-- Consultez les [Guides pratiques](../02-guides-pratiques/index.md), la [Référence](../03-reference/index.md) et
+- Continuez avec le [Tutoriel 2 — Lab SARIF](02-lab-sarif-et-remediation.md).
+- Consultez les [Guides pratiques](../02-guides-pratiques/index.md), la
+  [Référence](../03-reference/index.md) et
   l'[Architecture 4 couches](../04-explications/index.md).
 - Retour à l'[Accueil FR](../index.md).
