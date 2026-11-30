@@ -1,6 +1,7 @@
 # Targets, Transport Tiers, Compliance States, and Scoring
 
-Catalog of all 18 benchmarks (887 controls), 4 transports, 5 states, and scoring formula (`v2.10.0`).
+Catalog of all 18 benchmarks (887 controls), 4 transports, 5 states, and
+scoring formula (`v2.10.0`).
 
 ## 1. Benchmark Target Matrix (18 Targets / 887 Controls)
 
@@ -34,8 +35,9 @@ Catalog of all 18 benchmarks (887 controls), 4 transports, 5 states, and scoring
 | 3 | `SSHExecutor` | `REMOTE_SSH_BAREMETAL` | `--mode ssh` / `--remote <user@host>` |
 | 4 | `RemoteSSHContainerExecutor` | `REMOTE_SSH_DOCKER` | `--remote <user@host> --docker <container>` |
 
-`RuntimeDetector.inspect()` probes `/.dockerenv`, `/run/.containerenv`, `/run/systemd/container`,
-`/proc/1/cgroup`, `/proc/self/mountinfo`, and `id -u` in one batched command.
+`RuntimeDetector.inspect()` probes `/.dockerenv`, `/run/.containerenv`,
+`/run/systemd/container`, `/proc/1/cgroup`, `/proc/self/mountinfo`, and `id -u`
+in one batched command.
 
 ## 3. Five-State Taxonomy & Standardized Scoring (`cis_core_engine.py`)
 
@@ -51,8 +53,17 @@ $$
 \text{Attempted} = \text{Pass} + \text{Fail}
 $$
 
+For $\text{Attempted} > 0$:
+
 $$
-\text{Score}_{\text{compliance}} = \begin{cases} \dfrac{\text{Pass}}{\text{Attempted}} \times 100 & \text{if } \text{Attempted} > 0 \\ 0.0\% & \text{if } \text{Attempted} = 0 \end{cases}
+\text{Score}_{\text{compliance}} =
+\dfrac{\text{Pass}}{\text{Attempted}} \times 100
+$$
+
+For $\text{Attempted} = 0$:
+
+$$
+\text{Score}_{\text{compliance}} = 0.0\%
 $$
 
 ## Related Documentation

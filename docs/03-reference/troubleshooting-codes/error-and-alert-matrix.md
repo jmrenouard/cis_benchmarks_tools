@@ -1,6 +1,7 @@
 # Error, Failure Classifier, and Alert Matrix
 
-Normative failure taxonomy in `audit_diagnostics.CommandFailureClassifier` (`audit_diagnostics.py`).
+Normative failure taxonomy in `audit_diagnostics.CommandFailureClassifier`
+(`audit_diagnostics.py`).
 
 ## 1. Priority Failure Classifier (`CommandFailureClassifier.classify`)
 

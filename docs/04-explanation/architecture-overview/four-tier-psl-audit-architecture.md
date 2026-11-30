@@ -1,16 +1,19 @@
 # Four-Tier PSL Audit Architecture
 
-**CIS Benchmarks Tools Suite** (`v2.10.0`) decouples rules, transports, diagnostics, and exporters in 100% Python
-Standard Library (`PSL ONLY`).
+**CIS Benchmarks Tools Suite** (`v2.10.0`) decouples rules, transports,
+diagnostics, and exporters in 100% Python Standard Library (`PSL ONLY`).
 
 ## Dual-Mode Design & Topology
 
-- **Standalone Scripts**: `audit_cis_*.py` embed fallback rules and inline SVG helpers.
-- **Core Delegation**: Checkouts delegate scoring, conditions, and exports to `cis_core_engine.py`.
-- **4-Tier Transports**: `execution_drivers.py` routes `LocalExecutor`, `DockerExecutor`, `SSHExecutor`, and
-  `RemoteSSHContainerExecutor`.
-- **Telemetry & Dry-Run**: `CommandFailureClassifier` isolates env errors; `sarif_exporter.py` emits SARIF v2.1.0;
-  `remediation_generator.py` forces `dry_run=True`.
+- **Standalone Scripts**: `audit_cis_*.py` embed fallback rules and inline SVG
+  helpers.
+- **Core Delegation**: Checkouts delegate scoring, conditions, and exports to
+  `cis_core_engine.py`.
+- **4-Tier Transports**: `execution_drivers.py` routes `LocalExecutor`,
+  `DockerExecutor`, `SSHExecutor`, and `RemoteSSHContainerExecutor`.
+- **Telemetry & Dry-Run**: `CommandFailureClassifier` isolates env errors.
+  `sarif_exporter.py` emits SARIF v2.1.0. `remediation_generator.py` forces
+  `dry_run=True`.
 
 ```mermaid
 flowchart LR
@@ -23,8 +26,10 @@ flowchart LR
 
 ## Credential & Scoring Boundaries
 
-- `CIS_DB_PASSWORD`, `MYSQL_PWD`, and `PGPASSWORD` inject via env (never argv); `SecretSanitizer` scrubs logs.
-- `SSHExecutor` rejects `ControlMaster` (`IMP-006`) for Windows safety and concurrency isolation.
+- `CIS_DB_PASSWORD`, `MYSQL_PWD`, and `PGPASSWORD` inject via env (never argv).
+  `SecretSanitizer` scrubs logs.
+- `SSHExecutor` rejects `ControlMaster` for Windows safety and concurrency
+  isolation.
 - `calculate_scores` excludes `Manual`, `Not Applicable`, and `Error` from
   $\text{Attempted} = \text{Pass} + \text{Fail}$.
 
