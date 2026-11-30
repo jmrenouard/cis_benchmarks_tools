@@ -63,4 +63,4 @@ Unchecked edits can restart services or lock administrative accounts.
 - [CLI Flags & Exit Codes](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
 - [Targets & Transport Matrix](../../03-reference/configuration/targets-and-transport-matrix.md)
 - [Four-Tier PSL Architecture](../../04-explanation/architecture-overview/four-tier-psl-audit-architecture.md)
-- [ADR-002: Versioned Portal](../../04-explanation/design-decisions/adr-002-diataxis-versioned-mkdocs-publishing.md)
+- [ADR-002: Versioned Portal](../../04-explanation/design-decisions/adr-002-versioned-mkdocs-publishing.md)

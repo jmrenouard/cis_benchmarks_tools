@@ -146,7 +146,7 @@ def rewrite_relative_links(
             tag_root = "fr" if lang == "fr" else "01-tutorials"
             if src == "index.md" and not (docs / tag_root).is_dir() and not (docs / sub).exists() and sub not in rt:
                 if sub.startswith("RELEASE_NOTES_") and lang != "fr":
-                    for c in ("ROADMAP.md", "ACTION_LOGBOOK.md"):
+                    for c in ("ROADMAP.md",):
                         if c in rt or (docs / c).is_file():
                             return f"{px}{c}", False
                 return ov_px, False

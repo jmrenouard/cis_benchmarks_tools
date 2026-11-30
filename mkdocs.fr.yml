@@ -72,6 +72,9 @@ theme:
         name: Mode clair
 
 extra:
+  version:
+    provider: mike
+    default: latest
   alternate:
     - name: English
       link: ../
