@@ -65,6 +65,10 @@ class TestMkDocsPublishing(unittest.TestCase):
         for tok in ("*_fr.md", "fr/", "overview-fr.md", "alternate:", "lang: fr"):
             self.assertIn(tok, mk)
         self.assertNotIn("overview-fr.md", mk.split("\nnav:", 1)[1])
+        excl = mk.split("exclude_docs:", 1)[1].split("\nhooks:", 1)[0]
+        self.assertTrue("ACTION_LOGBOOK.md" in excl and "RCA_REGISTER.md" in excl)
+        self.assertFalse("ACTION_LOGBOOK.md" in mk.split("\nnav:", 1)[1]
+                         or "RCA_REGISTER.md" in mk.split("\nnav:", 1)[1])
         nav = re.split(r"\n(?=[A-Za-z0-9_]+:)", mk.split("\nnav:", 1)[1], maxsplit=1)[0].splitlines()
         self.assertEqual([m.group(1).strip() for l in nav if (m := re.match(r"^  -\s+['\"]?([^'\":\n]+?)['\"]?:", l))],
                          ["Home", "Tutorials", "How-To Guides", "Reference", "Explanation", "Releases & Governance"])
@@ -305,7 +309,7 @@ class TestMkDocsPublishing(unittest.TestCase):
         soc = re.search(r"(?ms)^  social:\n.*?(?=^\S|\Z)", fr_cfg)
         self.assertTrue(soc and "lightpath" in soc.group(0).lower(), "Missing LightPath social link in mkdocs.fr.yml")
         for tok in (
-            "language: fr", "https://cis-benchmarks.lightpath.fr/fr/",
+            "language: fr", "https://cis-benchmarks.lightpath.fr/fr/", "provider: mike",
             "*_en.md", "overview-en.md", "01-tutorials/", "02-how-to-guides/",
             "03-reference/", "04-explanation/", "ROADMAP.md",
             "alternate:", "link: ../", "link: ./",

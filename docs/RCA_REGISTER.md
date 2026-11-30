@@ -11,6 +11,15 @@
 
 ## 1. Errors & Bugs Encountered (Root Cause Analysis — RCA)
 
+### RCA-044 — Strict Documentation Audit Findings: 221 EN + 64 FR Violations (Issues `#803`–`#821`)
+- **Date / Linked Action**: `2026-11-30` (`ACT-163`–`ACT-168` / Issues `#803`, `#805`, `#807`, `#809`, `#811`, `#813`, `#815`, `#817`, `#819`, `#821`)
+- **Observed Symptom**: Strict documentation audit (`diataxis_check.py --strict --check-ste --check-clarity` and `diataxis_check_fr.py --strict --check-stf --check-clarity`) flagged 221 EN errors and 64 FR errors across published docs: `MD013` line widths (`> 80` vs legacy `120`), leaked methodology terms (`Diátaxis`, `ASD-STE100`, `ASD-STF100`, `Quadrant`), exposed internal register IDs (`ACT-*`, `RCA-*`, `IMP-*`, `APP-*`), unexcluded `ACTION_LOGBOOK.md`/`RCA_REGISTER.md` in `mkdocs.yml`, custom HTML blocks on `docs/index.md`, and missing `provider: mike` in `mkdocs.fr.yml`.
+- **Root Cause Analysis (5 Whys)**: `.markdownlint.json` and `tests/test_diataxis_documentation.py` enforced a `120`-character `MD013` cap without methodology-leak, register-exclusion, or `PUBLISHING`/`MCP_API_EXECUTOR_CONTRACT`/`RELEASE_NOTES` coverage, while `mkdocs.yml` published internal registers in `nav:`.
+- **Applied Change / Fix**: Across PRs 1–6, excluded `ACTION_LOGBOOK.md`/`RCA_REGISTER.md` from `mkdocs.yml` (`exclude_docs` + `nav:`), added `provider: mike` to `mkdocs.fr.yml`, renamed `adr-002-versioned-mkdocs-publishing.md`, cleaned and wrapped all EN and FR published docs (`<= 80` chars), tightened `.markdownlint.json` (`line_length: 80`, `headings: false`, `MD060: false`), and hardened PSL assertions in `tests/test_diataxis_documentation.py` and `tests/test_mkdocs_publishing.py`.
+- **Result & Non-Regression Test**: `diataxis_check.py` (31 EN files) and `diataxis_check_fr.py` (11 FR files) both report `0 error(s), 0 warning(s)`; `unittest` (`363` tests OK, 2 skipped) and `pre_commit_checks.py` (8/8) enforce all invariants.
+
+---
+
 ### RCA-043 — Historical Tag Version Bleed on Overlaid Portal Home and `*.log`/`*.pdf` Exclusion Drift (Issue `#787`)
 - **Date / Linked Action**: `2026-11-29` (`ACT-155` / Issue `#787`)
 - **Observed Symptom**: Overlaid historical tag builds (`v2.9.0`, `v2.9.1`) displayed `v2.10.0` in the portal H1 and `Release \`v2.10.0\`` link label, while `scripts/mkdocs_hooks.py` (`_EXCLUDED_TARGET_RE`) and `scripts/build_versioned_docs.py` (`_PRIVATE_OUTPUT_RE`) only blocked PDFs inside `CIS_DATA/` and omitted `*.log` (diverging from `mkdocs.yml`).

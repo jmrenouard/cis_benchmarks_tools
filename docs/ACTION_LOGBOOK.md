@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-168 — test(docs): enforce 80-char line length, methodology-free docs, and register exclusion (Issue `#821`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#821` | **Branch**: `test/issue-821-strict-docs-v2`
+- **Request**: Tighten `.markdownlint.json` (`MD013` `line_length: 80`, `headings: false`, `MD060: false`), harden `tests/test_diataxis_documentation.py` and `tests/test_mkdocs_publishing.py` (100% PSL `unittest`) for 80-char lines, zero methodology/register leaks, and `ACTION_LOGBOOK.md`/`RCA_REGISTER.md` exclusion + `provider: mike`, and document `RCA-044`.
+- **Changes**: Updated `.markdownlint.json`, `tests/test_diataxis_documentation.py`, `tests/test_mkdocs_publishing.py`, `docs/RCA_REGISTER.md` (`RCA-044`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `diataxis_check.py` (`0 error(s), 0 warning(s)` across 31 files), `diataxis_check_fr.py` (`0 error(s), 0 warning(s)` across 11 files), `unittest` (`363` OK, `2` skipped), and `pre_commit_checks.py` (`8/8`) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-167b — docs(fr): align French how-to guides with 80-char line width and strict procedural compliance (Issue `#819`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#819` | **Branch**: `docs/issue-819-fr-howtos-strict-align`
 - **Request**: Remove `Français Technique Simplifié` (`ASD-STF100 Édition 1`) from `docs/fr/02-guides-pratiques/index.md` and wrap all lines `<= 80` chars across `docs/fr/02-guides-pratiques/` while keeping 100% procedural compliance (PR 5b).
