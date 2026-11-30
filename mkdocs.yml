@@ -143,8 +143,10 @@ nav:
           - 02-how-to-guides/operations/automate-fleet-audits-and-cis-sync.md
       - Incident Response:
           - 02-how-to-guides/incident-response/triage-audit-errors-and-auth-failures.md
+          - 02-how-to-guides/incident-response/recover-from-ssh-docker-and-timeout-failures.md
       - Security:
           - 02-how-to-guides/security/protect-credentials-and-run-mcp-presets.md
+          - 02-how-to-guides/security/harden-dry-run-remediation-and-least-privilege-roles.md
   - Reference:
       - 03-reference/index.md
       - CLI & Scripts:

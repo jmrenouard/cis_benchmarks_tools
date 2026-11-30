@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-173 — docs(en): add English incident-response and security how-to guides (Issue `#831`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#831` | **Branch**: `docs/issue-831-en-howto-ir-sec`
+- **Request**: Add English Incident Response (SSH/Docker/timeout recovery) and Security (least-privilege read-only audit roles, credential file lockdown, dry-run remediation inspection) how-to guides, and register both in `docs/02-how-to-guides/index.md` and `mkdocs.yml`.
+- **Changes**: Added `docs/02-how-to-guides/incident-response/recover-from-ssh-docker-and-timeout-failures.md` and `docs/02-how-to-guides/security/harden-dry-run-remediation-and-least-privilege-roles.md`; updated `docs/02-how-to-guides/index.md`, `mkdocs.yml`, `docs/RCA_REGISTER.md` (`IDEA-013`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`363` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `ste_check.py`, and `diataxis_check.py` (`0` errors, `0` warnings) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-172 — docs(en): add English deployment and operations how-to guides for databases, RHEL, fleet audits, and CIS sync (Issue `#829`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#829` | **Branch**: `docs/issue-829-en-howto-deploy-ops`
 - **Request**: Add English Deployment and Operations how-to guides covering PostgreSQL/MongoDB/Cassandra/RHEL auditing, `--auto-detect`, `--all`, `--verify-cis`, `--sync-cis --dry-run`, and multi-format exports, and register both in `docs/02-how-to-guides/index.md` and `mkdocs.yml`.
