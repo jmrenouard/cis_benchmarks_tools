@@ -11,7 +11,9 @@ Operational procedures and on-call runbooks for
 | Operations | [Automate Fleet Audits and CIS Sync](operations/automate-fleet-audits-and-cis-sync.md) | Auto-detect, `--all`, sync, all 5 formats |
 | Operations | [Publishing Guide](../PUBLISHING.md) | Build wheels and publish releases |
 | Incident | [Triage Audit Errors and Auth Failures](incident-response/triage-audit-errors-and-auth-failures.md) | Classify `Error` states and auth faults |
+| Incident | [Recover from SSH, Docker, and Timeout Failures](incident-response/recover-from-ssh-docker-and-timeout-failures.md) | Resolve SSH, Docker `-c`, CLI, and timeout faults |
 | Security | [Protect Credentials and Run MCP Presets](security/protect-credentials-and-run-mcp-presets.md) | Inject `CIS_DB_PASSWORD` and MCP presets |
+| Security | [Harden Dry-Run Remediation and Least-Privilege Roles](security/harden-dry-run-remediation-and-least-privilege-roles.md) | Lock option files, read-only roles, dry-run plans |
 | Security | [MCP Contract](../MCP_API_EXECUTOR_CONTRACT.md) | Read-only JSON, SARIF, dry-run contract |
 
 - [Portal](../index.md)
