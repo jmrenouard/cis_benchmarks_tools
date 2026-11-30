@@ -141,12 +141,14 @@ nav:
       - Lab SARIF et remédiation dry-run: fr/01-tutoriels/02-lab-sarif-et-remediation.md
       - Lab multi-moteurs et auto-détection: fr/01-tutoriels/03-lab-multi-moteurs-et-auto-detection.md
       - Lab sync CIS et vérification de conformité: fr/01-tutoriels/04-lab-sync-cis-et-verification-conformite.md
+      - Lab serveur MCP et agents IA: fr/01-tutoriels/05-lab-serveur-mcp-et-agents-ia.md
   - Guides pratiques:
       - fr/02-guides-pratiques/index.md
       - Audits SSH et Docker distants: fr/02-guides-pratiques/deploiement/executer-audits-ssh-et-docker-distants.md
       - Audits PostgreSQL, MongoDB, Cassandra et RHEL: fr/02-guides-pratiques/deploiement/auditer-postgresql-mongodb-cassandra-et-rhel.md
       - Intégration SARIF et CI/CD: fr/02-guides-pratiques/exploitation/integrer-sarif-et-remediation-ci.md
       - Audits de parc et synchronisation CIS: fr/02-guides-pratiques/exploitation/automatiser-audits-parc-et-sync-cis.md
+      - Déploiement et connexion du serveur MCP: fr/02-guides-pratiques/exploitation/deployer-et-connecter-serveur-mcp.md
       - Triage des erreurs et authentification: fr/02-guides-pratiques/gestion-incidents/trier-erreurs-audit-et-authentification.md
       - Échecs SSH, Docker et délais d'attente: fr/02-guides-pratiques/gestion-incidents/corriger-echecs-ssh-docker-et-timeouts.md
       - Protection des identifiants et presets MCP: fr/02-guides-pratiques/securite/proteger-identifiants-et-presets-mcp.md
