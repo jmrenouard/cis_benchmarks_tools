@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-166b — docs(en): align v2.10.0 release notes with strict doc checks (Issue `#813`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#813` | **Branch**: `docs/issue-813-en-release-notes`
+- **Request**: Remove `APP-001`, remove semicolons (`;`), split the 35-word summary sentence, and wrap lines `<= 80` chars in `docs/RELEASE_NOTES_v2.10.0.md` (PR 4b).
+- **Changes**: Updated `docs/RELEASE_NOTES_v2.10.0.md`.
+- **Result**: `unittest` (`362+` OK), `pre_commit_checks.py` (8/8), and `diataxis_check.py` 0 errors on `docs/RELEASE_NOTES_v2.10.0.md`; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-166 — docs(en): align MCP contract with strict doc checks (Issue `#811`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#811` | **Branch**: `docs/issue-811-en-mcp-release-notes`
 - **Request**: Remove `RCA-004`, remove semicolons and weak modal `should`, split dense blocks, and wrap lines `<= 80` chars in `docs/MCP_API_EXECUTOR_CONTRACT.md` (PR 4a).
