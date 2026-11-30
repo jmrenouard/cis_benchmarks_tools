@@ -139,6 +139,8 @@ nav:
       - fr/01-tutoriels/index.md
       - Premier audit local et Docker: fr/01-tutoriels/01-premier-audit-local-et-docker.md
       - Lab SARIF et remédiation dry-run: fr/01-tutoriels/02-lab-sarif-et-remediation.md
+      - Lab multi-moteurs et auto-détection: fr/01-tutoriels/03-lab-multi-moteurs-et-auto-detection.md
+      - Lab sync CIS et vérification de conformité: fr/01-tutoriels/04-lab-sync-cis-et-verification-conformite.md
   - Guides pratiques:
       - fr/02-guides-pratiques/index.md
       - Audits SSH et Docker distants: fr/02-guides-pratiques/deploiement/executer-audits-ssh-et-docker-distants.md
