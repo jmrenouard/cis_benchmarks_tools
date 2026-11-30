@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-166 — docs(en): align MCP contract with strict doc checks (Issue `#811`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#811` | **Branch**: `docs/issue-811-en-mcp-release-notes`
+- **Request**: Remove `RCA-004`, remove semicolons and weak modal `should`, split dense blocks, and wrap lines `<= 80` chars in `docs/MCP_API_EXECUTOR_CONTRACT.md` (PR 4a).
+- **Changes**: Updated `docs/MCP_API_EXECUTOR_CONTRACT.md`.
+- **Result**: `unittest` (`362+` OK, including `test_mcp_contract.py`), `pre_commit_checks.py` (8/8), and `diataxis_check.py` 0 errors on `docs/MCP_API_EXECUTOR_CONTRACT.md`; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-165 — docs(en): align reference and explanation docs with strict doc checks (Issue `#809`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#809` | **Branch**: `docs/issue-809-en-ref-expl`
 - **Request**: Remove register references (`IMP-005`, `IMP-006`, `IMP-001`, `Action Logbook`, `RCA Register`), remove semicolons, split scoring math into Column-0 `$$` blocks, and wrap lines `<= 80` chars across `docs/03-reference/` and `docs/04-explanation/`.
