@@ -131,6 +131,8 @@ nav:
       - 01-tutorials/index.md
       - 01-tutorials/01-first-local-and-docker-audit.md
       - 01-tutorials/02-sarif-and-dry-run-remediation-lab.md
+      - 01-tutorials/03-multi-engine-and-auto-detect-lab.md
+      - 01-tutorials/04-cis-sync-and-compliance-verification-lab.md
   - How-To Guides:
       - 02-how-to-guides/index.md
       - Deployment:
