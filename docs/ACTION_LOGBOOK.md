@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-164 — docs(en): align portal and tutorials with strict doc checks (Issue `#805`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#805` | **Branch**: `docs/issue-805-en-portal-tutorials-howtos`
+- **Request**: Replace custom HTML blocks in `docs/index.md` with Git-native Markdown, remove methodology/register terms from `docs/index.md`, wrap `docs/index.md` and `docs/01-tutorials/*.md` lines `<= 80` chars, and update `tests/test_diataxis_documentation.py` line 330.
+- **Changes**: Updated `docs/index.md`, `docs/01-tutorials/{index.md,01-first-local-and-docker-audit.md,02-sarif-and-dry-run-remediation-lab.md}`, and `tests/test_diataxis_documentation.py`.
+- **Result**: `unittest` (`362+` OK), `pre_commit_checks.py` (8/8), and `diataxis_check.py` 0 errors on `docs/index.md` and `docs/01-tutorials/`; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-163 — build(docs): align mkdocs configs, hooks, and ADR-002 with strict doc checks (Issue `#803`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#803` | **Branch**: `build/issue-803-mkdocs-strict-align`
 - **Request**: Exclude `ACTION_LOGBOOK.md` and `RCA_REGISTER.md` in `mkdocs.yml`, remove `ACTION_LOGBOOK.md` fallback from `scripts/mkdocs_hooks.py`, add `extra.version` (`provider: mike`) to `mkdocs.fr.yml`, rename and clean `adr-002-versioned-mkdocs-publishing.md` (`<= 80` chars, methodology-free), and update its 3 live links.

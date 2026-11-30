@@ -1,9 +1,11 @@
 # Tutorial 2: SARIF and Dry-Run Remediation Lab
 
-> **Goal:** Export SARIF v2.1.0 output and preview dry-run remediation in `/tmp/cis-sarif-lab` with zero system edits.
+> **Goal:** Export SARIF v2.1.0 output and preview dry-run remediation in
+> `/tmp/cis-sarif-lab` with zero system edits.
 
 > [!WARNING]
-> **Isolated Lab Only:** Store files under `/tmp/cis-sarif-lab`. `--remediate-dry-run` executes zero live commands.
+> **Isolated Lab Only:** Store files under `/tmp/cis-sarif-lab`.
+> `--remediate-dry-run` executes zero live commands.
 
 ```mermaid
 flowchart LR
@@ -14,7 +16,8 @@ flowchart LR
 ## Prerequisites
 
 - Python `3.8+` checkout of `cis_benchmarks_tools`
-- Completed [Tutorial 1: Local & Docker Audit](01-first-local-and-docker-audit.md)
+- Completed
+  [Tutorial 1: Local & Docker Audit](01-first-local-and-docker-audit.md)
 
 ## Step 1: Create a Sample JSON Report
 

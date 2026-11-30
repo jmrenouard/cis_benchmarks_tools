@@ -10,5 +10,7 @@
 
 ## Next Steps
 
-- [How-To Guides](../02-how-to-guides/index.md) · [Reference](../03-reference/index.md)
-- [Explanation](../04-explanation/index.md) · [Portal](../index.md)
+- [How-To Guides](../02-how-to-guides/index.md)
+- [Reference](../03-reference/index.md)
+- [Explanation](../04-explanation/index.md)
+- [Portal](../index.md)

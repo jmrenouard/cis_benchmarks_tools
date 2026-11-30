@@ -1,9 +1,11 @@
 # Tutorial 1: First Local and Docker Audit
 
-> **Goal:** Run your first PSL CIS audit in `/tmp/cis-lab` and verify JSON and offline SVG HTML output.
+> **Goal:** Run your first PSL CIS audit in `/tmp/cis-lab` and verify JSON
+> and offline SVG HTML output.
 
 > [!WARNING]
-> **Isolated Lab Only:** Write artifacts under `/tmp/cis-lab` and target disposable containers only.
+> **Isolated Lab Only:** Write artifacts under `/tmp/cis-lab` and target
+> disposable containers only.
 
 ```mermaid
 flowchart LR
@@ -14,7 +16,8 @@ flowchart LR
 
 ## Prerequisites
 
-- Python `3.8+` (`python3 audit_cis.py --version` prints `CIS Benchmarks Suite v2.10.0`)
+- Python `3.8+` (`python3 audit_cis.py --version` prints
+  `CIS Benchmarks Suite v2.10.0`)
 - Optional: Docker Engine for container auditing
 
 ## Step 1: List All 18 Targets
