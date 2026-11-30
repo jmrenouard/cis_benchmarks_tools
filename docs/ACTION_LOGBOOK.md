@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-166c — docs(en): align publishing guide with strict doc checks (Issue `#815`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#815` | **Branch**: `docs/issue-815-en-publishing`
+- **Request**: Remove `Diátaxis` references, remove semicolons (`;`), and wrap all lines `<= 80` chars in `docs/PUBLISHING.md` (PR 4c).
+- **Changes**: Updated `docs/PUBLISHING.md`.
+- **Result**: `unittest` (`362+` OK), `pre_commit_checks.py` (8/8), and `diataxis_check.py` 0 errors on all English `docs/` files; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-166b — docs(en): align v2.10.0 release notes with strict doc checks (Issue `#813`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#813` | **Branch**: `docs/issue-813-en-release-notes`
 - **Request**: Remove `APP-001`, remove semicolons (`;`), split the 35-word summary sentence, and wrap lines `<= 80` chars in `docs/RELEASE_NOTES_v2.10.0.md` (PR 4b).
