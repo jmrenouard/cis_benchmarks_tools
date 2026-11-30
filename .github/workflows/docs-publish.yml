@@ -121,6 +121,12 @@ jobs:
             echo "$PRIVATE_FILES" >&2
             exit 1
           fi
+          REG_FILES=$(find site_dist \( -iname "*ACTION_LOGBOOK*" -o -iname "*RCA_REGISTER*" \) -print)
+          if [ -n "$REG_FILES" ]; then
+            echo "Forbidden internal register files detected in site_dist:" >&2
+            echo "$REG_FILES" >&2
+            exit 1
+          fi
 
       - name: Upload built documentation artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -193,4 +199,11 @@ jobs:
             /main/03-reference/ \
             /main/04-explanation/; do
             curl -fsSLI "https://cis-benchmarks.lightpath.fr${path}"
+          done
+          for blocked_path in /main/ACTION_LOGBOOK/ /main/RCA_REGISTER/; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "https://cis-benchmarks.lightpath.fr${blocked_path}")
+            if [ "$code" != "404" ]; then
+              echo "Expected HTTP 404 for ${blocked_path}, got ${code}" >&2
+              exit 1
+            fi
           done

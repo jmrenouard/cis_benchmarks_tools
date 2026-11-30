@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-169 — fix(docs): block stale internal register URLs in .htaccess and verify 404 on deploy (Issue `#823`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#823` | **Branch**: `fix/issue-823-block-stale-registers-htaccess`
+- **Request**: Block stale Wave 2 `ACTION_LOGBOOK`/`RCA_REGISTER` HTML on IONOS via `render_htaccess` (`R=404,L`), `301`-redirect legacy `adr-002-diataxis-versioned-mkdocs-publishing` to `adr-002-versioned-mkdocs-publishing/`, fail CI if `site_dist` contains `*ACTION_LOGBOOK*`/`*RCA_REGISTER*`, verify live HTTP `404` in `docs-publish.yml`, and document `RCA-045`.
+- **Changes**: Updated `scripts/build_versioned_docs.py`, `.github/workflows/docs-publish.yml`, `tests/test_mkdocs_publishing.py`, `tests/test_github_actions_workflows.py`, `docs/RCA_REGISTER.md` (`RCA-045`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`363` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-168 — test(docs): enforce 80-char line length, methodology-free docs, and register exclusion (Issue `#821`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#821` | **Branch**: `test/issue-821-strict-docs-v2`
 - **Request**: Tighten `.markdownlint.json` (`MD013` `line_length: 80`, `headings: false`, `MD060: false`), harden `tests/test_diataxis_documentation.py` and `tests/test_mkdocs_publishing.py` (100% PSL `unittest`) for 80-char lines, zero methodology/register leaks, and `ACTION_LOGBOOK.md`/`RCA_REGISTER.md` exclusion + `provider: mike`, and document `RCA-044`.

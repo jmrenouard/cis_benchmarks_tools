@@ -245,6 +245,8 @@ class TestMkDocsPublishing(unittest.TestCase):
         ht = b.render_htaccess("v2.10.0", main_version="main")
         self.assertTrue(all(t in ht for t in (
             "Options -Indexes -MultiViews", "DirectoryIndex index.html", "RewriteEngine On", "R=301", "R=302",
+            "ACTION_LOGBOOK|RCA_REGISTER", "R=404,L",
+            "adr-002-diataxis-versioned-mkdocs-publishing", "adr-002-versioned-mkdocs-publishing/", "R=301,L",
             "^latest(?:/(.*))?$", "/v2.10.0/$1", "^dev(?:/(.*))?$", "/main/$1",
             "ErrorDocument 404 /v2.10.0/404.html", "max-age=300")))
         rd = b.render_redirect_html("/v2.10.0/", "CIS Docs")

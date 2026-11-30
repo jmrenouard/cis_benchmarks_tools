@@ -103,6 +103,8 @@ ErrorDocument 404 /{latest}/404.html
   RewriteCond %{{HTTPS}} !=on
   RewriteCond %{{HTTP:X-Forwarded-Proto}} !https [NC]
   RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [R=301,L]
+  RewriteRule ^(?:[^/]+/)?(?:ACTION_LOGBOOK|RCA_REGISTER)(?:/.*)?$ - [R=404,L]
+  RewriteRule ^([^/]+)/04-explanation/design-decisions/adr-002-diataxis-versioned-mkdocs-publishing(?:/.*)?$ /$1/04-explanation/design-decisions/adr-002-versioned-mkdocs-publishing/ [R=301,L]
   RewriteRule ^$ /{latest}/ [R=302,L]
   RewriteRule ^latest(?:/(.*))?$ /{latest}/$1 [R=302,L]
   RewriteRule ^dev(?:/(.*))?$ /{main_v}/$1 [R=302,L]
