@@ -9,6 +9,13 @@ découvrir les audits CIS Benchmarks sans modifier votre système hôte.
 - **[Lab SARIF et remédiation dry-run](02-lab-sarif-et-remediation.md)** —
   Générer des exports SARIF v2.1.0 et des plans `--remediate-dry-run`
   (`diff`, `sql`, `ansible`, `json`).
+- **[Lab multi-moteurs et auto-détection](03-lab-multi-moteurs-et-auto-detection.md)** —
+  Tester `--auto-detect`, auditer cinq cibles (`postgresql16`,
+  `mysql-community84`, `mongodb8`, `cassandra50`, `rhel9`) en `fr`/`en` et cinq
+  formats.
+- **[Lab sync CIS et vérification de conformité](04-lab-sync-cis-et-verification-conformite.md)** —
+  Vérifier `--verify-cis` et `--sync-cis --dry-run`, lire les cinq états et
+  générer des plans `ansible` et `shell`.
 
 ---
 

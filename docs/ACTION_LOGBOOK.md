@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-171 — docs(fr): add French multi-engine auto-detect and CIS sync verification tutorials (Issue `#827`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#827` | **Branch**: `docs/issue-827-fr-tutorials-03-04`
+- **Request**: Add French sandbox tutorials 03 (`--auto-detect`, multi-engine auditing, bilingual `-l`, multi-format `-f`) and 04 (`--verify-cis`, `--sync-cis --dry-run`, 5 compliance states, offline `--remediate-dry-run --from-report`), update `docs/fr/01-tutoriels/index.md` and `mkdocs.fr.yml`, and raise the French tutorial test floor (`>= 4`).
+- **Changes**: Added `docs/fr/01-tutoriels/03-lab-multi-moteurs-et-auto-detection.md` and `docs/fr/01-tutoriels/04-lab-sync-cis-et-verification-conformite.md`; updated `docs/fr/01-tutoriels/index.md`, `mkdocs.fr.yml`, `tests/test_diataxis_documentation.py`, `docs/RCA_REGISTER.md` (`IDEA-013`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`363` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), and `diataxis_check_fr.py` (`0` errors, `0` warnings) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-170 — docs(en): add English multi-engine auto-detect and CIS sync verification tutorials (Issue `#825`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#825` | **Branch**: `docs/issue-825-en-tutorials-03-04`
 - **Request**: Add English sandbox tutorials 03 (`--auto-detect`, multi-engine auditing, bilingual `-l`, multi-format `-f`) and 04 (`--verify-cis`, `--sync-cis --dry-run`, 5 compliance states, offline `--remediate-dry-run --from-report`), and register both in `docs/01-tutorials/index.md` and `mkdocs.yml`.

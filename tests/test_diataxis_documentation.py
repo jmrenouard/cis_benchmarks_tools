@@ -413,7 +413,7 @@ class TestDiataxisDocumentation(unittest.TestCase):
                 self.assertIn("Retour arrière", txt, md.name)
                 self.assertRegex(txt, r"\*\*(?:ATTENTION|AVERTISSEMENT)\s*:", md.name)
         fr_tuts = [p for p in (fr_root / "01-tutoriels").glob("*.md") if p.name != "index.md"]
-        self.assertEqual(len(fr_tuts), 2)
+        self.assertGreaterEqual(len(fr_tuts), 4)
         for tut in fr_tuts:
             txt = tut.read_text("utf-8")
             self.assertTrue(all(q in txt for q in ("02-guides-pratiques", "03-reference", "04-explications")))
