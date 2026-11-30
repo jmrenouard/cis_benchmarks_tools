@@ -327,7 +327,7 @@ class TestDiataxisDocumentation(unittest.TestCase):
     def test_portal_and_readmes_expose_all_diataxis_quadrants(self) -> None:
         portal = (DOCS / "index.md").read_text("utf-8")
         self.assertTrue(all(t in portal for t in (
-            *[f"{q}/index.md" for q in QUADS], "ACTION_LOGBOOK.md", "RCA_REGISTER.md", PORTAL)))
+            *[f"{q}/index.md" for q in QUADS], PORTAL)))
         en_txt = (ROOT / "README.md").read_text("utf-8")
         en_ok = "docs/index.md" in en_txt and PORTAL in en_txt
         self.assertTrue(en_ok and all(f"docs/{q}/index.md" in en_txt for q in QUADS))

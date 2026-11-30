@@ -6,51 +6,37 @@ hide:
   - toc
 ---
 
-<div class="cis-hero"><img src="assets/header-banner.svg" alt="CIS Benchmarks Tools Suite" /></div>
+![CIS Benchmarks Tools Suite](assets/header-banner.svg)
 
 # CIS Benchmarks Tools Suite
 
 Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
 [https://cis-benchmarks.lightpath.fr/](https://cis-benchmarks.lightpath.fr/).
 
-<div class="cis-metrics">
-  <div class="cis-metric">
-    <span class="cis-metric-value">18 Targets / 887 Controls</span>
-    <span class="cis-metric-label">MariaDB, MySQL, PG, Mongo, Cassandra, RHEL</span>
-  </div>
-  <div class="cis-metric">
-    <span class="cis-metric-value">100% Python PSL</span>
-    <span class="cis-metric-label">Zero pip · Inline SVG</span>
-  </div>
-  <div class="cis-metric">
-    <span class="cis-metric-value">4 Transport Tiers</span>
-    <span class="cis-metric-label">Local · Docker · SSH · SSH Docker</span>
-  </div>
-  <div class="cis-metric">
-    <span class="cis-metric-value">5-State + SARIF</span>
-    <span class="cis-metric-label">SARIF v2.1.0 · Dry-Run Fix</span>
-  </div>
-</div>
+| Dimension | Coverage |
+| :--- | :--- |
+| Targets & Controls | 18 Targets / 887 Controls (MariaDB, MySQL, PG, Mongo, Cassandra, RHEL) |
+| Runtime | 100% Python PSL (Zero pip, Inline SVG) |
+| Transport Tiers | 4 Tiers (Local, Docker, SSH, SSH Docker) |
+| Outputs | 5-State Taxonomy, SARIF v2.1.0, Dry-Run Remediation |
 
-<div class="cis-actions" markdown>
-[Start Tutorials](01-tutorials/index.md){ .md-button .md-button--primary }
-[How-To Guides](02-how-to-guides/index.md){ .md-button }
-[Reference](03-reference/index.md){ .md-button }
-[Explanation](04-explanation/index.md){ .md-button }
-</div>
+- [Start Tutorials](01-tutorials/index.md)
+- [How-To Guides](02-how-to-guides/index.md)
+- [Reference](03-reference/index.md)
+- [Explanation](04-explanation/index.md)
 
 ---
 
-## Diátaxis Matrix (Action × Cognition)
+## Documentation Map (Action × Cognition)
 
 | | **Practical (Action)** | **Theoretical (Cognition)** |
 | :--- | :--- | :--- |
 | **Acquisition (Study)** | [**1. Tutorials**](01-tutorials/index.md)<br/>Local, Docker, SARIF, dry-run labs | [**4. Explanation**](04-explanation/index.md)<br/>4-tier PSL architecture and ADRs |
-| **Application (Work)** | [**2. How-To Guides**](02-how-to-guides/index.md)<br/>ASD-STE100 ops and triage SOPs | [**3. Reference**](03-reference/index.md)<br/>CLI flags, 18 targets, error matrix |
+| **Application (Work)** | [**2. How-To Guides**](02-how-to-guides/index.md)<br/>Procedural ops and triage SOPs | [**3. Reference**](03-reference/index.md)<br/>CLI flags, 18 targets, error matrix |
 
 ---
 
-## Explore Documentation by Quadrant
+## Explore Documentation by Section
 
 <div class="grid cards" markdown>
 
@@ -64,11 +50,12 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
     - [Tutorial 1: Local & Docker Audit](01-tutorials/01-first-local-and-docker-audit.md)
     - [Tutorial 2: SARIF & Dry-Run Lab](01-tutorials/02-sarif-and-dry-run-remediation-lab.md)
 
--   :material-wrench-outline:{ .lg .middle } **2. How-To Guides (`02-how-to-guides/`)**
+-   :material-wrench-outline:{ .lg .middle }
+    **2. How-To Guides (`02-how-to-guides/`)**
 
     ---
 
-    ASD-STE100 Issue 9 operations, triage, and security procedures.
+    Procedural operations, triage, and security runbooks.
 
     - [How-To Guides Index](02-how-to-guides/index.md)
     - [Remote SSH & Docker Audits](02-how-to-guides/deployment/run-remote-ssh-and-docker-audits.md)
@@ -90,7 +77,8 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
     - [Targets Spec](../documentation/specifications/benchmark-targets.md)
     - [Metrics Spec](../documentation/specifications/reporting-and-metrics.md)
 
--   :material-lightbulb-outline:{ .lg .middle } **4. Explanation (`04-explanation/`)**
+-   :material-lightbulb-outline:{ .lg .middle }
+    **4. Explanation (`04-explanation/`)**
 
     ---
 
@@ -117,9 +105,9 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
 
     ---
 
-    Releases, roadmap, registers, and [cis-benchmarks.lightpath.fr](https://cis-benchmarks.lightpath.fr/).
+    Releases, roadmap, and live portal:
+    [cis-benchmarks.lightpath.fr](https://cis-benchmarks.lightpath.fr/).
 
     - [Release `v2.10.0`](RELEASE_NOTES_v2.10.0.md) · [Roadmap](../ROADMAP.md)
-    - [Action Logbook](ACTION_LOGBOOK.md) · [RCA Register](RCA_REGISTER.md)
 
 </div>
