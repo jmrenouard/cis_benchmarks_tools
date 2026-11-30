@@ -5,8 +5,12 @@ procédure, vérification et retour arrière.
 
 - **[Audits SSH et Docker distants](deploiement/executer-audits-ssh-et-docker-distants.md)** — Exécuter `audit_cis.py`
   par SSH et conteneurs Docker.
+- **[Audits PostgreSQL, MongoDB, Cassandra et RHEL](deploiement/auditer-postgresql-mongodb-cassandra-et-rhel.md)** — Auditer
+  PostgreSQL, MongoDB, Cassandra et RHEL.
 - **[Intégration SARIF et CI/CD](exploitation/integrer-sarif-et-remediation-ci.md)** — Produire des exports SARIF
   v2.1.0 et plans `--remediate-dry-run`.
+- **[Audits de parc et synchronisation CIS](exploitation/automatiser-audits-parc-et-sync-cis.md)** — Automatiser
+  `--auto-detect`, `--all`, `--verify-cis` et `--sync-cis`.
 - **[Triage des erreurs et authentification](gestion-incidents/trier-erreurs-audit-et-authentification.md)** — Examiner
   `TIMEOUT`, `AUTH_FAILURE` et `PERMISSION_DENIED`.
 - **[Protection des identifiants et presets MCP](securite/proteger-identifiants-et-presets-mcp.md)** — Protéger

@@ -677,7 +677,7 @@
 
 ### IDEA-013 — Bilingual Hands-On Tutorial & Operational Runbook Expansion
 - **Priority / Target**: `In Progress` · `docs/01-tutorials/`, `docs/02-how-to-guides/`, `docs/fr/`, `mkdocs.yml`, `mkdocs.fr.yml`
-- **Description**: Expand English and French sandbox tutorials and strict operational runbooks in atomic `< 15,000`-char PRs; landed EN tutorials (`#825`), FR tutorials (`#827`), EN deploy/ops guides (`#829`), and EN incident/security guides (`ACT-173`, `#831`).
+- **Description**: Expand English and French sandbox tutorials and strict operational runbooks in atomic `< 15,000`-char PRs; landed EN tutorials (`#825`), FR tutorials (`#827`), EN deploy/ops (`#829`), EN incident/sec (`#831`), and FR deploy/ops (`ACT-174`, `#833`).
 
 
 

@@ -144,7 +144,9 @@ nav:
   - Guides pratiques:
       - fr/02-guides-pratiques/index.md
       - Audits SSH et Docker distants: fr/02-guides-pratiques/deploiement/executer-audits-ssh-et-docker-distants.md
+      - Audits PostgreSQL, MongoDB, Cassandra et RHEL: fr/02-guides-pratiques/deploiement/auditer-postgresql-mongodb-cassandra-et-rhel.md
       - Intégration SARIF et CI/CD: fr/02-guides-pratiques/exploitation/integrer-sarif-et-remediation-ci.md
+      - Audits de parc et synchronisation CIS: fr/02-guides-pratiques/exploitation/automatiser-audits-parc-et-sync-cis.md
       - Triage des erreurs et authentification: fr/02-guides-pratiques/gestion-incidents/trier-erreurs-audit-et-authentification.md
       - Protection des identifiants et presets MCP: fr/02-guides-pratiques/securite/proteger-identifiants-et-presets-mcp.md
   - Référence:
