@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-177 — feat(mcp): add read-only audit, SARIF, and dry-run remediation tools to PSL MCP server (Issue `#839`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#839` | **Branch**: `feat/issue-839-mcp-server-tools`
+- **Request**: Complete Part 2 of `mcp_server.py` by adding `cis_audit_json`, `cis_audit_sarif` (`validate_sarif_document`), and `cis_remediate_dry_run` (`dry_run=True`), 10 hardcoded forbidden flags, `CIS_DB_PASSWORD` env-only boundary, `SecretSanitizer` + SHA-256 tracing, 5-tool `--check` assertion, and full tests.
+- **Changes**: Updated `mcp_server.py`, `tests/test_mcp_server.py`, `docs/RCA_REGISTER.md` (`IDEA-014`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`365` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; `mcp_server.py --check` returns `ok: true` (`5` tools, `3` resources); PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-176 — feat(mcp): add native PSL read-only MCP JSON-RPC 2.0 stdio server core (Issue `#837`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#837` | **Branch**: `feat/issue-837-mcp-server-core`
 - **Request**: Implement Part 1 of the 100% PSL read-only JSON-RPC 2.0 MCP stdio server (`mcp_server.py`: `initialize`, `ping`, `tools/*`, `resources/*`, `--check`, `--print-client-config`, `--version`, `cis_list_targets`, `cis_verify_specs`), register `cis-mcp-server` in `pyproject.toml`, and add `tests/test_mcp_server.py`.
