@@ -1,4 +1,4 @@
-# ADR-002: Diátaxis Documentation and Versioned MkDocs Publishing
+# ADR-002: Four-Section Documentation and Versioned MkDocs Publishing
 
 | Attribute | Value |
 | :--- | :--- |
@@ -7,8 +7,10 @@
 
 ## Context
 
-Flat Markdown (`README.md`, `ROADMAP.md`, `documentation/specifications/*.md`) mixed genres, while tags
-(`v2.9.0`, `v2.9.1`, `v2.10.0`) predated `mkdocs.yml` and Diátaxis directories.
+Flat Markdown (`README.md`, `ROADMAP.md`, `documentation/specifications/*.md`)
+mixed genres.
+Release tags (`v2.9.0`, `v2.9.1`, `v2.10.0`) predated `mkdocs.yml` and the
+four-section documentation architecture.
 
 ## Multi-Version Publishing Pipeline
 
@@ -27,19 +29,23 @@ flowchart LR
 | :--- | :--- | :--- | :--- | :--- |
 | **A: Flat Markdown** | Mixed genres | Single branch | No search/redirects | Rejected |
 | **B: Unversioned MkDocs** | Medium | Drifts from tags | Missing `/latest/` | Rejected |
-| **C: Diátaxis + Overlay** | 4 quadrants + STE | `git archive` overlay | `.htaccess` + guard | **Selected** |
+| **C: Four Sections + Overlay** | 4 sections + strict | `git archive` overlay | `.htaccess` + guard | **Selected** |
 
 ## Decision
 
-Adopt **Option C**: split `01-tutorials/`, `02-how-to-guides/` (STE), `03-reference/`, and `04-explanation/`.
-`scripts/mkdocs_hooks.py` mounts virtual docs (`overview-en.md`, `overview-fr.md`, `ROADMAP.md`, `specs/*.md`) and
-rewrites links. `scripts/build_versioned_docs.py` builds `/main/` (`/dev/`) and tags (`/latest/`) with
-`assert_no_private_files`.
+Adopt **Option C** across four directories: `01-tutorials/`,
+`02-how-to-guides/`, `03-reference/`, and `04-explanation/`.
+
+`scripts/mkdocs_hooks.py` mounts virtual docs (`overview-en.md`,
+`overview-fr.md`, `ROADMAP.md`, `specs/*.md`) and rewrites links.
+`scripts/build_versioned_docs.py` builds `/main/` (`/dev/`) and tags
+(`/latest/`) with `assert_no_private_files`.
 
 ## Consequences
 
-- Historical snapshots (`v2.9.0`–`v2.10.0`) and `/main/` share one `mike` switcher.
-- CI enforces 40-char SHA pinning, `< 15,000` byte PR diffs, and pure-PSL tests.
+- Historical snapshots (`v2.9.0`–`v2.10.0`) share one `mike` switcher
+  with `/main/`.
+- CI checks 40-char SHA pins, `< 15,000` byte PR diffs, and pure-PSL tests.
 
 ## Related Documentation
 

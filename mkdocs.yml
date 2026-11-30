@@ -21,6 +21,8 @@ exclude_docs: |
   fr/
   overview-fr.md
   index_fr.md
+  ACTION_LOGBOOK.md
+  RCA_REGISTER.md
 
 hooks:
   - scripts/mkdocs_hooks.py
@@ -159,7 +161,7 @@ nav:
           - 04-explanation/architecture-overview/four-tier-psl-audit-architecture.md
       - Design Decisions:
           - 04-explanation/design-decisions/adr-001-psl-only-and-offline-svg.md
-          - 04-explanation/design-decisions/adr-002-diataxis-versioned-mkdocs-publishing.md
+          - 04-explanation/design-decisions/adr-002-versioned-mkdocs-publishing.md
       - Overviews & Specs:
           - Overview (EN): overview-en.md
           - specs/architecture.md
@@ -168,5 +170,3 @@ nav:
       - Roadmap: ROADMAP.md
       - Release Notes v2.10.0: RELEASE_NOTES_v2.10.0.md
       - Publishing: PUBLISHING.md
-      - Action Logbook: ACTION_LOGBOOK.md
-      - RCA Register: RCA_REGISTER.md

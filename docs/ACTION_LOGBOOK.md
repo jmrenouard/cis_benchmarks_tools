@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-163 — build(docs): align mkdocs configs, hooks, and ADR-002 with strict doc checks (Issue `#803`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#803` | **Branch**: `build/issue-803-mkdocs-strict-align`
+- **Request**: Exclude `ACTION_LOGBOOK.md` and `RCA_REGISTER.md` in `mkdocs.yml`, remove `ACTION_LOGBOOK.md` fallback from `scripts/mkdocs_hooks.py`, add `extra.version` (`provider: mike`) to `mkdocs.fr.yml`, rename and clean `adr-002-versioned-mkdocs-publishing.md` (`<= 80` chars, methodology-free), and update its 3 live links.
+- **Changes**: Updated `mkdocs.yml`, `mkdocs.fr.yml`, `scripts/mkdocs_hooks.py`, `docs/index.md`, `docs/04-explanation/index.md`, and `docs/02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md`; renamed and cleaned `docs/04-explanation/design-decisions/adr-002-versioned-mkdocs-publishing.md`.
+- **Result**: `pre_commit_checks.py` 8/8 (`362` tests OK, 2 skipped); `diataxis_check.py` 0 errors on `mkdocs.yml` and ADR-002; `diataxis_check_fr.py` 0 errors on `mkdocs.fr.yml`; `mkdocs build --strict` (EN+FR) and `build_versioned_docs.py` (`WORKTREE`, `v2.10.0`–`v2.9.0`) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-162 — test(docs): harden Diataxis, STE, MD013/MD046, math, and Vale vocabulary checks (Issue `#801`)
 - **Date**: `2026-11-29` | **Status**: `COMPLETED` | **Issue**: `#801` | **Branch**: `test/issue-801-diataxis-ste-math-vale`
 - **Request**: Extend `tests/test_diataxis_documentation.py` (100% PSL `unittest`) with non-injury `WARNING` guard, direct non-index Ref/Expl link check, EN+FR `MD013` (`<= 120`) and `MD046` checks, expanded `$$`/`$ 2x $` math checks across `README*`/`documentation/specifications/`, expanded STE `Rule 4.2` contractions, and `.vale.ini` `Vocab = CISBenchmarks` + `accept.txt` checks.
