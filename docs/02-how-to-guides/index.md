@@ -9,6 +9,7 @@ Operational procedures and on-call runbooks for
 | Deployment | [Audit PostgreSQL, MongoDB, Cassandra, and RHEL](deployment/audit-postgresql-mongodb-cassandra-and-rhel.md) | Audit PostgreSQL, MongoDB, Cassandra, RHEL |
 | Operations | [Integrate SARIF and Remediation in CI](operations/integrate-sarif-and-remediation-ci.md) | Export SARIF v2.1.0 and dry-run fixes |
 | Operations | [Automate Fleet Audits and CIS Sync](operations/automate-fleet-audits-and-cis-sync.md) | Auto-detect, `--all`, sync, all 5 formats |
+| Operations | [Deploy and Connect the MCP Server](operations/deploy-and-connect-mcp-server.md) | Register `cis-mcp-server` in MCP clients |
 | Operations | [Publishing Guide](../PUBLISHING.md) | Build wheels and publish releases |
 | Incident | [Triage Audit Errors and Auth Failures](incident-response/triage-audit-errors-and-auth-failures.md) | Classify `Error` states and auth faults |
 | Incident | [Recover from SSH, Docker, and Timeout Failures](incident-response/recover-from-ssh-docker-and-timeout-failures.md) | Resolve SSH, Docker `-c`, CLI, and timeout faults |
