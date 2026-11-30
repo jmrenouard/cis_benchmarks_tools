@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-179 — docs(fr): add French MCP server tutorial and operational deployment guide (Issue `#843`)
+- **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#843` | **Branch**: `docs/issue-843-fr-mcp-docs`
+- **Request**: Document `mcp_server.py` / `cis-mcp-server` in French with Tutorial 05 (`/tmp/cis-mcp-lab`), Operations guide (`deployer-et-connecter-serveur-mcp.md`), and updated French indexes/`mkdocs.fr.yml`.
+- **Changes**: Added `docs/fr/01-tutoriels/05-lab-serveur-mcp-et-agents-ia.md` and `docs/fr/02-guides-pratiques/exploitation/deployer-et-connecter-serveur-mcp.md`; updated `docs/fr/01-tutoriels/index.md`, `docs/fr/02-guides-pratiques/index.md`, `mkdocs.fr.yml`, `docs/RCA_REGISTER.md` (`IDEA-014`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `mcp_server.py --check` (`ok: true`, `5` tools), `unittest` (`365` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `stf_check.py`, and `diataxis_check_fr.py` (`0` errors) pass; PR diff `< 15,000` bytes.
+
+---
+
 ### ACT-178 — docs(en): add English MCP server tutorial, operations guide, and contract Section 5 (Issue `#841`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#841` | **Branch**: `docs/issue-841-en-mcp-docs`
 - **Request**: Document `mcp_server.py` / `cis-mcp-server` in English with Tutorial 05 (`/tmp/cis-mcp-lab`), Operations guide (`deploy-and-connect-mcp-server.md`), Section 5 of `docs/MCP_API_EXECUTOR_CONTRACT.md`, and updated indexes/`mkdocs.yml`.

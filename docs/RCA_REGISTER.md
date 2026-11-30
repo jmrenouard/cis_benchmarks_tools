@@ -681,7 +681,7 @@
 
 ### IDEA-014 — Native 100% PSL Read-Only JSON-RPC 2.0 MCP Stdio Server (`mcp_server.py`)
 - **Priority / Target**: `Completed ✅` · `mcp_server.py`, `pyproject.toml`, `tests/test_mcp_server.py`, `docs/`
-- **Description**: Native PSL read-only MCP stdio server (`cis-mcp-server`) split across atomic PRs (`IMP-004`): Part 1 core JSON-RPC 2.0 loop/resources/CLI (`#837`), Part 2 audit/SARIF/remediation tools and security boundary (`#839`), and EN MCP tutorial/operations guide/contract Section 5 (`ACT-178`, `#841`).
+- **Description**: Native PSL read-only MCP stdio server (`cis-mcp-server`) split across atomic PRs (`IMP-004`): Part 1 core JSON-RPC 2.0 loop/resources/CLI (`#837`), Part 2 audit/SARIF/remediation tools and security boundary (`#839`), EN MCP docs (`#841`), and FR MCP docs (`ACT-179`, `#843`).
 
 
 

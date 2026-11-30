@@ -11,6 +11,8 @@ procédure, vérification et retour arrière.
   v2.1.0 et plans `--remediate-dry-run`.
 - **[Audits de parc et synchronisation CIS](exploitation/automatiser-audits-parc-et-sync-cis.md)** — Automatiser
   `--auto-detect`, `--all`, `--verify-cis` et `--sync-cis`.
+- **[Déploiement et connexion du serveur MCP](exploitation/deployer-et-connecter-serveur-mcp.md)** —
+  Connecter `mcp_server.py` en lecture seule avec `CIS_DB_PASSWORD`.
 - **[Triage des erreurs et authentification](gestion-incidents/trier-erreurs-audit-et-authentification.md)** — Examiner
   `TIMEOUT`, `AUTH_FAILURE` et `PERMISSION_DENIED`.
 - **[Échecs SSH, Docker et délais d'attente](gestion-incidents/corriger-echecs-ssh-docker-et-timeouts.md)** — Corriger

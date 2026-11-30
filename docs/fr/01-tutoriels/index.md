@@ -16,6 +16,9 @@ découvrir les audits CIS Benchmarks sans modifier votre système hôte.
 - **[Lab sync CIS et vérification de conformité](04-lab-sync-cis-et-verification-conformite.md)** —
   Vérifier `--verify-cis` et `--sync-cis --dry-run`, lire les cinq états et
   générer des plans `ansible` et `shell`.
+- **[Lab serveur MCP et agents IA](05-lab-serveur-mcp-et-agents-ia.md)** —
+  Valider le serveur JSON-RPC 2.0 `mcp_server.py`, ses 5 outils en lecture
+  seule et l'empreinte SHA-256 dans `/tmp/cis-mcp-lab`.
 
 ---
 
