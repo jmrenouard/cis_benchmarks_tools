@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-183 — docs(en): add English agent skills catalog reference, tutorial 06, and installation guide (Issue `#851`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#851` | **Branch**: `docs/issue-851-en-agent-skills-docs`
+- **Request**: Add English Reference (`agent-skills-catalog.md`), Tutorial 06 (`06-agent-skills-claude-and-gemini-lab.md`), and Operations How-To Guide (`install-and-use-agent-skills.md`) for the 6 CIS skills and `scripts/install_agent_skills.py`, plus English indexes and `mkdocs.yml`.
+- **Changes**: Added `docs/03-reference/cli-and-scripts/agent-skills-catalog.md`, `docs/01-tutorials/06-agent-skills-claude-and-gemini-lab.md`, and `docs/02-how-to-guides/operations/install-and-use-agent-skills.md`; updated English indexes, `mkdocs.yml`, `docs/RCA_REGISTER.md` (`IDEA-015`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `install_agent_skills.py --verify` (`OK`), `unittest` (`367` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `ste_check.py`, and `diataxis_check.py` (`0` errors) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-182 — feat(skills): add PSL agent skills installer CLI and validation test suite (Issue `#849`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#849` | **Branch**: `feat/issue-849-agent-skills-cli`
 - **Request**: Add 100% PSL `scripts/install_agent_skills.py` installer/verifier CLI (Claude Code, Gemini CLI, Antigravity), unit test suite `tests/test_agent_skills.py` validating all 6 skills and 18 targets, and `ESSENTIAL_SCRIPTS` whitelist entry.

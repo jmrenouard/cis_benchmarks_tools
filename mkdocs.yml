@@ -134,6 +134,7 @@ nav:
       - 01-tutorials/03-multi-engine-and-auto-detect-lab.md
       - 01-tutorials/04-cis-sync-and-compliance-verification-lab.md
       - 01-tutorials/05-mcp-server-and-ai-agent-lab.md
+      - 01-tutorials/06-agent-skills-claude-and-gemini-lab.md
   - How-To Guides:
       - 02-how-to-guides/index.md
       - Deployment:
@@ -143,6 +144,7 @@ nav:
           - 02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md
           - 02-how-to-guides/operations/automate-fleet-audits-and-cis-sync.md
           - 02-how-to-guides/operations/deploy-and-connect-mcp-server.md
+          - 02-how-to-guides/operations/install-and-use-agent-skills.md
       - Incident Response:
           - 02-how-to-guides/incident-response/triage-audit-errors-and-auth-failures.md
           - 02-how-to-guides/incident-response/recover-from-ssh-docker-and-timeout-failures.md
@@ -153,6 +155,7 @@ nav:
       - 03-reference/index.md
       - CLI & Scripts:
           - 03-reference/cli-and-scripts/cli-flags-and-exit-codes.md
+          - 03-reference/cli-and-scripts/agent-skills-catalog.md
       - Configuration:
           - 03-reference/configuration/targets-and-transport-matrix.md
       - Troubleshooting Codes:
