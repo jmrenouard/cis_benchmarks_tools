@@ -683,6 +683,10 @@
 - **Priority / Target**: `Completed ✅` · `mcp_server.py`, `pyproject.toml`, `tests/test_mcp_server.py`, `docs/`
 - **Description**: Native PSL read-only MCP stdio server (`cis-mcp-server`) split across atomic PRs (`IMP-004`): Part 1 core JSON-RPC 2.0 loop/resources/CLI (`#837`), Part 2 audit/SARIF/remediation tools and security boundary (`#839`), EN MCP docs (`#841`), and FR MCP docs (`ACT-179`, `#843`).
 
+### IDEA-015 — Per-Technology Cross-Agent CIS Skills & Installer CLI (`.agents/skills/`)
+- **Priority / Target**: `In Progress` · `.agents/skills/`, `scripts/install_agent_skills.py`, `tests/test_agent_skills.py`, `docs/`
+- **Description**: Cross-agent CIS skills (Claude Code, Gemini CLI, Antigravity), PSL installer/verifier CLI, and bilingual docs delivered in 5 atomic `< 15,000`-char PRs (`IMP-004`): Batch 1 SQL skills (`cis-mariadb`, `cis-mysql`, `cis-postgresql`; `ACT-180`, `#845`).
+
 
 
 

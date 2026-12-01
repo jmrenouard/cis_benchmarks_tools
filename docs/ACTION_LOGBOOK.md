@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-180 — feat(skills): add cross-agent CIS skills for MariaDB, MySQL, and PostgreSQL (Issue `#845`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#845` | **Branch**: `feat/issue-845-sql-agent-skills`
+- **Request**: Add 3 cross-agent CIS skills under `.agents/skills/` covering MariaDB (10.6/10.11), MySQL (Community/Enterprise 8.0/8.4/9.7), and PostgreSQL (16/17/18) aligned with `audit_cis.py`, `mcp_server.py`, and dry-run remediation workflows.
+- **Changes**: Added `.agents/skills/cis-mariadb/SKILL.md` (149 controls), `.agents/skills/cis-mysql/SKILL.md` (359 controls), and `.agents/skills/cis-postgresql/SKILL.md` (213 controls); updated `docs/RCA_REGISTER.md` (`IDEA-015`) and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`365` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-179 — docs(fr): add French MCP server tutorial and operational deployment guide (Issue `#843`)
 - **Date**: `2026-11-30` | **Status**: `COMPLETED` | **Issue**: `#843` | **Branch**: `docs/issue-843-fr-mcp-docs`
 - **Request**: Document `mcp_server.py` / `cis-mcp-server` in French with Tutorial 05 (`/tmp/cis-mcp-lab`), Operations guide (`deployer-et-connecter-serveur-mcp.md`), and updated French indexes/`mkdocs.fr.yml`.
