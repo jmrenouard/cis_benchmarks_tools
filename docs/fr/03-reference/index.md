@@ -12,6 +12,8 @@ détaillées.
 | Cassandra | `cassandra40`, `cassandra41`, `cassandra50` | `v1.0.0` |
 | RHEL | `rhel8`, `rhel9`, `rhel10` | `v4.0.0`, `v2.0.0`, `v1.0.1` |
 
+- **[Catalogue des skills agents IA](catalogue-skills-agents.md)** — Les 6
+  skills, chemins clients IA, options et codes de sortie.
 - [Options CLI et codes de sortie (EN)](../../03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
 - [Matrice cibles et transports (EN)](../../03-reference/configuration/targets-and-transport-matrix.md)
 - [Codes d'erreur et alertes (EN)](../../03-reference/troubleshooting-codes/error-and-alert-matrix.md)

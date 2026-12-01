@@ -13,6 +13,8 @@ procédure, vérification et retour arrière.
   `--auto-detect`, `--all`, `--verify-cis` et `--sync-cis`.
 - **[Déploiement et connexion du serveur MCP](exploitation/deployer-et-connecter-serveur-mcp.md)** —
   Connecter `mcp_server.py` en lecture seule avec `CIS_DB_PASSWORD`.
+- **[Installation des skills agents](exploitation/installer-et-utiliser-skills-agents.md)** —
+  Installer, vérifier et retirer les 6 skills IA.
 - **[Triage des erreurs et authentification](gestion-incidents/trier-erreurs-audit-et-authentification.md)** — Examiner
   `TIMEOUT`, `AUTH_FAILURE` et `PERMISSION_DENIED`.
 - **[Échecs SSH, Docker et délais d'attente](gestion-incidents/corriger-echecs-ssh-docker-et-timeouts.md)** — Corriger
