@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-182 — feat(skills): add PSL agent skills installer CLI and validation test suite (Issue `#849`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#849` | **Branch**: `feat/issue-849-agent-skills-cli`
+- **Request**: Add 100% PSL `scripts/install_agent_skills.py` installer/verifier CLI (Claude Code, Gemini CLI, Antigravity), unit test suite `tests/test_agent_skills.py` validating all 6 skills and 18 targets, and `ESSENTIAL_SCRIPTS` whitelist entry.
+- **Changes**: Added `scripts/install_agent_skills.py` and `tests/test_agent_skills.py`; updated `tests/test_script_inventory_and_governance.py`, `docs/RCA_REGISTER.md` (`IDEA-015`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `install_agent_skills.py --verify` (`6/6` skills, `18/18` targets), `unittest` (`367` OK, `2` skipped), and `pre_commit_checks.py` (`8/8`) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-181 — feat(skills): add cross-agent CIS skills for MongoDB, Cassandra, and RHEL (Issue `#847`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#847` | **Branch**: `feat/issue-847-nosql-os-agent-skills`
 - **Request**: Add 3 cross-agent CIS skills under `.agents/skills/` covering MongoDB (7/8), Apache Cassandra (4.0/4.1/5.0), and RHEL (8/9/10) aligned with `audit_cis.py`, `mcp_server.py`, and dry-run remediation templates.
