@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-181 — feat(skills): add cross-agent CIS skills for MongoDB, Cassandra, and RHEL (Issue `#847`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#847` | **Branch**: `feat/issue-847-nosql-os-agent-skills`
+- **Request**: Add 3 cross-agent CIS skills under `.agents/skills/` covering MongoDB (7/8), Apache Cassandra (4.0/4.1/5.0), and RHEL (8/9/10) aligned with `audit_cis.py`, `mcp_server.py`, and dry-run remediation templates.
+- **Changes**: Added `.agents/skills/cis-mongodb/SKILL.md` (46 controls), `.agents/skills/cis-cassandra/SKILL.md` (60 controls), and `.agents/skills/cis-rhel/SKILL.md` (60 controls); updated `docs/RCA_REGISTER.md` (`IDEA-015`) and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`365` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-180 — feat(skills): add cross-agent CIS skills for MariaDB, MySQL, and PostgreSQL (Issue `#845`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#845` | **Branch**: `feat/issue-845-sql-agent-skills`
 - **Request**: Add 3 cross-agent CIS skills under `.agents/skills/` covering MariaDB (10.6/10.11), MySQL (Community/Enterprise 8.0/8.4/9.7), and PostgreSQL (16/17/18) aligned with `audit_cis.py`, `mcp_server.py`, and dry-run remediation workflows.

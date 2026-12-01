@@ -685,7 +685,7 @@
 
 ### IDEA-015 — Per-Technology Cross-Agent CIS Skills & Installer CLI (`.agents/skills/`)
 - **Priority / Target**: `In Progress` · `.agents/skills/`, `scripts/install_agent_skills.py`, `tests/test_agent_skills.py`, `docs/`
-- **Description**: Cross-agent CIS skills (Claude Code, Gemini CLI, Antigravity), PSL installer/verifier CLI, and bilingual docs delivered in 5 atomic `< 15,000`-char PRs (`IMP-004`): Batch 1 SQL skills (`cis-mariadb`, `cis-mysql`, `cis-postgresql`; `ACT-180`, `#845`).
+- **Description**: Cross-agent CIS skills (Claude Code, Gemini CLI, Antigravity), PSL installer/verifier CLI, and bilingual docs delivered in 5 atomic `< 15,000`-char PRs (`IMP-004`): Batch 1 SQL skills (`#845`) and Batch 2 NoSQL/OS skills (`cis-mongodb`, `cis-cassandra`, `cis-rhel`; `ACT-181`, `#847`).
 
 
 
