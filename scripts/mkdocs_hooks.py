@@ -102,9 +102,8 @@ def rewrite_relative_links(
     inc = frozenset(included_docs) if included_docs is not None else None
     docs = Path(docs_dir) if docs_dir else None
     root = docs.parent if docs else None
-    fr_home = lang == "fr" and src == "index.md" and docs and (docs / "fr/index.md").is_file()
-    sd = VIRTUAL_DOCS[src][1] if src in VIRTUAL_DOCS else (
-        "docs/fr" if fr_home else posixpath.dirname(f"docs/{src}"))
+    fr_m = lang == "fr" and docs and not src.startswith("fr/") and (docs / "fr" / src).is_file()
+    sd = VIRTUAL_DOCS[src][1] if src in VIRTUAL_DOCS else posixpath.dirname(f"docs/fr/{src}" if fr_m else f"docs/{src}")
 
     def _gh(rel, sl, an):
         kind = "tree" if sl or (root and (root / rel).is_dir()) else "blob"
@@ -150,9 +149,14 @@ def rewrite_relative_links(
                         if c in rt or (docs / c).is_file():
                             return f"{px}{c}", False
                 return ov_px, False
+            if lang == "fr" and not sub.startswith("fr/") and (docs / "fr" / sub).exists():
+                return _gh(rel, sl, an), False
             if (docs / sub).is_dir() and (docs / sub / "index.md").is_file():
                 cand = f"{posixpath.join(sub.rstrip('/'), 'index.md')}"
+                cand = cand[3:] if lang == "fr" and cand.startswith("fr/") else cand
                 return (_gh(rel, sl, an) if inc is not None and cand not in inc else f"{px}{cand}{an}"), False
+        if lang == "fr" and sub.startswith("fr/"):
+            sub = sub[3:]
         if inc is not None and sub not in inc:
             return _gh(rel, sl, an), False
         return f"{px}{sub}{'/' if sl and sub and not sub.endswith('/') else ''}{an}", False
@@ -167,8 +171,8 @@ def rewrite_relative_links(
             res, blk = _res(raw_u, mp)
             if (
                 not blk and src == "index.md" and rr != "main" and docs
-                and raw_u.split("#", 1)[0].endswith("RELEASE_NOTES_v2.10.0.md")
-                and not (docs / "RELEASE_NOTES_v2.10.0.md").is_file()
+                and _REL_RE.match(fn := Path(raw_u.split("#", 1)[0]).name)
+                and not (docs / fn).is_file()
             ):
                 lbl = f"Release `{rr}` (Roadmap)"
                 res = (
@@ -202,14 +206,16 @@ def _discover_notes(docs: Path):
     return [{lbl: fn} for _, _, lbl, fn in sorted(found, key=lambda x: x[:3], reverse=True)]
 
 
-def _prune_nav(items, docs: Path, root: Path, rel: bool = False):
+def _prune_nav(items, docs: Path, root: Path, rel: bool = False, lang: str = "en"):
     def _ok(p):
-        return (docs / p).is_file() or (p in VIRTUAL_DOCS and (root / VIRTUAL_DOCS[p][0]).is_file())
+        return ((docs / "fr" / p).is_file() or (p == "index.md" and ((docs / p).is_file() or (root / "README_fr.md").is_file()))
+                if lang == "fr" else (docs / p).is_file()) or (p in VIRTUAL_DOCS and (root / VIRTUAL_DOCS[p][0]).is_file())
 
     out, slot = [], -1
     for e in items:
         st, kp = isinstance(e, str), {}
         for k, v in ([(None, e)] if st else e.items() if isinstance(e, dict) else ()):
+            v = v[3:] if isinstance(v, str) and lang == "fr" and v.startswith("fr/") else v
             if isinstance(v, str) and rel and Path(v).name.startswith("RELEASE_NOTES_"):
                 slot = len(out) if slot < 0 else slot
             elif isinstance(v, str) and _ok(v):
@@ -217,9 +223,9 @@ def _prune_nav(items, docs: Path, root: Path, rel: bool = False):
                     out.append(v)
                 else:
                     kp[k] = v
-            elif isinstance(v, list) and (s := _prune_nav(v, docs, root, k == "Releases & Governance")):
+            elif isinstance(v, list) and (s := _prune_nav(v, docs, root, k == "Releases & Governance", lang)):
                 kp[k] = s
-            elif isinstance(v, dict) and (s := _prune_nav([v], docs, root)):
+            elif isinstance(v, dict) and (s := _prune_nav([v], docs, root, False, lang)):
                 kp[k] = s[0]
         if kp:
             out.append(kp)
@@ -231,9 +237,9 @@ def _prune_nav(items, docs: Path, root: Path, rel: bool = False):
     return out
 
 
-def prune_nav_for_existing_files(nav: list[Any] | None, docs_dir: Path, repo_root: Path) -> list[Any]:
+def prune_nav_for_existing_files(nav: list[Any] | None, docs_dir: Path, repo_root: Path, lang: str = "en") -> list[Any]:
     """Prune missing pages and empty sections; auto-discover release notes."""
-    return _prune_nav(list(nav), Path(docs_dir), Path(repo_root)) if nav else []
+    return _prune_nav(list(nav), Path(docs_dir), Path(repo_root), lang=lang) if nav else []
 
 
 def on_config(config: Any) -> Any:
@@ -254,7 +260,7 @@ def on_config(config: Any) -> Any:
             toc["slugify"] = gfm_slugify
     if getattr(config, "nav", None):
         docs = Path(config.docs_dir)
-        config.nav = prune_nav_for_existing_files(config.nav, docs, docs.parent)
+        config.nav = prune_nav_for_existing_files(config.nav, docs, docs.parent, lang=_lang(config))
     return config
 
 
@@ -265,15 +271,24 @@ def on_files(files: Files, config: Any) -> Files:
     lang, docs = _lang(config), Path(config.docs_dir)
     root = docs.parent
     fr_idx = (docs / "fr/index.md") if (docs / "fr/index.md").is_file() else (root / "README_fr.md")
-    kept = []
-    for f in list(files):
+    raw = list(files)
+    fr_m = {u[3:] for f in raw if lang == "fr" and (u := f.src_uri).startswith("fr/") and u != "fr/index.md"
+            and not _EXCLUDED_TARGET_RE.search(u) and f.inclusion != InclusionLevel.EXCLUDED}
+    kept, chg = [], False
+    for f in raw:
         if _EXCLUDED_TARGET_RE.search(f.src_uri):
             f.inclusion = InclusionLevel.EXCLUDED
-        elif lang == "fr" and f.src_uri in {"index.md", "fr/index.md"} and fr_idx.is_file():
+        elif lang == "fr" and ((f.src_uri in {"index.md", "fr/index.md"} and fr_idx.is_file()) or f.src_uri in fr_m):
             continue
+        elif lang == "fr" and f.src_uri.startswith("fr/"):
+            chg = True
+            if (u := f.src_uri[3:]) in fr_m:
+                rf = File.generated(config, u, abs_src_path=f.abs_src_path or str(docs / f.src_uri))
+                rf.inclusion = InclusionLevel.INCLUDED
+                kept.append(rf)
         else:
             kept.append(f)
-    if len(kept) != len(files):
+    if chg or len(kept) != len(raw):
         files = MkDocsFiles(kept)
     allowed = {"overview-fr.md"} if lang == "fr" else {u for u in VIRTUAL_DOCS if u != "overview-fr.md"}
     for uri, (rel, _) in VIRTUAL_DOCS.items():
@@ -297,6 +312,8 @@ def on_page_markdown(markdown: str, page: Any, config: Any, files: Files) -> str
     elif lang == "fr" and src == "index.md" and docs:
         ed = "docs/fr/index.md" if (docs / "fr/index.md").is_file() else "README_fr.md"
         page.edit_url = f"{repo}/edit/main/{ed}" if ref == "main" else None
+    elif lang == "fr" and docs and (docs / "fr" / src).is_file():
+        page.edit_url = f"{repo}/edit/main/docs/fr/{src}" if ref == "main" else None
     av = [u for u in VIRTUAL_DOCS if files.get_file_from_path(u)] if files else None
     inc = [f.src_uri for f in files if getattr(f.inclusion, "is_included", lambda: True)()] if files else None
     return rewrite_relative_links(

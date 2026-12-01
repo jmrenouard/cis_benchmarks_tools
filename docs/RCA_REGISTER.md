@@ -11,6 +11,15 @@
 
 ## 1. Errors & Bugs Encountered (Root Cause Analysis — RCA)
 
+### RCA-046 — FR MkDocs Double `/fr/fr/` Prefix & Hardcoded Release-Notes Fallback (Issue `#857`)
+- **Date / Linked Action**: `2026-12-01` (`ACT-186` / Issue `#857`)
+- **Observed Symptom**: FR pages published at `/<ver>/fr/fr/01-tutoriels/...` (404 at `/<ver>/fr/01-tutoriels/...`); `mkdocs_hooks.py` hardcoded `RELEASE_NOTES_v2.10.0.md` fallback.
+- **Root Cause Analysis (5 Whys)**: `mkdocs.fr.yml` built into `<ver>/fr/` while keeping `fr/`-prefixed `src_uri` paths; `rewrite_relative_links` matched only `v2.10.0` instead of `_REL_RE`.
+- **Applied Change / Fix**: Part 1 (`#857`) remaps `fr/<subpath>` in `scripts/mkdocs_hooks.py`, tightens FR `_prune_nav`/`edit_url`/link rewrites, generalizes `_REL_RE`, and adds tests in `tests/test_mkdocs_publishing.py`.
+- **Result & Non-Regression Test**: `unittest` (`367` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; FR unit tests assert zero `fr/` double-prefix and English-only nav pruning.
+
+---
+
 ### RCA-045 — Additive SFTP Deploy Retained Stale Wave 2 Internal Register HTML on IONOS (Issue `#823`)
 - **Date / Linked Action**: `2026-11-30` (`ACT-169` / Issue `#823`)
 - **Observed Symptom**: After PRs 1–6 excluded `ACTION_LOGBOOK.md` and `RCA_REGISTER.md` from `mkdocs.yml` and renamed ADR-002, live HTTPS checks on `cis-benchmarks.lightpath.fr` still returned HTTP `200` for `/main/ACTION_LOGBOOK/`, `/main/RCA_REGISTER/`, `/v2.10.0/ACTION_LOGBOOK/`, and `/main/04-explanation/design-decisions/adr-002-diataxis-versioned-mkdocs-publishing/`.
