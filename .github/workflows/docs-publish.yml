@@ -7,6 +7,7 @@ on:
       - "docs/**"
       - "documentation/specifications/**"
       - "mkdocs.yml"
+      - "mkdocs.fr.yml"
       - "README.md"
       - "README_fr.md"
       - "ROADMAP.md"
@@ -25,6 +26,7 @@ on:
       - "docs/**"
       - "documentation/specifications/**"
       - "mkdocs.yml"
+      - "mkdocs.fr.yml"
       - "README.md"
       - "README_fr.md"
       - "ROADMAP.md"
@@ -109,12 +111,17 @@ jobs:
             site_dist/main/02-how-to-guides/index.html \
             site_dist/main/03-reference/index.html \
             site_dist/main/04-explanation/index.html \
+            site_dist/main/fr/01-tutoriels/05-lab-serveur-mcp-et-agents-ia/index.html \
+            site_dist/main/fr/01-tutoriels/06-lab-skills-agents-claude-et-gemini/index.html \
+            site_dist/main/fr/02-guides-pratiques/exploitation/deployer-et-connecter-serveur-mcp/index.html \
+            site_dist/main/fr/02-guides-pratiques/exploitation/installer-et-utiliser-skills-agents/index.html \
             site_dist/latest/index.html; do
             if [ ! -f "$required_file" ]; then
               echo "Missing required built documentation file: $required_file" >&2
               exit 1
             fi
           done
+          if [ -e site_dist/main/fr/fr ]; then echo "Double /fr/fr/ dir found" >&2; exit 1; fi
           PRIVATE_FILES=$(find site_dist \( -iname "*.kdbx" -o -iname "*.keyx" -o -iname "id_rsa*" -o -iname "*.pid" -o -iname "*.log" -o -iname "*.pdf" -o -iname ".env*" \) -print)
           if [ -n "$PRIVATE_FILES" ]; then
             echo "Forbidden private files detected in site_dist:" >&2
@@ -197,7 +204,17 @@ jobs:
             /main/01-tutorials/ \
             /main/02-how-to-guides/ \
             /main/03-reference/ \
-            /main/04-explanation/; do
+            /main/04-explanation/ \
+            /main/01-tutorials/05-mcp-server-and-ai-agent-lab/ \
+            /main/01-tutorials/06-agent-skills-claude-and-gemini-lab/ \
+            /main/02-how-to-guides/operations/deploy-and-connect-mcp-server/ \
+            /main/02-how-to-guides/operations/install-and-use-agent-skills/ \
+            /main/fr/01-tutoriels/ \
+            /main/fr/02-guides-pratiques/ \
+            /main/fr/01-tutoriels/05-lab-serveur-mcp-et-agents-ia/ \
+            /main/fr/01-tutoriels/06-lab-skills-agents-claude-et-gemini/ \
+            /main/fr/02-guides-pratiques/exploitation/deployer-et-connecter-serveur-mcp/ \
+            /main/fr/02-guides-pratiques/exploitation/installer-et-utiliser-skills-agents/; do
             curl -fsSLI "https://cis-benchmarks.lightpath.fr${path}"
           done
           for blocked_path in /main/ACTION_LOGBOOK/ /main/RCA_REGISTER/; do
