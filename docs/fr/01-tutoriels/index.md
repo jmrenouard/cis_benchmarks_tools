@@ -19,6 +19,8 @@ découvrir les audits CIS Benchmarks sans modifier votre système hôte.
 - **[Lab serveur MCP et agents IA](05-lab-serveur-mcp-et-agents-ia.md)** —
   Valider le serveur JSON-RPC 2.0 `mcp_server.py`, ses 5 outils en lecture
   seule et l'empreinte SHA-256 dans `/tmp/cis-mcp-lab`.
+- **[Lab skills agents](06-lab-skills-agents-claude-et-gemini.md)** —
+  Tester les 6 skills Claude Code et Gemini CLI dans `/tmp/cis-skills-lab`.
 
 ---
 

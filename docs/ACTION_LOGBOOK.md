@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-184 — docs(fr): add French agent skills catalog reference, tutorial 06, and installation guide (Issue `#853`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#853` | **Branch**: `docs/issue-853-fr-agent-skills-docs`
+- **Request**: Add French Reference (`catalogue-skills-agents.md`), Tutorial 06 (`06-lab-skills-agents-claude-et-gemini.md`), and Operations How-To Guide (`installer-et-utiliser-skills-agents.md`) for the 6 CIS skills and `scripts/install_agent_skills.py`, plus French indexes and `mkdocs.fr.yml`.
+- **Changes**: Added `docs/fr/03-reference/catalogue-skills-agents.md`, `docs/fr/01-tutoriels/06-lab-skills-agents-claude-et-gemini.md`, and `docs/fr/02-guides-pratiques/exploitation/installer-et-utiliser-skills-agents.md`; updated French indexes, `mkdocs.fr.yml`, `docs/RCA_REGISTER.md` (`IDEA-015` completed), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `install_agent_skills.py --verify` (`OK`), `unittest` (`367` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `stf_check.py`, and `diataxis_check_fr.py` (`0` errors) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-183 — docs(en): add English agent skills catalog reference, tutorial 06, and installation guide (Issue `#851`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#851` | **Branch**: `docs/issue-851-en-agent-skills-docs`
 - **Request**: Add English Reference (`agent-skills-catalog.md`), Tutorial 06 (`06-agent-skills-claude-and-gemini-lab.md`), and Operations How-To Guide (`install-and-use-agent-skills.md`) for the 6 CIS skills and `scripts/install_agent_skills.py`, plus English indexes and `mkdocs.yml`.
