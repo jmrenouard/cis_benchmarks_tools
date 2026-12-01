@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-186 — fix(docs): remap FR MkDocs routes in `mkdocs_hooks.py` (Issue `#857`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#857` | **Branch**: `fix/issue-857-fr-mkdocs-hooks-routing`
+- **Request**: Eliminate `/fr/fr/` double prefix in `scripts/mkdocs_hooks.py`, tighten FR nav pruning/`edit_url`, and generalize `_REL_RE` fallback (Part 1).
+- **Changes**: Updated `scripts/mkdocs_hooks.py`, `tests/test_mkdocs_publishing.py`, `docs/RCA_REGISTER.md` (`RCA-046`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`367` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-185 — docs: expose MCP server, agent skills, and full EN/FR guides on portal homepages and READMEs (Issue `#855`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#855` | **Branch**: `docs/issue-855-portal-home-mcp-skills`
 - **Request**: Expose all 6 EN/FR tutorials, all 10 EN/FR how-to guides, the native PSL MCP server (`mcp_server.py`), and the 6 cross-agent CIS skills (`.agents/skills/` + `scripts/install_agent_skills.py`) directly on `docs/index.md`, `docs/fr/index.md`, `README.md`, and `README_fr.md`.

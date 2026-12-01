@@ -188,15 +188,26 @@ class TestMkDocsPublishing(unittest.TestCase):
         (dd / "fr/index.md").write_text("# FR\n", encoding="utf-8")
         (dd / "fr/01-tutoriels").mkdir()
         (dd / "fr/01-tutoriels/01-demo.md").write_text("# D\n", encoding="utf-8")
+        (dd / "fr/g").mkdir()
+        (dd / "fr/g/1.md").write_text("#\n", "utf-8")
+        inc = ("index.md", "overview-fr.md", "01-tutoriels/01-demo.md", "g/1.md")
         self.assertEqual(h.rewrite_relative_links(
             "[T](01-tutoriels/01-demo.md) [O](../../README_fr.md)", "index.md", ref="main", docs_dir=dd,
-            available_root_docs=("overview-fr.md",),
-            included_docs=("index.md", "overview-fr.md", "fr/01-tutoriels/01-demo.md"), lang="fr",
-        ), "[T](fr/01-tutoriels/01-demo.md) [O](overview-fr.md)")
+            available_root_docs=("overview-fr.md",), included_docs=inc, lang="fr",
+        ), "[T](01-tutoriels/01-demo.md) [O](overview-fr.md)")
         self.assertEqual(h.rewrite_relative_links(
-            "[H](../index.md)", "fr/01-tutoriels/01-demo.md", ref="main", docs_dir=dd,
-            included_docs=("index.md", "fr/01-tutoriels/01-demo.md"), lang="fr",
-        ), "[H](../../index.md)")
+            "[H](../index.md) [G](../g/1.md)", "01-tutoriels/01-demo.md", ref="main", docs_dir=dd, included_docs=inc, lang="fr",
+        ), "[H](../index.md) [G](../g/1.md)")
+        self.assertNotIn("v2.11.0", h.rewrite_relative_links(
+            "[R](RELEASE_NOTES_v2.11.0.md)", "index.md", ref="v2.10.0", docs_dir=dd, available_root_docs=("ROADMAP.md",)))
+        (dd / "e.md").write_text("#\n", "utf-8")
+        fn = [{"T": ["01-tutoriels/01-demo.md", "e.md"]}]
+        self.assertEqual(h.prune_nav_for_existing_files(fn, dd, self.tmp, "fr"), [{"T": ["01-tutoriels/01-demo.md"]}])
+        self.assertEqual(h.prune_nav_for_existing_files(fn, self.tmp / "no", self.tmp, "fr"), [])
+        pg.file.src_uri = "01-tutoriels/01-demo.md"
+        with patch.dict(os.environ, {"CIS_DOCS_REF": "main"}):
+            h.on_page_markdown("# D\n", pg, fr_cfg, None)
+        self.assertEqual(pg.edit_url, f"{REPO}/edit/main/docs/fr/01-tutoriels/01-demo.md")
 
     def test_hooks_on_files_excludes_private_files_and_mounts_virtual_docs(self) -> None:
         h = _load("mkdocs_hooks", HOOKS)
@@ -225,7 +236,7 @@ class TestMkDocsPublishing(unittest.TestCase):
         seeded = [_File("index.md"), *(_File(u) for u in bad)]
         with patch.dict(sys.modules, {"mkdocs": mk_pkg, "mkdocs.structure": mk_str, "mkdocs.structure.files": mk_files}):
             res = h.on_files(_Files(seeded), _Cfg({"docs_dir": str(self.tmp / "docs")}))
-            fr_seeded = [_File("index.md"), _File("a.log"), _File("manual.pdf")]
+            fr_seeded = [_File(u) for u in ("index.md", "03-reference/index.md", "fr/03-reference/index.md", "a.log", "manual.pdf")]
             fr_res = h.on_files(_Files(fr_seeded), _Cfg({"docs_dir": str(self.tmp / "docs"), "theme": {"language": "fr"}}))
         uris = {f.src_uri for f in res}
         self.assertTrue({"index.md", "overview-en.md", "ROADMAP.md", "specs/architecture.md"} <= uris)
@@ -233,7 +244,7 @@ class TestMkDocsPublishing(unittest.TestCase):
         self.assertFalse(any(u in uris for u in bad))
         self.assertTrue(all(f.inclusion == inc.EXCLUDED for f in seeded[1:]))
         fr_uris = {f.src_uri for f in fr_res}
-        self.assertTrue({"index.md", "overview-fr.md"} <= fr_uris and "a.log" not in fr_uris and "manual.pdf" not in fr_uris)
+        self.assertTrue({"index.md", "overview-fr.md", "03-reference/index.md"} <= fr_uris and not {"fr/03-reference/index.md", "a.log", "manual.pdf"} & fr_uris)
 
     def test_builder_semver_manifest_htaccess_redirect_zip_and_privacy(self) -> None:
         b = _load("build_versioned_docs", BUILD)
