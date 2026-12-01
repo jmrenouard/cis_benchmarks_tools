@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/badge/Release-v2.10.0-success.svg)](https://github.com/jmrenouard/cis_benchmarks_tools/releases)
 [![Docs](https://img.shields.io/badge/Docs-cis--benchmarks.lightpath.fr-0ea5e9?style=flat-square&logo=materialformkdocs)](https://cis-benchmarks.lightpath.fr/)
 
-**Docs**: [Online Portal (`https://cis-benchmarks.lightpath.fr/`)](https://cis-benchmarks.lightpath.fr/) · [Diátaxis Home](docs/index.md) · [Tutorials](docs/01-tutorials/index.md) · [How-To](docs/02-how-to-guides/index.md) · [Reference](docs/03-reference/index.md) · [Explanation](docs/04-explanation/index.md) · [FR](README_fr.md)
+**Docs**: [Online Portal (`https://cis-benchmarks.lightpath.fr/`)](https://cis-benchmarks.lightpath.fr/) · [Docs Home](docs/index.md) · [Tutorials](docs/01-tutorials/index.md) · [How-To](docs/02-how-to-guides/index.md) · [Reference](docs/03-reference/index.md) · [Explanation](docs/04-explanation/index.md) · [FR](README_fr.md)
 
 ---
 
@@ -39,6 +39,7 @@
 - 🗄️ **18 Audit Targets & 887 Controls**: Comprehensive coverage for MariaDB, MySQL, PostgreSQL, MongoDB, Apache Cassandra, and Red Hat Enterprise Linux (RHEL 8 / 9 / 10).
 - 🌐 **Multi-Language Support (i18n)**: English (`--lang en`) and French (`--lang fr`) CLI and HTML reports.
 - 📄 **Multi-Format Exporters (`--format html|json|xml|txt|sarif`)**: HTML, JSON (SIEM/DevSecOps), XML (JUnit/STIG), TXT, and SARIF v2.1.0 reports.
+- 🤖 **AI Integration**: Native PSL MCP server (`mcp_server.py` / `cis-mcp-server`, 5 read-only tools, 3 resources) & 6 per-technology Agent Skills (`.agents/skills/`, `scripts/install_agent_skills.py`).
 
 ---
 
@@ -141,6 +142,14 @@ python3 audit_cis.py --auto-detect
 # Execute all 18 benchmarks sequentially
 python3 audit_cis.py --all
 ```
+
+### 7. Native PSL MCP Server & Agent Skills
+```bash
+python3 mcp_server.py --check && cis-mcp-server --print-client-config
+python3 scripts/install_agent_skills.py --verify && python3 scripts/install_agent_skills.py --dry-run
+```
+- **Tutorials**: [5. MCP Server Lab](docs/01-tutorials/05-mcp-server-and-ai-agent-lab.md) · [6. Agent Skills Lab](docs/01-tutorials/06-agent-skills-claude-and-gemini-lab.md)
+- **How-To & Ref**: [Deploy MCP](docs/02-how-to-guides/operations/deploy-and-connect-mcp-server.md) · [Install Skills](docs/02-how-to-guides/operations/install-and-use-agent-skills.md) · [Skills Catalog](docs/03-reference/cli-and-scripts/agent-skills-catalog.md)
 
 ---
 
