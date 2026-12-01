@@ -1,6 +1,6 @@
 # Reference: CLI, Targets, Metrics, and Error Matrix
 
-Normative specifications for **CIS Benchmarks Tools Suite** `v2.10.0`.
+Normative specifications for **CIS Benchmarks Tools Suite** `v2.11.0`.
 
 | Document | Scope |
 | :--- | :--- |
@@ -13,7 +13,7 @@ Normative specifications for **CIS Benchmarks Tools Suite** `v2.10.0`.
 | [Transports Spec](../../documentation/specifications/execution-contexts.md) | 4 transports and credential boundaries |
 | [Metrics Spec](../../documentation/specifications/reporting-and-metrics.md) | 5 states and inline SVG rules |
 | [QA Spec](../../documentation/specifications/testing-and-quality-assurance.md) | Pre-commit gates and test coverage |
-| [Roadmap](../../ROADMAP.md) · [Release `v2.10.0`](../RELEASE_NOTES_v2.10.0.md) | Milestones and scoring rules |
+| [Roadmap](../../ROADMAP.md) · [Release `v2.11.0`](../RELEASE_NOTES_v2.11.0.md) · [`v2.10.0`](../RELEASE_NOTES_v2.10.0.md) | Milestones and release notes |
 
 - [Portal](../index.md)
 - [Tutorials](../01-tutorials/index.md)

@@ -1,7 +1,7 @@
 # How-To Guides and Operational Runbooks
 
 Operational procedures and on-call runbooks for
-**CIS Benchmarks Tools Suite** (`v2.10.0`).
+**CIS Benchmarks Tools Suite** (`v2.11.0`).
 
 | Category | Guide | Purpose |
 | :--- | :--- | :--- |

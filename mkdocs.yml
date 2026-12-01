@@ -179,5 +179,6 @@ nav:
           - specs/project-governance.md
   - Releases & Governance:
       - Roadmap: ROADMAP.md
+      - Release Notes v2.11.0: RELEASE_NOTES_v2.11.0.md
       - Release Notes v2.10.0: RELEASE_NOTES_v2.10.0.md
       - Publishing: PUBLISHING.md

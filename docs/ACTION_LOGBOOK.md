@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-188 — chore(release): prepare `v2.11.0` metadata, release notes, workflow packaging, and tests (Issue `#861`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#861` | **Branch**: `chore/issue-861-release-v211`
+- **Request**: Bump `VERSION` to `2.11.0`, add `docs/RELEASE_NOTES_v2.11.0.md`, sync `docs/index.md`, `docs/02-how-to-guides/index.md`, `docs/03-reference/index.md`, `mkdocs.yml`, `ROADMAP.md`, `.github/workflows/release.yml`, regenerated `audit_cis.py`, and dynamic version tests.
+- **Changes**: Updated `VERSION`, `audit_cis.py`, `ROADMAP.md`, `mkdocs.yml`, `docs/index.md`, `docs/02-how-to-guides/index.md`, `docs/03-reference/index.md`, `.github/workflows/release.yml`, `tests/test_audit_cis_cli.py`, `tests/test_diataxis_documentation.py`, `docs/RCA_REGISTER.md` (`IDEA-017`), and `docs/ACTION_LOGBOOK.md`; added `docs/RELEASE_NOTES_v2.11.0.md`.
+- **Result**: `audit_cis.py --version` and `mcp_server.py --version` report `2.11.0`; `mcp_server.py --check`, `install_agent_skills.py --verify --json`, `unittest` (`367` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), and `diataxis_check.py` (`0` errors) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-187 — fix(docs): unprefix `mkdocs.fr.yml` nav, add `/fr/fr/` 301 redirect, and harden `docs-publish.yml` (Issue `#859`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#859` | **Branch**: `fix/issue-859-fr-nav-redirect-ci`
 - **Request**: Unprefix `mkdocs.fr.yml` nav entries, add permanent `/<ver>/fr/fr/*` 301 redirect in `scripts/build_versioned_docs.py`, and add `mkdocs.fr.yml` path triggers, built-file guards, and live HTTPS smoke checks in `.github/workflows/docs-publish.yml` (Part 2 of `RCA-046`).

@@ -1,4 +1,4 @@
-# 🗺️ CIS Benchmarks Tools - Strategic Roadmap & Backlog (v2.10.0)
+# 🗺️ CIS Benchmarks Tools - Strategic Roadmap & Backlog (v2.11.0)
 
 This document outlines the strategic roadmap, architecture principles, phase-level milestones, and task-level execution status for the CIS Benchmarks Tools suite.
 
@@ -46,6 +46,7 @@ This document outlines the strategic roadmap, architecture principles, phase-lev
 | **Phase 29** | Commit Testing CI, PyPI Distribution Pipeline & Stable Release     | `v2.9.1`       | `Completed ✅` | 4/4   | 100%     |
 | **Phase 30** | Ponytail Audit Remediations & Shared Core Engine Foundation          | `v2.9.1`       | `Completed ✅` | 14/14 | 100%     |
 | **Phase 31** | Enterprise Hardening, Core Engine Delegation & v2.10.0 Release       | `v2.10.0`      | `Completed ✅` | 7/7   | 100%     |
+| **Phase 32** | Native PSL MCP Server, 6 Agent Skills & Bilingual Portal v2.11.0     | `v2.11.0`      | `Completed ✅` | 3/3   | 100%     |
 
 
 ---
@@ -554,6 +555,14 @@ This document outlines the strategic roadmap, architecture principles, phase-lev
 - [x] **M3A-C (PRs #657–#663)**: Process credentials (`ps aux` clean), manual dedup, dead code removal, RHEL error taxonomy (`F1, 2, 4, 12`).
 - [x] **M4 (PRs #665–#701)**: `cis_core_engine.py` delegation and offline fallback templates across all 18 targets (`F7`).
 - [x] **M5/M6 (PRs #703, #705)**: Test readiness (314 tests, `TEST_READY.md`), release notes, and GitHub Release `v2.10.0` (Issue #704).
+
+---
+
+### Phase 32: Native PSL MCP Server, 6 Agent Skills & Bilingual Portal (`Completed ✅ - v2.11.0`)
+**Summary**: Ship native PSL MCP server, 6 per-technology agent skills, enriched EN/FR docs, and `v2.11.0` release.
+- [x] **Native MCP Server (PRs #838, #840)**: `mcp_server.py` (`cis-mcp-server`, 5 tools, 3 `cis://` resources, `--check`).
+- [x] **6 Agent Skills & CLI (PRs #846–#850)**: `.agents/skills/cis-*` (18 targets, 887 controls) and `scripts/install_agent_skills.py`.
+- [x] **EN/FR Docs & v2.11.0 Release (PRs #826–#836, #842–#844, #852–#854)**: 6 Tutorials, 10 How-To Guides, Skills Catalog, `release.yml`, 367+ tests.
 
 ---
 
