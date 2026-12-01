@@ -19,6 +19,7 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
 | Runtime | 100% Python PSL (Zero pip, Inline SVG) |
 | Transport Tiers | 4 Tiers (Local, Docker, SSH, SSH Docker) |
 | Outputs | 5-State Taxonomy, SARIF v2.1.0, Dry-Run Remediation |
+| AI Integration | Native PSL MCP Server (5 tools, 3 resources) & 6 Claude/Gemini Agent Skills |
 
 - [Start Tutorials](01-tutorials/index.md)
 - [How-To Guides](02-how-to-guides/index.md)
@@ -49,6 +50,10 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
     - [Tutorials Index](01-tutorials/index.md)
     - [Tutorial 1: Local & Docker Audit](01-tutorials/01-first-local-and-docker-audit.md)
     - [Tutorial 2: SARIF & Dry-Run Lab](01-tutorials/02-sarif-and-dry-run-remediation-lab.md)
+    - [Tutorial 3: Multi-Engine & Auto-Detect](01-tutorials/03-multi-engine-and-auto-detect-lab.md)
+    - [Tutorial 4: CIS Sync & Verification](01-tutorials/04-cis-sync-and-compliance-verification-lab.md)
+    - [Tutorial 5: MCP Server & AI Agent Lab](01-tutorials/05-mcp-server-and-ai-agent-lab.md)
+    - [Tutorial 6: Agent Skills Lab](01-tutorials/06-agent-skills-claude-and-gemini-lab.md)
 
 -   :material-wrench-outline:{ .lg .middle }
     **2. How-To Guides (`02-how-to-guides/`)**
@@ -59,9 +64,15 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
 
     - [How-To Guides Index](02-how-to-guides/index.md)
     - [Remote SSH & Docker Audits](02-how-to-guides/deployment/run-remote-ssh-and-docker-audits.md)
+    - [Audit PG, Mongo, Cassandra & RHEL](02-how-to-guides/deployment/audit-postgresql-mongodb-cassandra-and-rhel.md)
     - [SARIF & Dry-Run Remediation CI](02-how-to-guides/operations/integrate-sarif-and-remediation-ci.md)
+    - [Automate Fleet Audits & CIS Sync](02-how-to-guides/operations/automate-fleet-audits-and-cis-sync.md)
+    - [Deploy & Connect MCP Server](02-how-to-guides/operations/deploy-and-connect-mcp-server.md)
+    - [Install & Use Agent Skills](02-how-to-guides/operations/install-and-use-agent-skills.md)
     - [Triage Errors & Auth Failures](02-how-to-guides/incident-response/triage-audit-errors-and-auth-failures.md)
+    - [Recover SSH, Docker & Timeouts](02-how-to-guides/incident-response/recover-from-ssh-docker-and-timeout-failures.md)
     - [Protect Credentials & MCP Presets](02-how-to-guides/security/protect-credentials-and-run-mcp-presets.md)
+    - [Harden Dry-Run & Least Privilege](02-how-to-guides/security/harden-dry-run-remediation-and-least-privilege-roles.md)
     - [Publishing](PUBLISHING.md) · [MCP Contract](MCP_API_EXECUTOR_CONTRACT.md)
 
 -   :material-table-search:{ .lg .middle } **3. Reference (`03-reference/`)**
@@ -72,6 +83,8 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
 
     - [Reference Index](03-reference/index.md)
     - [CLI Flags & Exit Codes](03-reference/cli-and-scripts/cli-flags-and-exit-codes.md)
+    - [Agent Skills Catalog](03-reference/cli-and-scripts/agent-skills-catalog.md)
+    - [MCP Server & Contract](MCP_API_EXECUTOR_CONTRACT.md)
     - [Targets & Transport Matrix](03-reference/configuration/targets-and-transport-matrix.md)
     - [Error & Alert Matrix](03-reference/troubleshooting-codes/error-and-alert-matrix.md)
     - [Targets Spec](../documentation/specifications/benchmark-targets.md)

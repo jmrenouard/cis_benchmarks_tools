@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/badge/Release-v2.10.0-success.svg)](https://github.com/jmrenouard/cis_benchmarks_tools/releases)
 [![Docs](https://img.shields.io/badge/Docs-cis--benchmarks.lightpath.fr-0ea5e9?style=flat-square&logo=materialformkdocs)](https://cis-benchmarks.lightpath.fr/)
 
-**Documentation** : [Portail FR (`https://cis-benchmarks.lightpath.fr/fr/`)](https://cis-benchmarks.lightpath.fr/fr/) · [Accueil Diátaxis](docs/fr/index.md) · [Tutoriels](docs/fr/01-tutoriels/index.md) · [Guides](docs/fr/02-guides-pratiques/index.md) · [Référence](docs/fr/03-reference/index.md) · [Explications](docs/fr/04-explications/index.md) · [EN](README.md)
+**Documentation** : [Portail FR (`https://cis-benchmarks.lightpath.fr/fr/`)](https://cis-benchmarks.lightpath.fr/fr/) · [Accueil Docs](docs/fr/index.md) · [Tutoriels](docs/fr/01-tutoriels/index.md) · [Guides](docs/fr/02-guides-pratiques/index.md) · [Référence](docs/fr/03-reference/index.md) · [Explications](docs/fr/04-explications/index.md) · [EN](README.md)
 
 ---
 
@@ -39,6 +39,7 @@
 - 🗄️ **18 Référentiels & 887 Contrôles** : Couverture complète (MariaDB, MySQL, PostgreSQL, MongoDB, Cassandra, RHEL).
 - 🌐 **Support Bilingue (i18n)** : Français (`--lang fr`) et Anglais (`--lang en`).
 - 📄 **Export Multi-Formats (`--format html|json|xml|txt|sarif`)** : HTML Tailwind, JSON (SIEM), XML (JUnit/STIG), TXT et SARIF v2.1.0.
+- 🤖 **Intégration IA** : Serveur MCP PSL natif (`mcp_server.py` / `cis-mcp-server`, 5 outils en lecture seule, 3 ressources) et 6 skills agents IA (`.agents/skills/`, `scripts/install_agent_skills.py`).
 
 ---
 
@@ -126,6 +127,14 @@ python3 audit_cis_mysql_80.py --defaults-file /root/.my.cnf
 python3 audit_cis.py --auto-detect
 python3 audit_cis.py --all
 ```
+
+### 7. Serveur MCP PSL natif & Skills Agents IA
+```bash
+python3 mcp_server.py --check && cis-mcp-server --print-client-config
+python3 scripts/install_agent_skills.py --verify && python3 scripts/install_agent_skills.py --dry-run
+```
+- **Tutoriels** : [5. Lab serveur MCP](docs/fr/01-tutoriels/05-lab-serveur-mcp-et-agents-ia.md) · [6. Lab skills agents](docs/fr/01-tutoriels/06-lab-skills-agents-claude-et-gemini.md)
+- **Guides & Réf.** : [Serveur MCP](docs/fr/02-guides-pratiques/exploitation/deployer-et-connecter-serveur-mcp.md) · [Skills agents](docs/fr/02-guides-pratiques/exploitation/installer-et-utiliser-skills-agents.md) · [Catalogue skills](docs/fr/03-reference/catalogue-skills-agents.md)
 
 ---
 

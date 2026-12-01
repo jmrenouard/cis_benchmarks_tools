@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-185 — docs: expose MCP server, agent skills, and full EN/FR guides on portal homepages and READMEs (Issue `#855`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#855` | **Branch**: `docs/issue-855-portal-home-mcp-skills`
+- **Request**: Expose all 6 EN/FR tutorials, all 10 EN/FR how-to guides, the native PSL MCP server (`mcp_server.py`), and the 6 cross-agent CIS skills (`.agents/skills/` + `scripts/install_agent_skills.py`) directly on `docs/index.md`, `docs/fr/index.md`, `README.md`, and `README_fr.md`.
+- **Changes**: Updated `docs/index.md`, `docs/fr/index.md`, `README.md`, `README_fr.md`, `docs/RCA_REGISTER.md` (`IDEA-016`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`367` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `diataxis_check.py`, and `diataxis_check_fr.py` (`0` errors) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-184 — docs(fr): add French agent skills catalog reference, tutorial 06, and installation guide (Issue `#853`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#853` | **Branch**: `docs/issue-853-fr-agent-skills-docs`
 - **Request**: Add French Reference (`catalogue-skills-agents.md`), Tutorial 06 (`06-lab-skills-agents-claude-et-gemini.md`), and Operations How-To Guide (`installer-et-utiliser-skills-agents.md`) for the 6 CIS skills and `scripts/install_agent_skills.py`, plus French indexes and `mkdocs.fr.yml`.

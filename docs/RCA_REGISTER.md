@@ -687,6 +687,10 @@
 - **Priority / Target**: `Completed ✅` · `.agents/skills/`, `scripts/install_agent_skills.py`, `tests/test_agent_skills.py`, `docs/`
 - **Description**: Cross-agent CIS skills (Claude Code, Gemini CLI, Antigravity), PSL installer/verifier CLI, and bilingual docs delivered in 5 atomic `< 15,000`-char PRs (`IMP-004`): SQL (`#845`), NoSQL/OS (`#847`), PSL installer CLI (`#849`), EN docs (`#851`), and FR docs (`ACT-184`, `#853`).
 
+### IDEA-016 — Bilingual Portal Homepage & Root README Exposure for MCP Server and Agent Skills
+- **Priority / Target**: `Completed ✅` · `docs/index.md`, `docs/fr/index.md`, `README.md`, `README_fr.md`
+- **Description**: Surface all 6 EN/FR tutorials, 10 EN/FR how-to guides, the native PSL MCP server, and the 6 cross-agent CIS skills directly on the English and French portal homepages and root READMEs (`ACT-185`, `#855`).
+
 
 
 
