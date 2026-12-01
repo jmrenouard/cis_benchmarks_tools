@@ -121,6 +121,6 @@ Zero-dependency security compliance audit suite (`PSL ONLY`). Live portal:
     Releases, roadmap, and live portal:
     [cis-benchmarks.lightpath.fr](https://cis-benchmarks.lightpath.fr/).
 
-    - [Release `v2.10.0`](RELEASE_NOTES_v2.10.0.md) · [Roadmap](../ROADMAP.md)
+    - [Release `v2.11.0`](RELEASE_NOTES_v2.11.0.md) · [Roadmap](../ROADMAP.md)
 
 </div>

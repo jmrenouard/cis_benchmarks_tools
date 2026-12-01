@@ -38,6 +38,8 @@ jobs:
             audit_cis.py audit_cis_*.py cis_core_engine.py sarif_exporter.py remediation_generator.py live_e2e_verifier.py execution_drivers.py audit_diagnostics.py \
             audit_orchestrator.py docker_transport.py in_container_inspector.py \
             docker_e2e_engine.py temporal_metadata.py post_execution_publisher.py \
+            mcp_server.py conf/mcp_api_executor_presets.json conf/cis_manifest.json \
+            docs/MCP_API_EXECUTOR_CONTRACT.md scripts/install_agent_skills.py .agents/skills/ \
             rules/ templates/ README.md README_fr.md LICENSE VERSION
           python3 -m pip install --upgrade pip build
           python3 -m build --outdir dist/

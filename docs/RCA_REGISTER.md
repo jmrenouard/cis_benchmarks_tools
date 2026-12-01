@@ -700,6 +700,10 @@
 - **Priority / Target**: `Completed ✅` · `docs/index.md`, `docs/fr/index.md`, `README.md`, `README_fr.md`
 - **Description**: Surface all 6 EN/FR tutorials, 10 EN/FR how-to guides, the native PSL MCP server, and the 6 cross-agent CIS skills directly on the English and French portal homepages and root READMEs (`ACT-185`, `#855`).
 
+### IDEA-017 — Official `v2.11.0` Release Packaging & Portal Publication (MCP Server, 6 Agent Skills & EN/FR Docs)
+- **Priority / Target**: `Completed ✅` · `VERSION`, `audit_cis.py`, `docs/RELEASE_NOTES_v2.11.0.md`, `.github/workflows/release.yml`, `ROADMAP.md`, `mkdocs.yml`, `docs/index.md`
+- **Description**: Synchronize `v2.11.0` version metadata, release notes, release tarball packaging (including `mcp_server.py`, `conf/mcp_api_executor_presets.json`, `scripts/install_agent_skills.py`, and `.agents/skills/`), dynamic CLI version tests, and live portal publication (`ACT-188`, `#861`).
+
 
 
 

@@ -343,6 +343,7 @@ class TestDiataxisDocumentation(unittest.TestCase):
         fr_qs = ("fr/01-tutoriels", "fr/02-guides-pratiques", "fr/03-reference", "fr/04-explications")
         lint_docs = [DOCS / "index.md", DOCS / "fr/index.md", DOCS / "PUBLISHING.md",
                      DOCS / "MCP_API_EXECUTOR_CONTRACT.md", DOCS / "RELEASE_NOTES_v2.10.0.md",
+                     DOCS / "RELEASE_NOTES_v2.11.0.md",
                      *(p for q in (*QUADS, *fr_qs) for p in sorted((DOCS / q).rglob("*.md")))]
         self.assertEqual([e for md in lint_docs for e in _md_lint_errors(md)], [])
         math_docs = [*sorted(DOCS.rglob("*.md")), ROOT / "README.md", ROOT / "README_fr.md",

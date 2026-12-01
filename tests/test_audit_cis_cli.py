@@ -146,8 +146,9 @@ class TestAuditCisCliEngine(unittest.TestCase):
             self.assertTrue(generate_unified_audit_script(target_file=path))
             with open(path, "r", encoding="utf-8") as f:
                 content = f.read()
+            from pathlib import Path
             self.assertIn("custom_flag = 42", content)
-            self.assertIn('return "2.10.0"', content)
+            self.assertIn(f'return "{Path(REPO_ROOT, "VERSION").read_text("utf-8").strip()}"', content)
         finally:
             if os.path.exists(path):
                 os.remove(path)
