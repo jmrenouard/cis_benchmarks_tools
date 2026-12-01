@@ -258,6 +258,7 @@ class TestMkDocsPublishing(unittest.TestCase):
             "Options -Indexes -MultiViews", "DirectoryIndex index.html", "RewriteEngine On", "R=301", "R=302",
             "ACTION_LOGBOOK|RCA_REGISTER", "R=404,L",
             "adr-002-diataxis-versioned-mkdocs-publishing", "adr-002-versioned-mkdocs-publishing/", "R=301,L",
+            "RewriteRule ^([^/]+)/fr/fr/(.*)$ /$1/fr/$2 [R=301,L]",
             "^latest(?:/(.*))?$", "/v2.10.0/$1", "^dev(?:/(.*))?$", "/main/$1",
             "ErrorDocument 404 /v2.10.0/404.html", "max-age=300")))
         rd = b.render_redirect_html("/v2.10.0/", "CIS Docs")
@@ -294,7 +295,10 @@ class TestMkDocsPublishing(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertTrue(all((out / r).is_file() for r in (
             "versions.json", "index.html", ".htaccess", "latest/index.html", "dev/index.html", "main/index.html",
-            "main/fr/index.html", "main/stylesheets/extra.css", "main/javascripts/katex.js",
+            "main/fr/index.html", "main/fr/01-tutoriels/05-lab-serveur-mcp-et-agents-ia/index.html",
+            "main/fr/02-guides-pratiques/exploitation/deployer-et-connecter-serveur-mcp/index.html",
+            "main/fr/03-reference/catalogue-skills-agents/index.html",
+            "main/stylesheets/extra.css", "main/javascripts/katex.js",
             "main/fr/stylesheets/extra.css", "main/fr/javascripts/katex.js",
             "v2.10.0/index.html", "v2.9.1/index.html", "v2.9.0/index.html",
             "v2.10.0/fr/index.html", "v2.9.1/fr/index.html", "v2.9.0/fr/index.html")))
@@ -308,9 +312,10 @@ class TestMkDocsPublishing(unittest.TestCase):
             self.assertIn('hreflang="fr"', head)
         for leak in (
             "main/overview-fr/index.html", "main/fr/overview-en/index.html",
-            "main/fr/01-tutorials/index.html", "main/fr/04-explanation/index.html",
+            "main/fr/01-tutorials/index.html", "main/fr/04-explanation/index.html", "main/fr/fr",
         ):
             self.assertFalse((out / leak).exists(), leak)
+        self.assertIn("RewriteRule ^([^/]+)/fr/fr/(.*)$", (out / ".htaccess").read_text("utf-8"))
         man = json.loads((out / "versions.json").read_text("utf-8"))
         self.assertEqual([e["version"] for e in man], ["v2.10.0", "v2.9.1", "v2.9.0", "main"])
         self.assertTrue("latest" in man[0]["aliases"] and "dev" in man[-1]["aliases"])
@@ -330,6 +335,7 @@ class TestMkDocsPublishing(unittest.TestCase):
         ):
             self.assertIn(tok, fr_cfg)
         self.assertNotIn("01-tutorials/01-", fr_cfg)
+        self.assertNotIn("fr/", fr_cfg.split("\nnav:", 1)[1])
 
 
 if __name__ == "__main__":

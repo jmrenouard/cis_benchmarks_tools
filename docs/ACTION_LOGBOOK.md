@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-187 — fix(docs): unprefix `mkdocs.fr.yml` nav, add `/fr/fr/` 301 redirect, and harden `docs-publish.yml` (Issue `#859`)
+- **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#859` | **Branch**: `fix/issue-859-fr-nav-redirect-ci`
+- **Request**: Unprefix `mkdocs.fr.yml` nav entries, add permanent `/<ver>/fr/fr/*` 301 redirect in `scripts/build_versioned_docs.py`, and add `mkdocs.fr.yml` path triggers, built-file guards, and live HTTPS smoke checks in `.github/workflows/docs-publish.yml` (Part 2 of `RCA-046`).
+- **Changes**: Updated `mkdocs.fr.yml`, `scripts/build_versioned_docs.py`, `.github/workflows/docs-publish.yml`, `tests/test_mkdocs_publishing.py`, `docs/RCA_REGISTER.md` (`RCA-046`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`367` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; PR diff `< 15,000` chars/bytes.
+
+---
+
 ### ACT-186 — fix(docs): remap FR MkDocs routes in `mkdocs_hooks.py` (Issue `#857`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#857` | **Branch**: `fix/issue-857-fr-mkdocs-hooks-routing`
 - **Request**: Eliminate `/fr/fr/` double prefix in `scripts/mkdocs_hooks.py`, tighten FR nav pruning/`edit_url`, and generalize `_REL_RE` fallback (Part 1).

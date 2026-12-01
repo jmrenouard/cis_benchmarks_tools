@@ -11,12 +11,12 @@
 
 ## 1. Errors & Bugs Encountered (Root Cause Analysis — RCA)
 
-### RCA-046 — FR MkDocs Double `/fr/fr/` Prefix & Hardcoded Release-Notes Fallback (Issue `#857`)
-- **Date / Linked Action**: `2026-12-01` (`ACT-186` / Issue `#857`)
+### RCA-046 — FR MkDocs Double `/fr/fr/` Prefix & Hardcoded Release-Notes Fallback (Issues `#857`, `#859`)
+- **Date / Linked Action**: `2026-12-01` (`ACT-186` / `#857`, `ACT-187` / `#859`)
 - **Observed Symptom**: FR pages published at `/<ver>/fr/fr/01-tutoriels/...` (404 at `/<ver>/fr/01-tutoriels/...`); `mkdocs_hooks.py` hardcoded `RELEASE_NOTES_v2.10.0.md` fallback.
 - **Root Cause Analysis (5 Whys)**: `mkdocs.fr.yml` built into `<ver>/fr/` while keeping `fr/`-prefixed `src_uri` paths; `rewrite_relative_links` matched only `v2.10.0` instead of `_REL_RE`.
-- **Applied Change / Fix**: Part 1 (`#857`) remaps `fr/<subpath>` in `scripts/mkdocs_hooks.py`, tightens FR `_prune_nav`/`edit_url`/link rewrites, generalizes `_REL_RE`, and adds tests in `tests/test_mkdocs_publishing.py`.
-- **Result & Non-Regression Test**: `unittest` (`367` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; FR unit tests assert zero `fr/` double-prefix and English-only nav pruning.
+- **Applied Change / Fix**: Part 1 (`#857`) remapped `fr/<subpath>` in `scripts/mkdocs_hooks.py`, tightened FR `_prune_nav`/`edit_url`/link rewrites, and generalized `_REL_RE`. Part 2 (`#859`) unprefixed `mkdocs.fr.yml` nav, added `/<ver>/fr/fr/*` 301 redirect in `scripts/build_versioned_docs.py`, and hardened `.github/workflows/docs-publish.yml` and `tests/test_mkdocs_publishing.py`.
+- **Result & Non-Regression Test**: `unittest` (`367` OK, `2` skipped) and `pre_commit_checks.py` (`8/8`) pass; FR unit/E2E tests assert zero `fr/fr/`, `.htaccess` 301 rule, and clean `mkdocs.fr.yml` nav.
 
 ---
 
