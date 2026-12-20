@@ -158,6 +158,8 @@ class TestGitHubActionsWorkflows(unittest.TestCase):
         self.assertIn('python-version: "3.12"', sarif_wf)
         self.assertIn("github/codeql-action/upload-sarif@v3", sarif_wf)
         self.assertIn("validate_sarif_document", sarif_wf)
+        self.assertIn("alerts_only=True", sarif_wf)
+        self.assertIn("results'] == []", sarif_wf)
 
     def test_packaging_license_metadata_matches_gplv3(self) -> None:
         """Verify pyproject.toml and Dockerfile declare GPL-3.0-or-later matching root LICENSE (GPLv3)."""

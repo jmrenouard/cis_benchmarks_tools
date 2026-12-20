@@ -78,7 +78,7 @@ def _utc(s):
     return (dt.astimezone(datetime.timezone.utc) if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def build_sarif_document(results, overall_score=0.0, categories_scores=None, target_name="CIS Target", execution_context=None, temporal_metadata=None, tool_version=None):
+def build_sarif_document(results, overall_score=0.0, categories_scores=None, target_name="CIS Target", execution_context=None, temporal_metadata=None, tool_version=None, alerts_only=False):
     spec, norm = resolve_rule_spec(target_name), normalize_control_results(results)
     uri, tm = f"rules/{spec}.json", temporal_metadata or TemporalAuditMetadata.create_now()
     td = tm.to_dict() if isinstance(tm, TemporalAuditMetadata) else (dict(tm) if isinstance(tm, dict) else {})
@@ -93,6 +93,9 @@ def build_sarif_document(results, overall_score=0.0, categories_scores=None, tar
             rules.append({"id": rid, "shortDescription": {"text": c["title"]}, "help": {"text": c["remediation"] or f"Review CIS {cid}."}, "defaultConfiguration": {"level": "note" if m else "error"}, "properties": {"tags": ["security", spec]}})
         st, kind, lvl = map_compliance_state(c["status"], c["type"])
         cnt[st] = cnt.get(st, 0) + 1
+        # GitHub Code Scanning treats every results entry as an alert and falls back to defaultConfiguration.level for "none".
+        if alerts_only and st in ("Pass", "Not Applicable"):
+            continue
         props = {"compliance_state": st, "category": c["category"], "control_id": cid, "command": c["command"], "output": c["output"], "remediation": c["remediation"]}
         if st in ("Error", "Fail"):
             props["failure_category"] = CommandFailureClassifier.classify_control_result({"status": st.upper(), "output": c["output"], "test_procedure": c["command"], "remediation": c["remediation"]}, target_hint=spec).category
@@ -125,9 +128,9 @@ def validate_sarif_document(doc):
     return True, f"Valid SARIF v2.1.0 ({len(res)} results, {len(drv['rules'])} rules)"
 
 
-def export_sarif_report(results, overall_score, categories_scores, target_name, filename=None, execution_context=None, temporal_metadata=None):
+def export_sarif_report(results, overall_score, categories_scores, target_name, filename=None, execution_context=None, temporal_metadata=None, alerts_only=False):
     fn = filename or f"reports/rapport_cis_{resolve_rule_spec(target_name)}.sarif"
-    doc = build_sarif_document(results, overall_score, categories_scores, target_name, execution_context, temporal_metadata)
+    doc = build_sarif_document(results, overall_score, categories_scores, target_name, execution_context, temporal_metadata, alerts_only=alerts_only)
     written = atomic_write_text(fn, json.dumps(doc, indent=2))
     print(f"SARIF Report generated: {fn}")
     return written

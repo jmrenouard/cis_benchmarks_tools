@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-189 — fix(sarif): exclude PASS/N/A controls from Code Scanning results to resolve alert #1 (Issue `#863`)
+- **Date**: `2026-12-20` | **Status**: `COMPLETED` | **Issue**: `#863` | **Branch**: `fix/issue-863-sarif-pass-alert`
+- **Request**: Resolve GitHub Code Scanning alert #1 (`CIS-RHEL_9-1.1` on `rules/rhel_9.json:1` emitting `error` for `"[Pass] CIS 1.1: Baseline SARIF check - ok"`) by excluding `Pass` and `Not Applicable` controls from `runs[0].results` when `alerts_only=True` while preserving backwards-compatible full-audit SARIF output (`RCA-047`).
+- **Changes**: Updated `sarif_exporter.py` (`alerts_only=False` on `build_sarif_document` and `export_sarif_report`), `.github/workflows/sarif-code-scanning.yml` (`alerts_only=True` and empty-results assertion for `reports/ci_baseline.sarif`), `tests/test_sarif_exporter.py`, `tests/test_github_actions_workflows.py`, `docs/RCA_REGISTER.md` (`RCA-047`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`368` OK, `2` skipped), `pre_commit_checks.py` (`8/8`), `ruff`, `flake8`, and `mypy` pass; PR diff `< 15,000` chars/bytes; pending PR CI and `main` Code Scanning verification.
+
+---
+
 ### ACT-188 — chore(release): prepare `v2.11.0` metadata, release notes, workflow packaging, and tests (Issue `#861`)
 - **Date**: `2026-12-01` | **Status**: `COMPLETED` | **Issue**: `#861` | **Branch**: `chore/issue-861-release-v211`
 - **Request**: Bump `VERSION` to `2.11.0`, add `docs/RELEASE_NOTES_v2.11.0.md`, sync `docs/index.md`, `docs/02-how-to-guides/index.md`, `docs/03-reference/index.md`, `mkdocs.yml`, `ROADMAP.md`, `.github/workflows/release.yml`, regenerated `audit_cis.py`, and dynamic version tests.

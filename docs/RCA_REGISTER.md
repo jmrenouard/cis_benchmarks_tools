@@ -11,6 +11,15 @@
 
 ## 1. Errors & Bugs Encountered (Root Cause Analysis — RCA)
 
+### RCA-047 — GitHub Code Scanning Alert #1 Triggered by Baseline `PASS` Result in `sarif-code-scanning.yml` (Issue `#863`)
+- **Date / Linked Action**: `2026-12-20` (`ACT-189` / `#863`)
+- **Observed Symptom**: GitHub Code Scanning opened alert #1 on `main` (`CIS-RHEL_9-1.1` on `rules/rhel_9.json:1`, severity `error`, message `"[Pass] CIS 1.1: Baseline SARIF check - ok"`).
+- **Root Cause Analysis (5 Whys)**: `sarif_exporter.build_sarif_document()` set `defaultConfiguration.level = "error"` on automated rules and unconditionally appended `Pass` (`kind="pass"`, `level="none"`) and `Not Applicable` (`kind="notApplicable"`, `level="none"`) controls into `runs[0].results`; `.github/workflows/sarif-code-scanning.yml` uploaded a baseline `PASS` control via `github/codeql-action/upload-sarif@v3`, and GitHub Code Scanning treats every `runs[0].results` item as an alert while falling back to `defaultConfiguration.level` (`"error"`) for `level="none"`.
+- **Applied Change / Fix**: Added backwards-compatible `alerts_only=False` to `build_sarif_document()` and `export_sarif_report()` in `sarif_exporter.py` (omitting `Pass` and `Not Applicable` from `runs[0].results` when `alerts_only=True` while preserving `tool.driver.rules` and `properties.counts`), and enabled `alerts_only=True` with an empty-results assertion in `.github/workflows/sarif-code-scanning.yml`.
+- **Result & Non-Regression Test**: Verified in `tests/test_sarif_exporter.py` (`test_alerts_only_excludes_pass_and_na_from_results`) and `tests/test_github_actions_workflows.py` (`test_sarif_code_scanning_workflow_configured_correctly`); `validate_sarif_document()` validates 0-result baseline SARIF documents cleanly.
+
+---
+
 ### RCA-046 — FR MkDocs Double `/fr/fr/` Prefix & Hardcoded Release-Notes Fallback (Issues `#857`, `#859`)
 - **Date / Linked Action**: `2026-12-01` (`ACT-186` / `#857`, `ACT-187` / `#859`)
 - **Observed Symptom**: FR pages published at `/<ver>/fr/fr/01-tutoriels/...` (404 at `/<ver>/fr/01-tutoriels/...`); `mkdocs_hooks.py` hardcoded `RELEASE_NOTES_v2.10.0.md` fallback.
