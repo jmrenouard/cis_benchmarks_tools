@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from mkdocs.structure.files import Files
 
 DEFAULT_REPO_URL = "https://github.com/jmrenouard/cis_benchmarks_tools"
+DEFAULT_CF_BEACON_TOKEN = "4f21dfaecbf84a1ead1f66472f9ee343"
 VIRTUAL_DOCS: dict[str, tuple[str, str]] = {
     "overview-en.md": ("README.md", ""),
     "overview-fr.md": ("README_fr.md", ""),
@@ -247,6 +248,22 @@ def on_config(config: Any) -> Any:
     if url := os.environ.get("CIS_DOCS_SITE_URL", "").strip():
         config.site_url = url.rstrip("/") + "/"
     config.edit_uri = "edit/main/docs/" if _ref() == "main" else ""
+    extra = getattr(config, "extra", None)
+    if not isinstance(extra, dict):
+        config.extra = {}
+        extra = config.extra
+    extra["cf_beacon_token"] = os.environ.get("CF_BEACON_TOKEN", DEFAULT_CF_BEACON_TOKEN).strip()
+    parsed = urlsplit(str(getattr(config, "site_url", "") or "").strip())
+    if parsed.scheme and parsed.netloc:
+        origin = f"{parsed.scheme}://{parsed.netloc}"
+        bp = (parsed.path or "/").rstrip("/")
+        en_p = (bp[:-3] if bp.endswith("/fr") else bp) or ""
+        en_abs, fr_abs = f"{origin}{en_p}/", f"{origin}{en_p}/fr/"
+        extra["seo_hreflang"] = [
+            {"lang": "en", "href": en_abs},
+            {"lang": "fr", "href": fr_abs},
+            {"lang": "x-default", "href": en_abs},
+        ]
     if isinstance(ex := getattr(config, "extra", None), dict) and isinstance(alt := ex.get("alternate"), list):
         bp = urlsplit(str(getattr(config, "site_url", "") or "")).path.rstrip("/")
         bp = bp[:-3] if bp.endswith("/fr") else bp

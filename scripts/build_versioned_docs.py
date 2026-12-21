@@ -21,7 +21,7 @@ _PRIVATE_OUTPUT_RE = re.compile(
     r"(?i)(?:(?:^|/)(?:\.env[^/]*|id_rsa[^/]*)$|\.(?:kdbx|keyx|pid|log|pdf)$)"
 )
 ALWAYS_OVERLAY_FILES: tuple[str, ...] = (
-    "mkdocs.yml", "mkdocs.fr.yml", "scripts/mkdocs_hooks.py",
+    "mkdocs.yml", "mkdocs.fr.yml", "overrides/main.html", "scripts/mkdocs_hooks.py",
     "docs/stylesheets/extra.css", "docs/javascripts/katex.js",
 )
 FALLBACK_OVERLAY_FILES: tuple[str, ...] = (

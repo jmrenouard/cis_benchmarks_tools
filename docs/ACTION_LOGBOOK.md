@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-190 — fix(docs): add SEO metadata, root sitemaps, absolute hreflang, X-Robots-Tag, and CF beacon (Issue `#865`)
+- **Date**: `2026-12-21` | **Status**: `COMPLETED` | **Issue**: `#865` | **Branch**: `fix/issue-865-seo-metadata-and-versioned-docs`
+- **Request**: Remediate SEO across `https://cis-benchmarks.lightpath.fr/` (`robots.txt`, root `sitemap.xml`, `llms.txt`, `BingSiteAuth.xml`, `.htaccess` `X-Robots-Tag` + root `Cache-Control`, non-redundant homepage `<title>`, absolute EN/FR/`x-default` `hreflang`, OG/Twitter/JSON-LD, and source-persisted Cloudflare Web Analytics beacon).
+- **Changes**: Added `overrides/main.html` (`custom_dir: overrides` in `mkdocs.yml` & `mkdocs.fr.yml`); updated `scripts/mkdocs_hooks.py` (`DEFAULT_CF_BEACON_TOKEN` + `CF_BEACON_TOKEN` override, `seo_hreflang`), `scripts/build_versioned_docs.py` (`ALWAYS_OVERLAY_FILES`, root SEO files, `.htaccess` headers), `.github/workflows/docs-*.yml`, `tests/test_mkdocs_publishing.py`, `docs/RCA_REGISTER.md` (`RCA-048`), and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`test_mkdocs_publishing.py`, `test_diataxis_documentation.py`, `test_project_governance_rules.py`, `test_github_actions_workflows.py`) pass locally; PR diff `< 15,000` chars.
+
+---
+
 ### ACT-189 — fix(sarif): exclude PASS/N/A controls from Code Scanning results to resolve alert #1 (Issue `#863`)
 - **Date**: `2026-12-20` | **Status**: `COMPLETED` | **Issue**: `#863` | **Branch**: `fix/issue-863-sarif-pass-alert`
 - **Request**: Resolve GitHub Code Scanning alert #1 (`CIS-RHEL_9-1.1` on `rules/rhel_9.json:1` emitting `error` for `"[Pass] CIS 1.1: Baseline SARIF check - ok"`) by excluding `Pass` and `Not Applicable` controls from `runs[0].results` when `alerts_only=True` while preserving backwards-compatible full-audit SARIF output (`RCA-047`).
