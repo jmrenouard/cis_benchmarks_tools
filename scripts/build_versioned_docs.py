@@ -24,6 +24,7 @@ ALWAYS_OVERLAY_FILES: tuple[str, ...] = (
     "mkdocs.yml", "mkdocs.fr.yml", "overrides/main.html", "scripts/mkdocs_hooks.py",
     "docs/stylesheets/extra.css", "docs/javascripts/katex.js",
 )
+BINGSITEAUTH_XML = '<?xml version="1.0"?>\n<users>\n\t<user>26999CE6D22B64092F4F3CB9159AC386</user>\n</users>\n'
 FALLBACK_OVERLAY_FILES: tuple[str, ...] = (
     "docs/index.md", "docs/assets/logo.svg", "docs/assets/header-banner.svg"
 )
@@ -74,9 +75,37 @@ def render_redirect_html(target_url: str, title: str = "CIS Benchmarks Tools Doc
     )
 
 
+def render_robots_txt(base_url: str) -> str:
+    """Render root `robots.txt` disallowing dev/main paths and pointing to `sitemap.xml`."""
+    return (
+        "User-agent: *\nAllow: /\nDisallow: /main/\nDisallow: /dev/\nDisallow: /master/\n\n"
+        f"Sitemap: {base_url.rstrip('/')}/sitemap.xml\n"
+    )
+
+
+def render_root_sitemap_xml(sitemap_urls: list[str]) -> str:
+    """Render root `<sitemapindex>` referencing canonical latest-release sitemaps."""
+    items = "".join(f"  <sitemap>\n    <loc>{html.escape(u, quote=True)}</loc>\n  </sitemap>\n" for u in sitemap_urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</sitemapindex>\n'
+
+
+def render_llms_txt(base_url: str, latest_version: str) -> str:
+    """Render curated `/llms.txt` index summarizing CIS Benchmarks Tools documentation."""
+    b, v = base_url.rstrip("/"), latest_version.strip("/")
+    return (
+        f"# CIS Benchmarks Tools Suite\n\n> 100% PSL CIS Benchmarks and DISA STIG security audit engine.\n\n"
+        f"- Canonical EN ({v}): {b}/{v}/\n- Canonical FR ({v}): {b}/{v}/fr/\n- Sitemap: {b}/sitemap.xml\n"
+        f"- Tutorials: {b}/{v}/01-tutorials/\n- How-To Guides: {b}/{v}/02-how-to-guides/\n"
+        f"- Reference: {b}/{v}/03-reference/\n- Explanation: {b}/{v}/04-explanation/\n"
+        "- Source: https://github.com/jmrenouard/cis_benchmarks_tools\n"
+    )
+
+
 def render_htaccess(latest_version: str, main_version: str = "main") -> str:
     """Render Apache `.htaccess` for IONOS with HTTPS, headers, and version redirects."""
     latest, main_v = latest_version.strip("/"), main_version.strip("/")
+    esc_latest = re.escape(latest)
+    noindex_br = "dev|master" if latest == main_v else f"{re.escape(main_v)}|dev|master"
     return f"""# CIS Benchmarks Tools Versioned Docs (IONOS)
 Options -Indexes -MultiViews
 DirectoryIndex index.html
@@ -87,6 +116,13 @@ ErrorDocument 404 /{latest}/404.html
   AddOutputFilterByType DEFLATE application/javascript application/json image/svg+xml
 </IfModule>
 
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/$" ROOT_REDIRECT=1
+  SetEnvIf Request_URI "^/(?:{noindex_br})(?:/|$)" NOINDEX_DOC=1
+  SetEnvIf Request_URI "^/v?[0-9]+\\.[0-9]+\\.[0-9]+(?:/|$)" NOINDEX_DOC=1
+  SetEnvIf Request_URI "^/{esc_latest}(?:/|$)" !NOINDEX_DOC
+</IfModule>
+
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -95,6 +131,8 @@ ErrorDocument 404 /{latest}/404.html
   <FilesMatch "versions\\.json$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
+  Header always set Cache-Control "no-cache, no-store, must-revalidate" env=ROOT_REDIRECT
+  Header always set X-Robots-Tag "noindex, follow" env=NOINDEX_DOC
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -223,7 +261,15 @@ def build_versioned_site(
         build_single_version(r_repo, tag, tag, r_out, base_url, strict)
 
     latest = rel_tags[0] if rel_tags else "main"
+    clean_b = base_url.rstrip("/")
+    sitemaps = [f"{clean_b}/{latest}/sitemap.xml"]
+    if (r_out / latest / "fr" / "sitemap.xml").is_file():
+        sitemaps.append(f"{clean_b}/{latest}/fr/sitemap.xml")
     (r_out / ".htaccess").write_text(render_htaccess(latest, "main"), encoding="utf-8")
+    (r_out / "robots.txt").write_text(render_robots_txt(clean_b), encoding="utf-8")
+    (r_out / "sitemap.xml").write_text(render_root_sitemap_xml(sitemaps), encoding="utf-8")
+    (r_out / "llms.txt").write_text(render_llms_txt(clean_b, latest), encoding="utf-8")
+    (r_out / "BingSiteAuth.xml").write_text(BINGSITEAUTH_XML, encoding="utf-8")
     (r_out / "index.html").write_text(render_redirect_html(f"./{latest}/"), encoding="utf-8")
     for alias, tgt, ttl in (
         ("latest", f"../{latest}/", f"CIS Benchmarks Tools Documentation ({latest})"),
