@@ -11,6 +11,15 @@
 
 ## 1. Errors & Bugs Encountered (Root Cause Analysis — RCA)
 
+### RCA-048 — Relative `hreflang`, Redundant Homepage `<title>`, Missing Root SEO Files, and Unmanaged `noindex` (Issue `#865`)
+- **Date / Linked Action**: `2026-12-21` (`ACT-190` / `#865`)
+- **Observed Symptom**: `v2.11.0` emitted relative `hreflang` (`./`, `fr/`), redundant 69-char homepage `<title>`, lacked root `robots.txt` / `sitemap.xml` / `llms.txt`, OG/Twitter/JSON-LD, `X-Robots-Tag: noindex, follow` on legacy/dev dirs, and source-persisted Cloudflare beacon.
+- **Root Cause Analysis (5 Whys)**: `mkdocs.yml` `extra.alternate` used relative links (`./`, `./fr/`), `docs/index.md` title repeated `site_name`, and `build_versioned_docs.py` lacked root SEO artifacts, `.htaccess` `X-Robots-Tag`, and `overrides/main.html`.
+- **Applied Change / Fix**: Added `overrides/main.html` (absolute `seo_hreflang` + `x-default`, deduplicated `<title>`, OG/Twitter/JSON-LD, CF beacon), `DEFAULT_CF_BEACON_TOKEN` in `scripts/mkdocs_hooks.py`, and root SEO + `.htaccess` rules in `scripts/build_versioned_docs.py`.
+- **Result & Non-Regression Test**: Verified via `tests/test_mkdocs_publishing.py` E2E multi-version build (`main`, `v2.10.0`, `v2.9.1`, `v2.9.0`).
+
+---
+
 ### RCA-047 — GitHub Code Scanning Alert #1 Triggered by Baseline `PASS` Result in `sarif-code-scanning.yml` (Issue `#863`)
 - **Date / Linked Action**: `2026-12-20` (`ACT-189` / `#863`)
 - **Observed Symptom**: GitHub Code Scanning opened alert #1 on `main` (`CIS-RHEL_9-1.1` on `rules/rhel_9.json:1`, severity `error`, message `"[Pass] CIS 1.1: Baseline SARIF check - ok"`).

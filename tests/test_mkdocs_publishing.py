@@ -178,6 +178,12 @@ class TestMkDocsPublishing(unittest.TestCase):
             h.on_config(fr_cfg)
         self.assertEqual((h._lang(fr_cfg), fr_cfg["extra"]["alternate"]),
                          ("fr", [{"lang": "en", "link": "/main/"}, {"lang": "fr", "link": "/main/fr/"}]))
+        self.assertEqual(fr_cfg["extra"]["seo_hreflang"], [
+            {"lang": "en", "href": f"{PORTAL}/main/"},
+            {"lang": "fr", "href": f"{PORTAL}/main/fr/"},
+            {"lang": "x-default", "href": f"{PORTAL}/main/"},
+        ])
+        self.assertEqual(fr_cfg["extra"]["cf_beacon_token"], h.DEFAULT_CF_BEACON_TOKEN)
         fr_rw = h.rewrite_relative_links(
             "[EN](README.md) [Idx](docs/fr/index.md) [Pub](docs/PUBLISHING.md)", "overview-fr.md",
             ref="main", docs_dir=dd, available_root_docs=("overview-fr.md",),
@@ -306,10 +312,19 @@ class TestMkDocsPublishing(unittest.TestCase):
             ("en", "main/index.html"), ("fr", "main/fr/index.html"),
             ("en", "v2.10.0/index.html"), ("fr", "v2.10.0/fr/index.html"),
         ):
-            head = (out / rel).read_text("utf-8")[:4000]
+            ver = rel.split("/", 1)[0]
+            html_txt = (out / rel).read_text("utf-8")
+            head = html_txt[:4000]
             self.assertIn(f'lang="{lang}"', head)
-            self.assertIn('hreflang="en"', head)
-            self.assertIn('hreflang="fr"', head)
+            self.assertIn(f'href="{PORTAL}/{ver}/" hreflang="en"', head)
+            self.assertIn(f'href="{PORTAL}/{ver}/fr/" hreflang="fr"', head)
+            self.assertIn(f'href="{PORTAL}/{ver}/" hreflang="x-default"', head)
+            self.assertIn('property="og:title"', head)
+            self.assertIn('name="twitter:card"', head)
+            self.assertIn('"@type":"SoftwareApplication"', head)
+            self.assertIn("4f21dfaecbf84a1ead1f66472f9ee343", html_txt)
+        v210_en = (out / "v2.10.0/index.html").read_text("utf-8")[:2000]
+        self.assertIn("<title>CIS Benchmarks Tools Suite Documentation</title>", v210_en)
         for leak in (
             "main/overview-fr/index.html", "main/fr/overview-en/index.html",
             "main/fr/01-tutorials/index.html", "main/fr/04-explanation/index.html", "main/fr/fr",
