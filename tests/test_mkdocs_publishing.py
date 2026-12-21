@@ -184,6 +184,7 @@ class TestMkDocsPublishing(unittest.TestCase):
             {"lang": "x-default", "href": f"{PORTAL}/main/"},
         ])
         self.assertEqual(fr_cfg["extra"]["cf_beacon_token"], h.DEFAULT_CF_BEACON_TOKEN)
+        self.assertEqual(fr_cfg["extra"]["homepage_title"], "CIS Benchmarks Tools — Durcissement & Audit CIS")
         fr_rw = h.rewrite_relative_links(
             "[EN](README.md) [Idx](docs/fr/index.md) [Pub](docs/PUBLISHING.md)", "overview-fr.md",
             ref="main", docs_dir=dd, available_root_docs=("overview-fr.md",),
@@ -214,6 +215,15 @@ class TestMkDocsPublishing(unittest.TestCase):
         with patch.dict(os.environ, {"CIS_DOCS_REF": "main"}):
             h.on_page_markdown("# D\n", pg, fr_cfg, None)
         self.assertEqual(pg.edit_url, f"{REPO}/edit/main/docs/fr/01-tutoriels/01-demo.md")
+        for d_p in ("03-reference", "fr/03-reference"):
+            (dd / d_p).mkdir()
+            (dd / d_p / "index.md").write_text("# Ref\n", "utf-8")
+        (dd / "MCP_API_EXECUTOR_CONTRACT.md").write_text("# C\n", "utf-8")
+        ec = _Cfg({"docs_dir": str(dd), "site_url": f"{PORTAL}/v2.11.0/", "theme": {"language": "en"}})
+        fc = _Cfg({"docs_dir": str(dd), "site_url": f"{PORTAL}/v2.11.0/fr/", "theme": {"language": "fr"}})
+        self.assertEqual(h.resolve_page_hreflang("03-reference/index.md", ec)[1]["href"], f"{PORTAL}/v2.11.0/fr/03-reference/")
+        self.assertEqual(h.resolve_page_hreflang("03-reference/index.md", fc)[0]["href"], f"{PORTAL}/v2.11.0/03-reference/")
+        self.assertEqual(len(h.resolve_page_hreflang("MCP_API_EXECUTOR_CONTRACT.md", ec)), 2)
 
     def test_hooks_on_files_excludes_private_files_and_mounts_virtual_docs(self) -> None:
         h = _load("mkdocs_hooks", HOOKS)
@@ -331,7 +341,16 @@ class TestMkDocsPublishing(unittest.TestCase):
             self.assertIn('"@type":"SoftwareApplication"', head)
             self.assertIn("4f21dfaecbf84a1ead1f66472f9ee343", html_txt)
         v210_en = (out / "v2.10.0/index.html").read_text("utf-8")[:2000]
+        v210_fr = (out / "v2.10.0/fr/index.html").read_text("utf-8")[:2000]
         self.assertIn("<title>CIS Benchmarks Tools Suite Documentation</title>", v210_en)
+        self.assertIn("<title>CIS Benchmarks Tools — Durcissement & Audit CIS</title>", v210_fr)
+        self.assertNotIn("<title>Accueil</title>", v210_fr)
+        for p_rel in ("main/03-reference/index.html", "main/fr/03-reference/index.html"):
+            h_txt = (out / p_rel).read_text("utf-8")[:3000]
+            self.assertIn(f'href="{PORTAL}/main/03-reference/" hreflang="en"', h_txt)
+            self.assertIn(f'href="{PORTAL}/main/fr/03-reference/" hreflang="fr"', h_txt)
+        mc = (out / "main/MCP_API_EXECUTOR_CONTRACT/index.html").read_text("utf-8")[:3000]
+        self.assertTrue(f'href="{PORTAL}/main/MCP_API_EXECUTOR_CONTRACT/" hreflang="en"' in mc and 'hreflang="fr"' not in mc)
         for leak in (
             "main/overview-fr/index.html", "main/fr/overview-en/index.html",
             "main/fr/01-tutorials/index.html", "main/fr/04-explanation/index.html", "main/fr/fr",

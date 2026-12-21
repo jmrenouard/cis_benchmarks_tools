@@ -30,6 +30,27 @@ QUADRANT_HISTORICAL_FALLBACKS = {
     "03-reference": "specs/benchmark-targets.md", "04-explanation": "specs/architecture.md",
     "fr": "overview-fr.md",
 }
+_D, _DF = "02-how-to-guides/deployment/", "02-guides-pratiques/deploiement/"
+_I, _IF = "02-how-to-guides/incident-response/", "02-guides-pratiques/gestion-incidents/"
+_O, _OF = "02-how-to-guides/operations/", "02-guides-pratiques/exploitation/"
+_S, _SF = "02-how-to-guides/security/", "02-guides-pratiques/securite/"
+_T, _TF = "01-tutorials/", "01-tutoriels/"
+_P = (
+    ("index.md", "index.md"), ("overview-en.md", "overview-fr.md"),
+    (f"{_T}index.md", f"{_TF}index.md"), ("02-how-to-guides/index.md", "02-guides-pratiques/index.md"),
+    ("03-reference/index.md", "03-reference/index.md"), ("04-explanation/index.md", "04-explications/index.md"),
+    ("03-reference/cli-and-scripts/agent-skills-catalog.md", "03-reference/catalogue-skills-agents.md"),
+    (f"{_T}01-first-local-and-docker-audit.md", f"{_TF}01-premier-audit-local-et-docker.md"), (f"{_T}02-sarif-and-dry-run-remediation-lab.md", f"{_TF}02-lab-sarif-et-remediation.md"),
+    (f"{_T}03-multi-engine-and-auto-detect-lab.md", f"{_TF}03-lab-multi-moteurs-et-auto-detection.md"), (f"{_T}04-cis-sync-and-compliance-verification-lab.md", f"{_TF}04-lab-sync-cis-et-verification-conformite.md"),
+    (f"{_T}05-mcp-server-and-ai-agent-lab.md", f"{_TF}05-lab-serveur-mcp-et-agents-ia.md"), (f"{_T}06-agent-skills-claude-and-gemini-lab.md", f"{_TF}06-lab-skills-agents-claude-et-gemini.md"),
+    (f"{_D}audit-postgresql-mongodb-cassandra-and-rhel.md", f"{_DF}auditer-postgresql-mongodb-cassandra-et-rhel.md"), (f"{_D}run-remote-ssh-and-docker-audits.md", f"{_DF}executer-audits-ssh-et-docker-distants.md"),
+    (f"{_I}recover-from-ssh-docker-and-timeout-failures.md", f"{_IF}corriger-echecs-ssh-docker-et-timeouts.md"), (f"{_I}triage-audit-errors-and-auth-failures.md", f"{_IF}trier-erreurs-audit-et-authentification.md"),
+    (f"{_O}automate-fleet-audits-and-cis-sync.md", f"{_OF}automatiser-audits-parc-et-sync-cis.md"), (f"{_O}deploy-and-connect-mcp-server.md", f"{_OF}deployer-et-connecter-serveur-mcp.md"),
+    (f"{_O}install-and-use-agent-skills.md", f"{_OF}installer-et-utiliser-skills-agents.md"), (f"{_O}integrate-sarif-and-remediation-ci.md", f"{_OF}integrer-sarif-et-remediation-ci.md"),
+    (f"{_S}harden-dry-run-remediation-and-least-privilege-roles.md", f"{_SF}securiser-remediation-dry-run-et-roles-moindre-privilege.md"), (f"{_S}protect-credentials-and-run-mcp-presets.md", f"{_SF}proteger-identifiants-et-presets-mcp.md"),
+)
+PAGE_TRANSLATIONS_EN_TO_FR: dict[str, str] = dict(_P)
+PAGE_TRANSLATIONS_FR_TO_EN: dict[str, str] = {v: k for k, v in _P}
 ALERT_MAP = {"NOTE": "note", "TIP": "tip", "IMPORTANT": "info", "WARNING": "warning", "CAUTION": "danger"}
 _FENCE_RE = re.compile(r"(?ms)^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n.*?(?:^[ \t]*\1[ \t]*(?:\r?\n|\Z)|\Z)")
 _ALERT_RE = re.compile(
@@ -253,6 +274,8 @@ def on_config(config: Any) -> Any:
         config.extra = {}
         extra = config.extra
     extra["cf_beacon_token"] = os.environ.get("CF_BEACON_TOKEN", DEFAULT_CF_BEACON_TOKEN).strip()
+    if _lang(config) == "fr":
+        extra.setdefault("homepage_title", "CIS Benchmarks Tools — Durcissement & Audit CIS")
     parsed = urlsplit(str(getattr(config, "site_url", "") or "").strip())
     if parsed.scheme and parsed.netloc:
         origin = f"{parsed.scheme}://{parsed.netloc}"
@@ -316,6 +339,47 @@ def on_files(files: Files, config: Any) -> Files:
         idx_f.inclusion = InclusionLevel.INCLUDED
         files.append(idx_f)
     return files
+
+
+def _to_dir(sub: str, ud: bool = True) -> str:
+    c = sub.replace("\\", "/").lstrip("/")
+    return (c if not c.endswith(".md") else (("index.html" if c == "index.md" else f"{c[:-3]}.html") if not ud else ("" if c == "index.md" else (c[:-8] if c.endswith("/index.md") else f"{c[:-3]}/"))))
+
+
+def resolve_page_hreflang(src_uri: str, config: Any) -> list[dict[str, str]]:
+    """Build verified per-page absolute `hreflang` alternates (`en`, `fr`, `x-default`)."""
+    cfg = lambda k, d=None: config.get(k, d) if isinstance(config, dict) else getattr(config, k, d)
+    p = urlsplit(str(cfg("site_url", "") or "").strip())
+    if not (p.scheme and p.netloc):
+        return []
+    lg, bp = _lang(config), (p.path or "/").rstrip("/")
+    en_b = f"{p.scheme}://{p.netloc}{(bp[:-3] if lg == 'fr' and bp.endswith('/fr') else bp) or ''}"
+    ud, docs = bool(cfg("use_directory_urls", True)), (Path(rd) if (rd := cfg("docs_dir")) else None)
+    root, norm = (docs.parent if docs else None), src_uri.replace("\\", "/").lstrip("/")
+
+    def _ok(u: str, tl: str) -> bool:
+        if docs is None:
+            return False
+        if u in VIRTUAL_DOCS:
+            return bool(root and (root / VIRTUAL_DOCS[u][0]).is_file())
+        return (((docs / "fr/index.md").is_file() or bool(root and (root / "README_fr.md").is_file())) if u == "index.md" else (docs / "fr" / u).is_file()) if tl == "fr" else (docs / u).is_file()
+
+    sh = f"{en_b}{'/fr' if lg == 'fr' else ''}/{_to_dir(norm, ud)}"
+    ol = "fr" if lg == "en" else "en"
+    ou = (PAGE_TRANSLATIONS_EN_TO_FR if lg == "en" else PAGE_TRANSLATIONS_FR_TO_EN).get(norm)
+    if not (ou and _ok(ou, ol)):
+        return [{"lang": lg, "href": sh}, {"lang": "x-default", "href": sh}]
+    oh = f"{en_b}{'/fr' if ol == 'fr' else ''}/{_to_dir(ou, ud)}"
+    eh, fh = (sh, oh) if lg == "en" else (oh, sh)
+    return [{"lang": "en", "href": eh}, {"lang": "fr", "href": fh}, {"lang": "x-default", "href": eh}]
+
+
+def on_page_context(context: dict[str, Any], page: Any, config: Any, nav: Any) -> dict[str, Any]:
+    """Attach page-specific `seo_hreflang` alternates for `overrides/main.html`."""
+    del nav
+    if page and getattr(page, "file", None):
+        context["seo_hreflang"] = resolve_page_hreflang(getattr(page.file, "src_uri", None) or str(page.file.src_path), config)
+    return context
 
 
 def on_page_markdown(markdown: str, page: Any, config: Any, files: Files) -> str:
