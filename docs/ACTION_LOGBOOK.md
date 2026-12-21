@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-192 — fix(docs): emit page-specific hreflang pairs and branded FR homepage title (Issue `#869`)
+- **Date**: `2026-12-21` | **Status**: `COMPLETED` | **Issue**: `#869` | **Branch**: `fix/issue-869-page-hreflang-and-fr-title`
+- **Request**: Emit per-page EN/FR/`x-default` `hreflang` links on subpages (omitting `fr` on EN-only pages) and replace `<title>Accueil</title>` with `CIS Benchmarks Tools — Durcissement & Audit CIS`.
+- **Changes**: `scripts/mkdocs_hooks.py`, `overrides/main.html`, `tests/test_mkdocs_publishing.py`, `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` passes (`40` OK); PR diff `< 15,000` chars.
+
+---
+
 ### ACT-191 — fix(docs): generate root SEO files, SetEnvIf X-Robots-Tag, and workflow checks (Issue `#867`)
 - **Date**: `2026-12-21` | **Status**: `COMPLETED` | **Issue**: `#867` | **Branch**: `fix/issue-867-root-seo-and-htaccess`
 - **Request**: Complete `#865` Part 2 by generating root `robots.txt`, `sitemap.xml` (`<sitemapindex>` EN+FR), `llms.txt`, `BingSiteAuth.xml`, `mod_setenvif` `.htaccess` `X-Robots-Tag` / `Cache-Control`, and workflow smoke checks.
