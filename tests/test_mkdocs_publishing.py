@@ -266,7 +266,13 @@ class TestMkDocsPublishing(unittest.TestCase):
             "adr-002-diataxis-versioned-mkdocs-publishing", "adr-002-versioned-mkdocs-publishing/", "R=301,L",
             "RewriteRule ^([^/]+)/fr/fr/(.*)$ /$1/fr/$2 [R=301,L]",
             "^latest(?:/(.*))?$", "/v2.10.0/$1", "^dev(?:/(.*))?$", "/main/$1",
-            "ErrorDocument 404 /v2.10.0/404.html", "max-age=300")))
+            "ErrorDocument 404 /v2.10.0/404.html", "max-age=300",
+            "SetEnvIf Request_URI", 'X-Robots-Tag "noindex, follow" env=NOINDEX_DOC', "no-cache, no-store, must-revalidate")))
+        self.assertNotIn("<If ", ht)
+        self.assertIn("Sitemap: https://cis-benchmarks.lightpath.fr/sitemap.xml", b.render_robots_txt(PORTAL))
+        self.assertIn("<sitemapindex", b.render_root_sitemap_xml([f"{PORTAL}/v2.10.0/sitemap.xml"]))
+        self.assertIn(f"{PORTAL}/v2.10.0/", b.render_llms_txt(PORTAL, "v2.10.0"))
+        self.assertIn("26999CE6D22B64092F4F3CB9159AC386", b.BINGSITEAUTH_XML)
         rd = b.render_redirect_html("/v2.10.0/", "CIS Docs")
         self.assertTrue("<!doctype html>" in rd.lower() and "/v2.10.0/" in rd and 'http-equiv="refresh"' in rd.lower())
         evil, repo, priv = self.tmp / "e.zip", self.tmp / "repo", self.tmp / "priv"
@@ -300,7 +306,8 @@ class TestMkDocsPublishing(unittest.TestCase):
             cwd=str(ROOT), capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertTrue(all((out / r).is_file() for r in (
-            "versions.json", "index.html", ".htaccess", "latest/index.html", "dev/index.html", "main/index.html",
+            "versions.json", "index.html", ".htaccess", "robots.txt", "sitemap.xml", "llms.txt", "BingSiteAuth.xml",
+            "latest/index.html", "dev/index.html", "main/index.html",
             "main/fr/index.html", "main/fr/01-tutoriels/05-lab-serveur-mcp-et-agents-ia/index.html",
             "main/fr/02-guides-pratiques/exploitation/deployer-et-connecter-serveur-mcp/index.html",
             "main/fr/03-reference/catalogue-skills-agents/index.html",

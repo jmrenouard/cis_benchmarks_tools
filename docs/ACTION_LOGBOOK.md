@@ -15,6 +15,14 @@ _None._
 
 ## 2. Completed Actions (`COMPLETED`)
 
+### ACT-191 — fix(docs): generate root SEO files, SetEnvIf X-Robots-Tag, and workflow checks (Issue `#867`)
+- **Date**: `2026-12-21` | **Status**: `COMPLETED` | **Issue**: `#867` | **Branch**: `fix/issue-867-root-seo-and-htaccess`
+- **Request**: Complete `#865` Part 2 by generating root `robots.txt`, `sitemap.xml` (`<sitemapindex>` EN+FR), `llms.txt`, `BingSiteAuth.xml`, `mod_setenvif` `.htaccess` `X-Robots-Tag` / `Cache-Control`, and workflow smoke checks.
+- **Changes**: Updated `scripts/build_versioned_docs.py`, `.github/workflows/docs-publish.yml`, `.github/workflows/docs-ci.yml`, `tests/test_mkdocs_publishing.py`, and `docs/ACTION_LOGBOOK.md`.
+- **Result**: `unittest` (`40` OK) passes locally; PR diff `< 15,000` chars.
+
+---
+
 ### ACT-190 — fix(docs): add SEO metadata, root sitemaps, absolute hreflang, X-Robots-Tag, and CF beacon (Issue `#865`)
 - **Date**: `2026-12-21` | **Status**: `COMPLETED` | **Issue**: `#865` | **Branch**: `fix/issue-865-seo-metadata-and-versioned-docs`
 - **Request**: Remediate SEO across `https://cis-benchmarks.lightpath.fr/` (`robots.txt`, root `sitemap.xml`, `llms.txt`, `BingSiteAuth.xml`, `.htaccess` `X-Robots-Tag` + root `Cache-Control`, non-redundant homepage `<title>`, absolute EN/FR/`x-default` `hreflang`, OG/Twitter/JSON-LD, and source-persisted Cloudflare Web Analytics beacon).
